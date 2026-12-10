@@ -215,43 +215,62 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             }}
           />
 
-          {/* 종합 점수 원형 링 */}
+          {/* 종합 점수 SVG 원형 프로그레스 게이지 */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
-            <div
-              style={{
-                width: 74,
-                height: 74,
-                borderRadius: '50%',
-                background:
-                  'radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(15, 18, 32, 0.95))',
-                border: '2.5px solid var(--gold-main)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 0 18px rgba(212, 175, 55, 0.35)',
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 28,
-                  fontWeight: 800,
-                  color: '#fef08a',
-                  lineHeight: 1,
-                }}
-              >
-                {fortune.overallScore}
-              </span>
-              <span
-                style={{
-                  fontSize: 10,
-                  color: 'var(--gold-light)',
-                  marginTop: 3,
-                  fontWeight: 600,
-                }}
-              >
-                {t.todayScoreLabel}
-              </span>
+            <div className="score-gauge-wrap">
+              <svg width="82" height="82" viewBox="0 0 82 82" className="score-gauge-svg">
+                <defs>
+                  <linearGradient id="scoreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#fff4c4" />
+                    <stop offset="50%" stopColor="#f5d882" />
+                    <stop offset="100%" stopColor="#d4af37" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="41"
+                  cy="41"
+                  r="35"
+                  fill="rgba(15, 18, 32, 0.92)"
+                  stroke="rgba(212, 175, 55, 0.18)"
+                  strokeWidth="5"
+                />
+                <circle
+                  cx="41"
+                  cy="41"
+                  r="35"
+                  fill="none"
+                  stroke="url(#scoreRingGrad)"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 35}
+                  strokeDashoffset={
+                    2 * Math.PI * 35 * (1 - Math.min(100, Math.max(0, fortune.overallScore)) / 100)
+                  }
+                  transform="rotate(-90 41 41)"
+                />
+              </svg>
+              <div className="score-gauge-inner">
+                <span
+                  style={{
+                    fontSize: 27,
+                    fontWeight: 800,
+                    color: '#fef08a',
+                    lineHeight: 1,
+                  }}
+                >
+                  {fortune.overallScore}
+                </span>
+                <span
+                  style={{
+                    fontSize: 9.5,
+                    color: 'var(--gold-light)',
+                    marginTop: 2,
+                    fontWeight: 600,
+                  }}
+                >
+                  {t.todayScoreLabel}
+                </span>
+              </div>
             </div>
             <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>{t.outOf100}</span>
           </div>
@@ -399,7 +418,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           const color = CATEGORY_COLORS[cat.id] || '#fbbf24';
 
           return (
-            <article className="cat-card" key={cat.id}>
+            <article className="cat-card result-card-enter" key={cat.id}>
               <div className="cat-head">
                 <div className="cat-title" style={{ color }}>
                   {icon}
@@ -408,6 +427,15 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 <span className="cat-score-pill" style={{ color, flexShrink: 0 }}>
                   {t.scoreUnit(cat.score)}
                 </span>
+              </div>
+              <div className="cat-bar-track" aria-hidden="true">
+                <div
+                  className="cat-bar-fill"
+                  style={{
+                    width: `${Math.min(100, Math.max(10, cat.score))}%`,
+                    background: `linear-gradient(90deg, ${color}88, ${color})`,
+                  }}
+                />
               </div>
               <strong
                 style={{
@@ -422,7 +450,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 style={{
                   margin: 0,
                   fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
-                  lineHeight: 1.62,
+                  lineHeight: 1.65,
                   color: 'var(--text-secondary)',
                 }}
               >
@@ -449,16 +477,18 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
+                gap: 7,
                 lineHeight: 1.35,
               }}
             >
               <i
                 style={{
-                  width: 10,
-                  height: 10,
+                  width: 14,
+                  height: 14,
                   borderRadius: '50%',
                   background: fortune.lucky.colorHex,
+                  boxShadow: `0 0 10px ${fortune.lucky.colorHex}99`,
+                  border: '1.5px solid rgba(255,255,255,0.45)',
                   display: 'inline-block',
                   flexShrink: 0,
                 }}

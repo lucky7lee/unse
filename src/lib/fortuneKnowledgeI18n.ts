@@ -1,6 +1,7 @@
-import { FortuneCategoryId } from '../types/fortune';
+import { FortuneCategoryId, LanguageCode } from '../types/fortune';
 import { CategoryTextBank } from './fortuneKnowledge';
-import { NonKoLang } from './fortuneDataI18n';
+
+export type NonKoLang = Exclude<LanguageCode, 'ko'>;
 
 export const FORTUNE_KNOWLEDGE_I18N: Record<
   NonKoLang,

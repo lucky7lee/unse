@@ -2,31 +2,31 @@ import { FiveElement, LanguageCode, MyeongriDay } from '../types/fortune';
 import { ELEMENT_NAME_I18N } from './i18n';
 
 export const HEAVENLY_STEMS = [
-  { kr: '갑', hanja: '甲', element: '목(木)' as FiveElement, color: '#34d399', yinYang: '양' },
-  { kr: '을', hanja: '乙', element: '목(木)' as FiveElement, color: '#34d399', yinYang: '음' },
-  { kr: '병', hanja: '丙', element: '화(火)' as FiveElement, color: '#f87171', yinYang: '양' },
-  { kr: '정', hanja: '丁', element: '화(火)' as FiveElement, color: '#f87171', yinYang: '음' },
-  { kr: '무', hanja: '戊', element: '토(土)' as FiveElement, color: '#fbbf24', yinYang: '양' },
-  { kr: '기', hanja: '己', element: '토(土)' as FiveElement, color: '#fbbf24', yinYang: '음' },
-  { kr: '경', hanja: '庚', element: '금(金)' as FiveElement, color: '#e2e8f0', yinYang: '양' },
-  { kr: '신', hanja: '辛', element: '금(金)' as FiveElement, color: '#e2e8f0', yinYang: '음' },
-  { kr: '임', hanja: '壬', element: '수(水)' as FiveElement, color: '#60a5fa', yinYang: '양' },
-  { kr: '계', hanja: '癸', element: '수(水)' as FiveElement, color: '#60a5fa', yinYang: '음' },
+  { kr: '갑', colorKr: '푸른', element: '목(木)' as FiveElement, color: '#34d399', yinYang: '양' },
+  { kr: '을', colorKr: '연두빛', element: '목(木)' as FiveElement, color: '#34d399', yinYang: '음' },
+  { kr: '병', colorKr: '붉은', element: '화(火)' as FiveElement, color: '#f87171', yinYang: '양' },
+  { kr: '정', colorKr: '노을빛', element: '화(火)' as FiveElement, color: '#f87171', yinYang: '음' },
+  { kr: '무', colorKr: '황금빛', element: '토(土)' as FiveElement, color: '#fbbf24', yinYang: '양' },
+  { kr: '기', colorKr: '따스한 흙빛', element: '토(土)' as FiveElement, color: '#fbbf24', yinYang: '음' },
+  { kr: '경', colorKr: '하얀', element: '금(金)' as FiveElement, color: '#e2e8f0', yinYang: '양' },
+  { kr: '신', colorKr: '은빛', element: '금(金)' as FiveElement, color: '#e2e8f0', yinYang: '음' },
+  { kr: '임', colorKr: '깊은 바다빛', element: '수(水)' as FiveElement, color: '#60a5fa', yinYang: '양' },
+  { kr: '계', colorKr: '맑은 물빛', element: '수(水)' as FiveElement, color: '#60a5fa', yinYang: '음' },
 ];
 
 export const EARTHLY_BRANCHES = [
-  { kr: '자', hanja: '子', animalIdx: 4, element: '수(水)' as FiveElement },
-  { kr: '축', hanja: '丑', animalIdx: 5, element: '토(土)' as FiveElement },
-  { kr: '인', hanja: '寅', animalIdx: 6, element: '목(木)' as FiveElement },
-  { kr: '묘', hanja: '卯', animalIdx: 7, element: '목(木)' as FiveElement },
-  { kr: '진', hanja: '辰', animalIdx: 8, element: '토(土)' as FiveElement },
-  { kr: '사', hanja: '巳', animalIdx: 9, element: '화(火)' as FiveElement },
-  { kr: '오', hanja: '午', animalIdx: 10, element: '화(火)' as FiveElement },
-  { kr: '미', hanja: '未', animalIdx: 11, element: '토(土)' as FiveElement },
-  { kr: '신', hanja: '申', animalIdx: 0, element: '금(金)' as FiveElement },
-  { kr: '유', hanja: '酉', animalIdx: 1, element: '금(金)' as FiveElement },
-  { kr: '술', hanja: '戌', animalIdx: 2, element: '토(土)' as FiveElement },
-  { kr: '해', hanja: '亥', animalIdx: 3, element: '수(水)' as FiveElement },
+  { kr: '자', animalKr: '쥐', animalIdx: 4, element: '수(水)' as FiveElement },
+  { kr: '축', animalKr: '소', animalIdx: 5, element: '토(土)' as FiveElement },
+  { kr: '인', animalKr: '호랑이', animalIdx: 6, element: '목(木)' as FiveElement },
+  { kr: '묘', animalKr: '토끼', animalIdx: 7, element: '목(木)' as FiveElement },
+  { kr: '진', animalKr: '용', animalIdx: 8, element: '토(土)' as FiveElement },
+  { kr: '사', animalKr: '뱀', animalIdx: 9, element: '화(火)' as FiveElement },
+  { kr: '오', animalKr: '말', animalIdx: 10, element: '화(火)' as FiveElement },
+  { kr: '미', animalKr: '양', animalIdx: 11, element: '토(土)' as FiveElement },
+  { kr: '신', animalKr: '원숭이', animalIdx: 0, element: '금(金)' as FiveElement },
+  { kr: '유', animalKr: '닭', animalIdx: 1, element: '금(金)' as FiveElement },
+  { kr: '술', animalKr: '개', animalIdx: 2, element: '토(土)' as FiveElement },
+  { kr: '해', animalKr: '돼지', animalIdx: 3, element: '수(水)' as FiveElement },
 ];
 
 const WEEKDAYS_I18N: Record<LanguageCode, string[]> = {
@@ -61,23 +61,23 @@ const ELEMENT_META_I18N: Record<
   ko: {
     '목(木)': {
       keyword: '새로운 시작과 도약',
-      summary: '새싹이 힘차게 땅을 뚫고 솟아오르듯 추진력과 아이디어가 반짝이는 날입니다.',
+      summary: '봄 새싹이 땅을 뚫고 힘차게 올라오듯 새로운 시도와 아이디어가 잘 풀리는 날입니다.',
     },
     '화(火)': {
-      keyword: '열정과 활기찬 발산',
-      summary: '태양처럼 따뜻한 기운이 주변을 비추며 많은 사람들의 관심과 호감을 얻는 날입니다.',
+      keyword: '열정과 따뜻한 인기',
+      summary: '따스한 햇살처럼 환한 기운이 퍼져서 주변 사람들의 시선과 호감을 얻기 좋은 날입니다.',
     },
     '토(土)': {
-      keyword: '안정과 듬직한 실속',
-      summary: '대지처럼 단단하게 중심을 잡고 실속과 신뢰를 두텁게 다지기 좋은 날입니다.',
+      keyword: '든든한 안정과 실속',
+      summary: '넓은 대지처럼 차분하게 중심을 잡고 실속과 신뢰를 차곡차곡 쌓아가기 좋은 날입니다.',
     },
     '금(金)': {
-      keyword: '명쾌한 결단과 결실',
-      summary: '날카롭고 정확한 판단으로 군더더기를 없애고 확실한 결과를 손에 쥐는 날입니다.',
+      keyword: '명쾌한 결단과 수확',
+      summary: '군더더기를 깔끔하게 정리하고 분명한 판단으로 확실한 결과를 손에 쥐는 날입니다.',
     },
     '수(水)': {
-      keyword: '유연한 지혜와 흐름',
-      summary: '흐르는 물처럼 유연하게 장애물을 넘어서며 지혜롭게 이득을 챙기는 날입니다.',
+      keyword: '유연한 지혜와 순리',
+      summary: '흐르는 물처럼 막힌 곳을 부드럽게 돌아가며 지혜롭게 실속을 챙기는 날입니다.',
     },
   },
   en: {
@@ -186,22 +186,51 @@ export function formatDateText(date: Date, lang: LanguageCode): string {
   return `${day} ${mName} ${year} (${weekday})`;
 }
 
-function formatDayPillar(
-  stemElement: FiveElement,
-  branchAnimalIdx: number,
-  stemKr: string,
-  branchKr: string,
+// 정통 60갑자를 한자 없이 누구나 바로 이해할 수 있는 친근한 이름으로 표현 (예: 푸른 호랑이의 날)
+function formatFriendlyDayPillar(
+  stemIdx: number,
+  branchIdx: number,
   lang: LanguageCode
 ): string {
+  const stem = HEAVENLY_STEMS[stemIdx];
+  const branch = EARTHLY_BRANCHES[branchIdx];
   if (lang === 'ko') {
-    return `${stemKr}${branchKr}일`;
+    return `${stem.colorKr} ${branch.animalKr}의 날`;
   }
-  const elem = ELEMENT_NAME_I18N[lang][stemElement];
-  const animal = ZODIAC_I18N[lang][branchAnimalIdx];
+  const elem = ELEMENT_NAME_I18N[lang][stem.element];
+  const animal = ZODIAC_I18N[lang][branch.animalIdx];
   if (lang === 'en') return `${elem} ${animal}`;
   if (lang === 'es') return `${animal} de ${elem}`;
   if (lang === 'fr') return `${animal} de ${elem}`;
   return `${elem} · ${animal}`;
+}
+
+// 정통 절기(24절기 중 12절입일 근사) 기준 월지 인덱스 계산 (0:인월/2월4일 ~ 11:축월/1월6일)
+function getSolarMonthOrder(month: number, day: number): number {
+  // 절입일 근사: 소한(1/6), 입춘(2/4), 경칩(3/6), 청명(4/5), 입하(5/6), 망종(6/6),
+  // 소서(7/7), 입추(8/8), 백로(9/8), 한로(10/8), 입동(11/7), 대설(12/7)
+  const cutoffs = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+  const mIdx = month - 1; // 0..11
+  let solarMonth = day >= cutoffs[mIdx] ? month : month - 1;
+  if (solarMonth <= 0) solarMonth = 12;
+  // 인월(2월)=0, 묘월(3월)=1, ..., 자월(12월)=10, 축월(1월)=11
+  return (solarMonth + 10) % 12;
+}
+
+// 입춘(2월 4일) 기준 정통 사주 연주 연도 보정
+function getSajuYear(year: number, month: number, day: number): number {
+  if (month < 2 || (month === 2 && day < 4)) {
+    return year - 1;
+  }
+  return year;
+}
+
+// 정통 60갑자 일주 인덱스 계산 (1900-01-01 = 갑술일, 인덱스 10)
+function getDayGanjiIndex(year: number, month: number, day: number): number {
+  const refUtc = Date.UTC(1900, 0, 1);
+  const targetUtc = Date.UTC(year, month - 1, day);
+  const diffDays = Math.floor((targetUtc - refUtc) / 86_400_000);
+  return (((10 + diffDays) % 60) + 60) % 60;
 }
 
 export function getMyeongriDay(date: Date = new Date(), lang: LanguageCode = 'ko'): MyeongriDay {
@@ -209,16 +238,14 @@ export function getMyeongriDay(date: Date = new Date(), lang: LanguageCode = 'ko
   const month = date.getMonth() + 1;
   const day = date.getDate();
 
-  // 1900-01-01 = 갑술일 (60갑자 인덱스 10) 기준
-  const refUtc = Date.UTC(1900, 0, 1);
-  const targetUtc = Date.UTC(year, date.getMonth(), day);
-  const diffDays = Math.floor((targetUtc - refUtc) / 86_400_000);
-  const dayIndex = (((10 + diffDays) % 60) + 60) % 60;
+  const dayIndex = getDayGanjiIndex(year, month, day);
+  const dayStemIdx = dayIndex % 10;
+  const dayBranchIdx = dayIndex % 12;
+  const dayStemObj = HEAVENLY_STEMS[dayStemIdx];
+  const dayBranchObj = EARTHLY_BRANCHES[dayBranchIdx];
 
-  const dayStemObj = HEAVENLY_STEMS[dayIndex % 10];
-  const dayBranchObj = EARTHLY_BRANCHES[dayIndex % 12];
-
-  const yearIndex = (((year - 4) % 60) + 60) % 60;
+  const sajuYear = getSajuYear(year, month, day);
+  const yearIndex = (((sajuYear - 4) % 60) + 60) % 60;
   const yearStemObj = HEAVENLY_STEMS[yearIndex % 10];
   const yearBranchObj = EARTHLY_BRANCHES[yearIndex % 12];
 
@@ -230,15 +257,9 @@ export function getMyeongriDay(date: Date = new Date(), lang: LanguageCode = 'ko
     isoDate,
     yearGanji:
       lang === 'ko'
-        ? `${yearStemObj.kr}${yearBranchObj.kr}년`
+        ? `${yearStemObj.colorKr} ${yearBranchObj.animalKr}의 해`
         : `${ELEMENT_NAME_I18N[lang][yearStemObj.element]} ${ZODIAC_I18N[lang][yearBranchObj.animalIdx]}`,
-    dayGanji: formatDayPillar(
-      dayStemObj.element,
-      dayBranchObj.animalIdx,
-      dayStemObj.kr,
-      dayBranchObj.kr,
-      lang
-    ),
+    dayGanji: formatFriendlyDayPillar(dayStemIdx, dayBranchIdx, lang),
     dayStem: dayStemObj.kr,
     dayBranch: dayBranchObj.kr,
     element: dayStemObj.element,
@@ -262,6 +283,12 @@ export interface UserBirthInfo {
   birthDay: number;
   dayGanji: string;
   dayElement: FiveElement;
+  monthElement: FiveElement; // 절기 월주 오행 (타고난 계절 기운)
+  supportElement: FiveElement; // 내 일간을 가장 잘 돕는 행운 오행
+  hasHeavenlyUnion: boolean; // 정통 천간합 여부
+  hasBranchSixHarmony: boolean; // 정통 지지 육합 여부
+  hasBranchThreeHarmony: boolean; // 정통 지지 삼합 여부
+  hasBranchClash: boolean; // 정통 지지 육충 여부
   relationWithToday: {
     sipshin: string;
     sipshinDesc: string;
@@ -279,6 +306,8 @@ const ELEMENT_ORDER: Record<FiveElement, number> = {
   '수(水)': 4,
 };
 
+const ORDER_TO_ELEMENT: FiveElement[] = ['목(木)', '화(火)', '토(土)', '금(金)', '수(水)'];
+
 type SipshinKey =
   | 'bigyeon'
   | 'geopjae'
@@ -291,18 +320,49 @@ type SipshinKey =
   | 'pyeonin'
   | 'jeongin';
 
+// 어려운 한자어 없이, 실제 역술가가 다정하게 풀어주는 일상 표현으로 십신 기운 설명
 const SIPSHIN_I18N: Record<LanguageCode, Record<SipshinKey, { name: string; desc: string }>> = {
   ko: {
-    bigyeon: { name: '비견(比肩)', desc: '나와 뜻을 함께하는 든든한 동료와 강력한 자신감이 솟는 기운' },
-    geopjae: { name: '겁재(劫財)', desc: '치열한 경쟁 속에서 남다른 승부욕과 추진력으로 판을 뒤집는 기운' },
-    siksin: { name: '식신(食神)', desc: '창의적인 아이디어와 풍성한 식복, 즐거운 일들이 자연스럽게 풀리는 기운' },
-    sanggwan: { name: '상관(傷官)', desc: '톡톡 튀는 순발력과 매력적인 말솜씨로 주변을 사로잡는 기운' },
-    pyeonjae: { name: '편재(偏財)', desc: '뜻밖의 쏠쏠한 기회와 알짜 수익이 시원하게 열리는 재물 기운' },
-    jeongjae: { name: '정재(正財)', desc: '차곡차곡 실속이 쌓이고 정직한 노력의 대가가 분명하게 돌아오는 재물 기운' },
-    pyeongwan: { name: '편관(偏官)', desc: '과감한 결단력과 카리스마로 복잡한 난제를 한 방에 돌파하는 기운' },
-    jeonggwan: { name: '정관(正官)', desc: '윗사람과 동료들에게 두터운 신뢰를 얻고 명예와 인정을 받는 기운' },
-    pyeonin: { name: '편인(偏印)', desc: '예리한 직관과 남다른 안목으로 숨겨진 해법을 기막히게 찾아내는 기운' },
-    jeongin: { name: '정인(正印)', desc: '귀인의 따뜻한 도움과 배움, 편안한 마음의 안식을 얻는 기운' },
+    bigyeon: {
+      name: '함께 돕는 기운',
+      desc: '나와 마음이 딱 맞는 든든한 동료가 곁에 서고, 스스로에 대한 믿음이 쑥쑥 자라는 흐름입니다.',
+    },
+    geopjae: {
+      name: '승부욕과 돌파 기운',
+      desc: '선의의 경쟁 속에서 숨겨둔 추진력이 깨어나며, 과감하게 판을 내 편으로 돌릴 수 있는 흐름입니다.',
+    },
+    siksin: {
+      name: '복과 아이디어 기운',
+      desc: '기분 좋은 먹을 복과 반짝이는 창의력이 함께 들어와 일상이 부드럽고 풍요롭게 풀리는 흐름입니다.',
+    },
+    sanggwan: {
+      name: '재치와 매력 기운',
+      desc: '센스 있는 말솜씨와 남다른 순발력이 돋보여 만나는 사람마다 내 편으로 만들기 좋은 흐름입니다.',
+    },
+    pyeonjae: {
+      name: '뜻밖의 재물 기운',
+      desc: '기대하지 않았던 곳에서 알짜 기회나 기분 좋은 수익 소식이 시원하게 열리기 쉬운 흐름입니다.',
+    },
+    jeongjae: {
+      name: '차곡차곡 쌓이는 재물 기운',
+      desc: '그동안 땀 흘려 쌓아온 정직한 노력의 대가가 든든하고 분명한 실속으로 돌아오는 흐름입니다.',
+    },
+    pyeongwan: {
+      name: '강한 결단과 추진 기운',
+      desc: '복잡하게 얽힌 일도 과감한 결단력과 카리스마로 한 번에 깔끔하게 돌파해 내는 흐름입니다.',
+    },
+    jeonggwan: {
+      name: '신뢰와 인정받는 기운',
+      desc: '주변 어른이나 상사, 동료들에게 두터운 믿음을 얻어 이름값과 평판이 높아지는 흐름입니다.',
+    },
+    pyeonin: {
+      name: '번뜩이는 직감 기운',
+      desc: '남들이 미처 보지 못한 틈새와 해법을 예리한 감각으로 단번에 알아차리게 되는 흐름입니다.',
+    },
+    jeongin: {
+      name: '귀인의 도움과 배움 기운',
+      desc: '고마운 분의 따뜻한 응원과 새로운 배움이 찾아와 마음까지 편안하고 든든해지는 흐름입니다.',
+    },
   },
   en: {
     bigyeon: { name: 'Kindred Drive', desc: 'Strong self-confidence and supportive allies who share your wavelength.' },
@@ -356,41 +416,76 @@ const SIPSHIN_I18N: Record<LanguageCode, Record<SipshinKey, { name: string; desc
 
 const HARMONY_I18N: Record<LanguageCode, Record<HarmonyType, string>> = {
   ko: {
-    대길합: '대길합',
-    상생: '상생',
-    상극조율: '상극조율',
-    충돌주의: '충돌주의',
-    원만평탄: '원만평탄',
+    대길합: '찰떡궁합의 날',
+    상생: '기운이 쑥쑥 자라는 날',
+    상극조율: '균형을 맞추는 날',
+    충돌주의: '변화와 전환의 날',
+    원만평탄: '잔잔하고 평온한 날',
   },
   en: {
     대길합: 'Grand Harmony',
     상생: 'Synergy Flow',
     상극조율: 'Balanced Shift',
-    충돌주의: 'Mindful Balance',
+    충돌주의: 'Mindful Turning Point',
     원만평탄: 'Smooth Stability',
   },
   es: {
     대길합: 'Gran Armonía',
     상생: 'Sinergia Plena',
     상극조율: 'Ajuste Positivo',
-    충돌주의: 'Calma Prudente',
+    충돌주의: 'Giro Prudente',
     원만평탄: 'Flujo Sereno',
   },
   fr: {
     대길합: 'Grande Harmonie',
     상생: 'Synergie Vive',
     상극조율: 'Équilibre Actif',
-    충돌주의: 'Prudence Sereine',
+    충돌주의: 'Tournant Réfléchi',
     원만평탄: 'Flux Paisible',
   },
   ru: {
     대길합: 'Великая гармония',
     상생: 'Синергия дня',
     상극조율: 'Гибкий баланс',
-    충돌주의: 'Осмотрительность',
+    충돌주의: 'Точка перемен',
     원만평탄: 'Ровный поток',
   },
 };
+
+// 정통 지지 육합(Six Harmonies) 테이블: 자축(0-1), 인해(2-11), 묘술(3-10), 진유(4-9), 사신(5-8), 오미(6-7)
+function isBranchSixHarmony(a: number, b: number): boolean {
+  const pairs: [number, number][] = [
+    [0, 1],
+    [2, 11],
+    [3, 10],
+    [4, 9],
+    [5, 8],
+    [6, 7],
+  ];
+  return pairs.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+}
+
+// 정통 지지 삼합(Three Harmonies) 테이블: 신자진(8-0-4), 해묘미(11-3-7), 인오술(2-6-10), 사유축(5-9-1)
+function isBranchThreeHarmony(a: number, b: number): boolean {
+  if (a === b) return false;
+  const groups = [
+    [8, 0, 4],
+    [11, 3, 7],
+    [2, 6, 10],
+    [5, 9, 1],
+  ];
+  return groups.some((g) => g.includes(a) && g.includes(b));
+}
+
+// 정통 천간합(Heavenly Stem Union): 갑기(0-5), 을경(1-6), 병신(2-7), 정임(3-8), 무계(4-9)
+function isHeavenlyStemUnion(a: number, b: number): boolean {
+  return Math.abs(a - b) === 5;
+}
+
+// 정통 지지 육충(Six Clashes): 자오, 축미, 인신, 묘유, 진술, 사해
+function isBranchClash(a: number, b: number): boolean {
+  return (a + 6) % 12 === b;
+}
 
 function calculateSipshin(
   myElement: FiveElement,
@@ -429,8 +524,14 @@ export function getUserBirthInfo(
       birthYear: 1995,
       birthMonth: 1,
       birthDay: 1,
-      dayGanji: formatDayPillar('목(木)', 4, '갑', '자', lang),
+      dayGanji: formatFriendlyDayPillar(0, 0, lang),
       dayElement: '목(木)',
+      monthElement: '목(木)',
+      supportElement: '수(水)',
+      hasHeavenlyUnion: false,
+      hasBranchSixHarmony: false,
+      hasBranchThreeHarmony: false,
+      hasBranchClash: false,
       relationWithToday: {
         sipshin: fallbackSipshin.name,
         sipshinDesc: fallbackSipshin.desc,
@@ -442,7 +543,10 @@ export function getUserBirthInfo(
 
   const parts = birthDateStr.split('-').map(Number);
   const [y, m, d] = parts;
-  const zodiac = ZODIAC_I18N[lang][((y % 12) + 12) % 12];
+
+  // 입춘(2/4) 기준 정통 띠 산출
+  const sajuBirthYear = getSajuYear(y, m, d);
+  const zodiac = ZODIAC_I18N[lang][((sajuBirthYear % 12) + 12) % 12];
 
   let age = todayDate.getFullYear() - y;
   const mDiff = todayDate.getMonth() + 1 - m;
@@ -459,46 +563,61 @@ export function getUserBirthInfo(
   else if (age < 60) ageGroup = '50대';
   else ageGroup = '60대이상';
 
-  const refUtc = Date.UTC(1900, 0, 1);
-  const targetUtc = Date.UTC(y, m - 1, d);
-  const diffDays = Math.floor((targetUtc - refUtc) / 86_400_000);
-  const birthDayIndex = (((10 + diffDays) % 60) + 60) % 60;
-
-  const birthDayStemObj = HEAVENLY_STEMS[birthDayIndex % 10];
-  const birthDayBranchObj = EARTHLY_BRANCHES[birthDayIndex % 12];
-  const dayGanji = formatDayPillar(
-    birthDayStemObj.element,
-    birthDayBranchObj.animalIdx,
-    birthDayStemObj.kr,
-    birthDayBranchObj.kr,
-    lang
-  );
+  // 정통 사주 일주 (출생일 60갑자)
+  const birthDayIndex = getDayGanjiIndex(y, m, d);
+  const birthDayStemIdx = birthDayIndex % 10;
+  const birthDayBranchIdx = birthDayIndex % 12;
+  const birthDayStemObj = HEAVENLY_STEMS[birthDayStemIdx];
+  const dayGanji = formatFriendlyDayPillar(birthDayStemIdx, birthDayBranchIdx, lang);
   const dayElement = birthDayStemObj.element;
 
-  const todayTargetUtc = Date.UTC(
+  // 정통 사주 월주 (절기 + 오호둔법)
+  const birthYearStemIdx = (((sajuBirthYear - 4) % 10) + 10) % 10;
+  const solarMonthOrder = getSolarMonthOrder(m, d); // 0=인월 .. 11=축월
+  const monthBranchIdx = (2 + solarMonthOrder) % 12;
+  const monthStemStart = ((birthYearStemIdx % 5) * 2 + 2) % 10;
+  const monthStemIdx = (monthStemStart + solarMonthOrder) % 10;
+  const monthElement = EARTHLY_BRANCHES[monthBranchIdx].element;
+  void monthStemIdx;
+
+  // 나를 가장 잘 돕는 용신 근사(인성: 나를 생하는 오행)
+  const supportElement = ORDER_TO_ELEMENT[(ELEMENT_ORDER[dayElement] + 4) % 5];
+
+  // 오늘 날짜 일진 인덱스
+  const todayDayIndex = getDayGanjiIndex(
     todayDate.getFullYear(),
-    todayDate.getMonth(),
+    todayDate.getMonth() + 1,
     todayDate.getDate()
   );
-  const todayDiffDays = Math.floor((todayTargetUtc - refUtc) / 86_400_000);
-  const todayDayIndex = (((10 + todayDiffDays) % 60) + 60) % 60;
-  const todayStemObj = HEAVENLY_STEMS[todayDayIndex % 10];
+  const todayStemIdx = todayDayIndex % 10;
+  const todayBranchIdx = todayDayIndex % 12;
+  const todayStemObj = HEAVENLY_STEMS[todayStemIdx];
 
   const sipshinInfo = calculateSipshin(
     dayElement,
-    birthDayIndex % 10,
+    birthDayStemIdx,
     todayStemObj.element,
-    todayDayIndex % 10,
+    todayStemIdx,
     lang
   );
 
-  let harmonyType: HarmonyType = '상생';
-  const diffBranch = Math.abs((birthDayIndex % 12) - (todayDayIndex % 12));
-  if (diffBranch === 6) {
-    harmonyType = '충돌주의';
-  } else if (diffBranch === 4 || diffBranch === 8) {
+  // 정통 천간합 / 지지 육합 / 삼합 / 육충 판별
+  const hasHeavenlyUnion = isHeavenlyStemUnion(birthDayStemIdx, todayStemIdx);
+  const hasBranchSixHarmony = isBranchSixHarmony(birthDayBranchIdx, todayBranchIdx);
+  const hasBranchThreeHarmony = isBranchThreeHarmony(birthDayBranchIdx, todayBranchIdx);
+  const hasBranchClash = isBranchClash(birthDayBranchIdx, todayBranchIdx);
+
+  const elemDiff = (ELEMENT_ORDER[todayStemObj.element] - ELEMENT_ORDER[dayElement] + 5) % 5;
+
+  let harmonyType: HarmonyType;
+  if (hasHeavenlyUnion || hasBranchSixHarmony || hasBranchThreeHarmony) {
     harmonyType = '대길합';
-  } else if (diffBranch === 1 || diffBranch === 2) {
+  } else if (hasBranchClash) {
+    harmonyType = '충돌주의';
+  } else if (elemDiff === 4 || elemDiff === 1) {
+    // 나를 생하거나(인성) 내가 자연스럽게 펼치는(식상) 상생 흐름
+    harmonyType = '상생';
+  } else if (elemDiff === 0) {
     harmonyType = '원만평탄';
   } else {
     harmonyType = '상극조율';
@@ -519,6 +638,12 @@ export function getUserBirthInfo(
     birthDay: d,
     dayGanji,
     dayElement,
+    monthElement,
+    supportElement,
+    hasHeavenlyUnion,
+    hasBranchSixHarmony,
+    hasBranchThreeHarmony,
+    hasBranchClash,
     relationWithToday: {
       sipshin: sipshinInfo.name,
       sipshinDesc: sipshinInfo.desc,

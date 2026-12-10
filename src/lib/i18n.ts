@@ -265,7 +265,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
 
     generatingTitle: '오늘의 운세를 정밀 분석하고 있습니다...',
     generatingDescNoScan: (name) =>
-      `${name ? `${name}님의 ` : ''}생년월일과 오늘 일진의 사주 명리 궁합을 통해`,
+      `${name ? `${name}님의 ` : ''}생년월일과 오늘 들어오는 사주 기운의 조화를 살펴`,
     generatingDescScan: (name) =>
       `${name ? `${name}님의 ` : ''}오늘 스캔된 얼굴 상태와 생년월일을 조합해`,
     generatingDescLine2: '사업, 재물, 연애, 학업, 건강 운세를 풀고 있습니다.',
@@ -273,16 +273,16 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     formatUserName: (name) => `${name}님`,
     modeTagSaju: '사주',
     modeTagFace: '관상',
-    badgeSajuLabel: '사주 명리',
+    badgeSajuLabel: '사주 기운',
     badgeFaceLabel: '오늘의 관상',
     todayScoreLabel: '오늘 운세',
     outOf100: '100점 만점',
     overallReadingTitle: '오늘의 총운 풀이',
-    faceCardTitleNoScan: '오늘의 사주 일진 & 기운 분석',
+    faceCardTitleNoScan: '오늘의 사주와 타고난 기운 궁합',
     faceCardTitleScan: '오늘 스캔된 얼굴 표정 상태',
-    tagDayPillar: (val) => `일진 · ${val}`,
+    tagDayPillar: (val) => `오늘의 기운 · ${val}`,
     tagElement: (val) => `오행 · ${val}`,
-    tagEnergy: (val) => `에너지 · ${val}`,
+    tagEnergy: (val) => `흐름 · ${val}`,
     tagSmile: (score) => `미소 지수 ${score}%`,
     tagFaceShape: (val) => `얼굴형 · ${val}`,
     scoreUnit: (score) => `${score}점`,
@@ -297,8 +297,8 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
 
     settingsTitle: '운세 생성 엔진 설정',
     closeAria: '닫기',
-    localEngineTitle: '내장 관상·명리 엔진 (기본 · API 키 불필요)',
-    localEngineDesc: '얼굴 스캔 수치와 오늘의 60갑자 오행을 조합해 무료로 즉시 운세를 생성합니다.',
+    localEngineTitle: '내장 관상·사주 엔진 (기본 · API 키 불필요)',
+    localEngineDesc: '얼굴 스캔 수치와 오늘의 사주 기운을 조합해 무료로 즉시 운세를 생성합니다.',
     geminiEngineTitle: 'Google Gemini AI 실시간 생성 (선택)',
     geminiEngineDesc: '직접 발급받은 Gemini API 키를 입력하면 매번 새로운 문장의 AI 운세를 생성합니다.',
     geminiKeyLabel: 'Gemini API Key (브라우저 로컬에만 저장됨)',
@@ -949,11 +949,11 @@ export const NOSE_TYPE_I18N: Record<LanguageCode, Record<NoseType, string>> = {
 
 export const ELEMENT_NAME_I18N: Record<LanguageCode, Record<FiveElement, string>> = {
   ko: {
-    '목(木)': '목(木)',
-    '화(火)': '화(火)',
-    '토(土)': '토(土)',
-    '금(金)': '금(金)',
-    '수(水)': '수(水)',
+    '목(木)': '나무 기운',
+    '화(火)': '불 기운',
+    '토(土)': '흙 기운',
+    '금(金)': '쇠 기운',
+    '수(水)': '물 기운',
   },
   en: {
     '목(木)': 'Wood',
