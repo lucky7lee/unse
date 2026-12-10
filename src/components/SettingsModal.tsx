@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import { X, Sparkles, KeyRound, Cpu } from 'lucide-react';
-import { AppSettings } from '../types/fortune';
+import { AppSettings, LanguageCode } from '../types/fortune';
+import { UI_TEXT } from '../lib/i18n';
 
 interface SettingsModalProps {
+  lang: LanguageCode;
   settings: AppSettings;
   onSave: (next: AppSettings) => void;
   onClose: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
+  lang,
   settings,
   onSave,
   onClose,
 }) => {
+  const t = UI_TEXT[lang];
   const [engine, setEngine] = useState<'local' | 'gemini'>(settings.engine);
   const [geminiApiKey, setGeminiApiKey] = useState(settings.geminiApiKey);
   const [geminiModel, setGeminiModel] = useState(
@@ -41,13 +45,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            gap: 8,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Sparkles size={18} color="#fae49e" />
-            <strong style={{ fontSize: 16 }}>운세 생성 엔진 설정</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+            <Sparkles size={18} color="#fae49e" style={{ flexShrink: 0 }} />
+            <strong style={{ fontSize: 16 }}>{t.settingsTitle}</strong>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="닫기">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label={t.closeAria}
+            style={{ flexShrink: 0 }}
+          >
             <X size={18} />
           </button>
         </div>
@@ -77,12 +88,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               style={{ marginTop: 3 }}
             />
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, fontSize: 14 }}>
-                <Cpu size={14} color="#fae49e" />
-                <span>내장 관상·명리 엔진 (기본 · API 키 불필요)</span>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: 1.35,
+                }}
+              >
+                <Cpu size={14} color="#fae49e" style={{ flexShrink: 0 }} />
+                <span>{t.localEngineTitle}</span>
               </div>
-              <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
-                얼굴 스캔 수치와 오늘의 60갑자 오행을 조합해 무료로 즉시 운세를 생성합니다.
+              <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                {t.localEngineDesc}
               </p>
             </div>
           </label>
@@ -111,12 +131,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               style={{ marginTop: 3 }}
             />
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, fontSize: 14 }}>
-                <KeyRound size={14} color="#fae49e" />
-                <span>Google Gemini AI 실시간 생성 (선택)</span>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: 1.35,
+                }}
+              >
+                <KeyRound size={14} color="#fae49e" style={{ flexShrink: 0 }} />
+                <span>{t.geminiEngineTitle}</span>
               </div>
-              <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
-                직접 발급받은 Gemini API 키를 입력하면 매번 새로운 문장의 AI 운세를 생성합니다.
+              <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                {t.geminiEngineDesc}
               </p>
             </div>
           </label>
@@ -125,8 +154,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {engine === 'gemini' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
-              <label style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
-                Gemini API Key (브라우저 로컬에만 저장됨)
+              <label
+                style={{
+                  fontSize: 12,
+                  color: 'var(--text-secondary)',
+                  display: 'block',
+                  marginBottom: 6,
+                }}
+              >
+                {t.geminiKeyLabel}
               </label>
               <input
                 type="password"
@@ -138,8 +174,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             <div>
-              <label style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
-                모델 이름
+              <label
+                style={{
+                  fontSize: 12,
+                  color: 'var(--text-secondary)',
+                  display: 'block',
+                  marginBottom: 6,
+                }}
+              >
+                {t.geminiModelLabel}
               </label>
               <input
                 type="text"
@@ -152,7 +195,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         )}
 
         <button type="submit" className="btn-gold">
-          설정 저장하기
+          {t.saveSettingsBtn}
         </button>
       </form>
     </div>

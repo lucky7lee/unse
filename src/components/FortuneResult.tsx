@@ -11,9 +11,17 @@ import {
   Home,
   Compass,
 } from 'lucide-react';
-import { FortuneCategory, FortuneResultData } from '../types/fortune';
+import { FortuneCategory, FortuneResultData, LanguageCode } from '../types/fortune';
+import {
+  ELEMENT_NAME_I18N,
+  EXPRESSION_I18N,
+  FACE_SHAPE_I18N,
+  UI_TEXT,
+  localizeGender,
+} from '../lib/i18n';
 
 interface FortuneResultProps {
+  lang: LanguageCode;
   fortune: FortuneResultData;
   onRescan: () => void;
   onGoHome: () => void;
@@ -36,10 +44,12 @@ const CATEGORY_COLORS: Record<FortuneCategory['id'], string> = {
 };
 
 export const FortuneResult: React.FC<FortuneResultProps> = ({
+  lang,
   fortune,
   onRescan,
   onGoHome,
 }) => {
+  const t = UI_TEXT[lang];
   const { user, zodiac, metrics, myeongri, scanMode } = fortune;
   const isNoScan = scanMode === 'no-scan';
 
@@ -78,6 +88,10 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
     }
   };
 
+  const localizedElement = ELEMENT_NAME_I18N[lang][myeongri.element];
+  const localizedFaceShape = FACE_SHAPE_I18N[lang][metrics.faceShape];
+  const localizedExpression = EXPRESSION_I18N[lang][metrics.expression];
+
   return (
     <main
       className="result-wrap"
@@ -92,13 +106,17 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       onTouchEnd={handleTouchEnd}
     >
       {/* 1. 상단 사용자 프로필 & 오늘 운세 메인 카드 */}
-      <section className="gold-card" style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '18px 16px' }}>
+      <section
+        className="gold-card"
+        style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '18px 16px' }}
+      >
         {/* 상단 프로필 및 일진 바 */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             paddingBottom: 10,
             gap: 8,
@@ -108,15 +126,18 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
               gap: 6,
               fontSize: 13,
               color: 'var(--gold-light)',
             }}
           >
-            <Sparkles size={14} color="#fde68a" />
-            <strong style={{ fontSize: 14.5, color: '#ffffff' }}>{user.name}님</strong>
+            <Sparkles size={14} color="#fde68a" style={{ flexShrink: 0 }} />
+            <strong style={{ fontSize: 14.5, color: '#ffffff' }}>
+              {t.formatUserName(user.name)}
+            </strong>
             <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-              ({user.gender || '남성'} · {zodiac})
+              ({localizeGender(user.gender, lang)} · {zodiac})
             </span>
           </div>
 
@@ -131,11 +152,11 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               flexShrink: 0,
             }}
           >
-            {myeongri.dateText} {isNoScan ? '· 사주' : '· 관상'}
+            {myeongri.dateText} · {isNoScan ? t.modeTagSaju : t.modeTagFace}
           </span>
         </div>
 
-        {/* 중앙 비주얼: 사진(또는 사주엠블럼) & 종합 점수 듀얼 배칭 */}
+        {/* 중앙 비주얼: 사진(또는 사주엠블럼) & 종합 점수 듀얼 배치 */}
         <div
           style={{
             display: 'flex',
@@ -150,7 +171,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             {!isNoScan && metrics.snapshotDataUrl ? (
               <img
                 src={metrics.snapshotDataUrl}
-                alt="스캔된 얼굴"
+                alt={t.badgeFaceLabel}
                 style={{
                   width: 74,
                   height: 74,
@@ -166,7 +187,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   width: 74,
                   height: 74,
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(15, 18, 32, 0.95))',
+                  background:
+                    'radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(15, 18, 32, 0.95))',
                   border: '2.5px solid var(--gold-main)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -179,7 +201,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               </div>
             )}
             <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>
-              {isNoScan ? '사주 명리' : '오늘의 관상'}
+              {isNoScan ? t.badgeSajuLabel : t.badgeFaceLabel}
             </span>
           </div>
 
@@ -188,7 +210,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             style={{
               width: 1,
               height: 52,
-              background: 'linear-gradient(180deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.05))',
+              background:
+                'linear-gradient(180deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.05))',
             }}
           />
 
@@ -199,7 +222,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 width: 74,
                 height: 74,
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(15, 18, 32, 0.95))',
+                background:
+                  'radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(15, 18, 32, 0.95))',
                 border: '2.5px solid var(--gold-main)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -226,12 +250,10 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   fontWeight: 600,
                 }}
               >
-                오늘 운세
+                {t.todayScoreLabel}
               </span>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>
-              100점 만점
-            </span>
+            <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>{t.outOf100}</span>
           </div>
         </div>
 
@@ -240,8 +262,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           <h1
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'calc(21px * var(--fortune-font-scale, 1))',
-              lineHeight: 1.35,
+              fontSize: `calc(${lang === 'ko' ? 21 : 19.5}px * var(--fortune-font-scale, 1))`,
+              lineHeight: 1.38,
               color: '#fff9e5',
               margin: '0 0 6px',
               textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
@@ -251,7 +273,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           </h1>
           <p
             style={{
-              fontSize: 'calc(12.8px * var(--fortune-font-scale, 1))',
+              fontSize: 'calc(12.5px * var(--fortune-font-scale, 1))',
               color: 'var(--text-secondary)',
               margin: 0,
               lineHeight: 1.45,
@@ -284,7 +306,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             }}
           >
             <span>✦</span>
-            <span>오늘의 총운 풀이</span>
+            <span>{t.overallReadingTitle}</span>
           </div>
           <p
             style={{
@@ -303,27 +325,27 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       <section className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {isNoScan ? (
-            <Compass size={16} color="#fde68a" />
+            <Compass size={16} color="#fde68a" style={{ flexShrink: 0 }} />
           ) : (
-            <Smile size={16} color="#fde68a" />
+            <Smile size={16} color="#fde68a" style={{ flexShrink: 0 }} />
           )}
           <strong style={{ fontSize: 14.5, color: 'var(--gold-light)' }}>
-            {isNoScan ? '오늘의 사주 일진 & 기운 분석' : '오늘 스캔된 얼굴 표정 상태'}
+            {isNoScan ? t.faceCardTitleNoScan : t.faceCardTitleScan}
           </strong>
         </div>
 
         <div className="tag-row">
           {isNoScan ? (
             <>
-              <span className="tag-pill">일진 · {myeongri.dayGanji}</span>
-              <span className="tag-pill">오행 · {myeongri.element}</span>
-              <span className="tag-pill">에너지 · {myeongri.elementKeyword}</span>
+              <span className="tag-pill">{t.tagDayPillar(myeongri.dayGanji)}</span>
+              <span className="tag-pill">{t.tagElement(localizedElement)}</span>
+              <span className="tag-pill">{t.tagEnergy(myeongri.elementKeyword)}</span>
             </>
           ) : (
             <>
-              <span className="tag-pill">미소 지수 {metrics.smileScore}%</span>
-              <span className="tag-pill">얼굴형 · {metrics.faceShape}</span>
-              <span className="tag-pill">{metrics.expression}</span>
+              <span className="tag-pill">{t.tagSmile(metrics.smileScore)}</span>
+              <span className="tag-pill">{t.tagFaceShape(localizedFaceShape)}</span>
+              <span className="tag-pill">{localizedExpression}</span>
             </>
           )}
         </div>
@@ -332,7 +354,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           style={{
             margin: 0,
             fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
-            lineHeight: 1.6,
+            lineHeight: 1.62,
             color: 'var(--text-secondary)',
           }}
         >
@@ -383,16 +405,24 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   {icon}
                   <span>{cat.title}</span>
                 </div>
-                <span className="cat-score-pill" style={{ color }}>
-                  {cat.score}점
+                <span className="cat-score-pill" style={{ color, flexShrink: 0 }}>
+                  {t.scoreUnit(cat.score)}
                 </span>
               </div>
-              <strong style={{ fontSize: 'calc(14px * var(--fortune-font-scale, 1))', color: '#fff8e7' }}>{cat.summary}</strong>
+              <strong
+                style={{
+                  fontSize: 'calc(14px * var(--fortune-font-scale, 1))',
+                  color: '#fff8e7',
+                  lineHeight: 1.45,
+                }}
+              >
+                {cat.summary}
+              </strong>
               <p
                 style={{
                   margin: 0,
                   fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
-                  lineHeight: 1.6,
+                  lineHeight: 1.62,
                   color: 'var(--text-secondary)',
                 }}
               >
@@ -406,16 +436,23 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       {/* 4. 오늘의 행운 팁 */}
       <section className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Sparkles size={16} color="#fae49e" />
+          <Sparkles size={16} color="#fae49e" style={{ flexShrink: 0 }} />
           <strong style={{ fontSize: 14.5, color: 'var(--gold-light)' }}>
-            오늘의 행운 팁
+            {t.luckyTipsTitle}
           </strong>
         </div>
 
         <div className="lucky-grid">
           <div className="lucky-box">
-            <span>행운의 색상</span>
-            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <span>{t.luckyColorLabel}</span>
+            <strong
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                lineHeight: 1.35,
+              }}
+            >
               <i
                 style={{
                   width: 10,
@@ -423,36 +460,64 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   borderRadius: '50%',
                   background: fortune.lucky.colorHex,
                   display: 'inline-block',
+                  flexShrink: 0,
                 }}
               />
-              {fortune.lucky.color}
+              <span>{fortune.lucky.color}</span>
             </strong>
           </div>
           <div className="lucky-box">
-            <span>행운의 숫자</span>
+            <span>{t.luckyNumberLabel}</span>
             <strong>{fortune.lucky.number}</strong>
           </div>
           <div className="lucky-box" style={{ gridColumn: '1 / -1' }}>
-            <span>오늘 하면 좋은 일</span>
-            <strong style={{ fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))' }}>{fortune.lucky.action}</strong>
+            <span>{t.luckyActionLabel}</span>
+            <strong
+              style={{
+                fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
+                lineHeight: 1.5,
+                display: 'block',
+              }}
+            >
+              {fortune.lucky.action}
+            </strong>
           </div>
           <div className="lucky-box" style={{ gridColumn: '1 / -1' }}>
-            <span>오늘 주의할 점</span>
-            <strong style={{ color: '#fcd34d', fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))' }}>{fortune.lucky.caution}</strong>
+            <span>{t.luckyCautionLabel}</span>
+            <strong
+              style={{
+                color: '#fcd34d',
+                fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
+                lineHeight: 1.5,
+                display: 'block',
+              }}
+            >
+              {fortune.lucky.caution}
+            </strong>
           </div>
         </div>
       </section>
 
       {/* 5. 하단 버튼 (처음(메인)으로 / 다시 스캔하기) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
-        <button type="button" className="btn-gold" onClick={onGoHome}>
-          <Home size={16} />
-          <span>처음(메인)으로</span>
+        <button
+          type="button"
+          className="btn-gold"
+          onClick={onGoHome}
+          style={{ padding: '14px 10px', fontSize: 14, lineHeight: 1.25 }}
+        >
+          <Home size={16} style={{ flexShrink: 0 }} />
+          <span>{t.btnGoHome}</span>
         </button>
 
-        <button type="button" className="btn-secondary" onClick={onRescan}>
-          <RotateCcw size={16} />
-          <span>{isNoScan ? '다시 보기' : '다시 스캔하기'}</span>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={onRescan}
+          style={{ padding: '14px 10px', fontSize: 14, lineHeight: 1.25 }}
+        >
+          <RotateCcw size={16} style={{ flexShrink: 0 }} />
+          <span>{isNoScan ? t.btnViewAgain : t.btnRescan}</span>
         </button>
       </div>
     </main>

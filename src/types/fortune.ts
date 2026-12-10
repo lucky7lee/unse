@@ -1,3 +1,5 @@
+export type LanguageCode = 'ko' | 'en' | 'es' | 'fr' | 'ru';
+
 export type FaceShapeType =
   | '계란형'
   | '둥근형'
@@ -119,6 +121,7 @@ export interface FortuneResultData {
   myeongri: MyeongriDay;
   metrics: FaceMetrics;
   scanMode: 'camera' | 'photo' | 'no-scan';
+  lang: LanguageCode;
 }
 
 export interface AppSettings {

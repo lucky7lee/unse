@@ -10,9 +10,11 @@ import {
   Wand2,
   AlertCircle,
 } from 'lucide-react';
-import { MyeongriDay, UserProfile } from '../types/fortune';
+import { LanguageCode, MyeongriDay, UserProfile } from '../types/fortune';
+import { UI_TEXT } from '../lib/i18n';
 
 interface LandingViewProps {
+  lang: LanguageCode;
   myeongri: MyeongriDay;
   user: UserProfile;
   onChangeUser: (next: UserProfile) => void;
@@ -28,6 +30,7 @@ const YEARS = Array.from({ length: CURRENT_YEAR - 1920 + 1 }, (_, i) => CURRENT_
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export const LandingView: React.FC<LandingViewProps> = ({
+  lang,
   myeongri,
   user,
   onChangeUser,
@@ -37,9 +40,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
   isPhotoAnalyzing,
   photoError,
 }) => {
+  const t = UI_TEXT[lang];
   const fileInputRef = useRef<HTMLInputElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const [validationErrorKey, setValidationErrorKey] = useState<'name' | 'birth' | null>(null);
 
   // user.birthDate ("YYYY-MM-DD")를 년, 월, 일로 분해
   const [selectedYear, setSelectedYear] = useState('');
@@ -65,7 +69,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const days = Array.from({ length: maxDays }, (_, i) => i + 1);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValidationError(null);
+    setValidationErrorKey(null);
     onChangeUser({ ...user, name: e.target.value });
   };
 
@@ -74,7 +78,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   };
 
   const handleBirthChange = (y: string, m: string, d: string) => {
-    setValidationError(null);
+    setValidationErrorKey(null);
     setSelectedYear(y);
     setSelectedMonth(m);
 
@@ -98,15 +102,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
   const validateAndProceed = (action: () => void) => {
     if (!user.name.trim()) {
-      setValidationError('성명을 입력해 주세요.');
+      setValidationErrorKey('name');
       nameInputRef.current?.focus();
       return;
     }
     if (!selectedYear || !selectedMonth || !selectedDay || !user.birthDate) {
-      setValidationError('생년월일(년, 월, 일)을 모두 선택해 주세요.');
+      setValidationErrorKey('birth');
       return;
     }
-    setValidationError(null);
+    setValidationErrorKey(null);
     action();
   };
 
@@ -132,31 +136,50 @@ export const LandingView: React.FC<LandingViewProps> = ({
     }
   };
 
+  const validationMessage =
+    validationErrorKey === 'name'
+      ? t.valNameRequired
+      : validationErrorKey === 'birth'
+      ? t.valBirthRequired
+      : null;
+
   return (
     <main className="landing-wrap" style={{ gap: 20 }}>
       {/* 상단 날짜 및 헤더 */}
       <div style={{ textAlign: 'center', marginTop: 6 }}>
         <div className="day-badge" style={{ marginBottom: 14 }}>
-          <Sparkles size={13} />
-          <span>{myeongri.dateText} 오늘의 운세</span>
+          <Sparkles size={13} style={{ flexShrink: 0 }} />
+          <span>{t.todayBadge(myeongri.dateText)}</span>
         </div>
 
-        <h1 className="hero-title" style={{ fontSize: 30, margin: '0 0 8px' }}>
-          매일 관상 운세
+        <h1
+          className="hero-title"
+          style={{
+            fontSize: lang === 'ko' ? 30 : 26,
+            margin: '0 0 8px',
+          }}
+        >
+          {t.appTitle}
         </h1>
-        <p className="hero-sub" style={{ fontSize: 14 }}>
-          오늘의 얼굴 상태와 생년월일을 확인해
+        <p className="hero-sub" style={{ fontSize: 13.5 }}>
+          {t.heroSubLine1}
           <br />
-          사업, 재물, 연애, 학업 운세를 풀어드립니다.
+          {t.heroSubLine2}
         </p>
       </div>
 
       {/* 정보 입력 및 스캔 시작 카드 */}
       <div className="gold-card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {/* 성명 & 성별 행 (가로 나란히 배치) */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 96px', gap: 8 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1fr) minmax(96px, 112px)',
+            gap: 8,
+          }}
+        >
           {/* 성명 입력 */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
             <label
               style={{
                 fontSize: 13,
@@ -167,22 +190,22 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 gap: 6,
               }}
             >
-              <User size={15} />
-              <span>성명 (이름)</span>
+              <User size={15} style={{ flexShrink: 0 }} />
+              <span>{t.nameLabel}</span>
             </label>
             <input
               ref={nameInputRef}
               type="text"
               className="input-field"
-              placeholder="예: 홍길동"
+              placeholder={t.namePlaceholder}
               value={user.name}
               onChange={handleNameChange}
-              maxLength={20}
+              maxLength={24}
             />
           </div>
 
           {/* 성별 선택 */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
             <label
               style={{
                 fontSize: 13,
@@ -193,18 +216,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 gap: 6,
               }}
             >
-              <Users size={15} />
-              <span>성별</span>
+              <Users size={15} style={{ flexShrink: 0 }} />
+              <span>{t.genderLabel}</span>
             </label>
             <select
               className="input-field birth-select"
               value={user.gender || '남성'}
               onChange={handleGenderChange}
-              aria-label="성별 선택"
+              aria-label={t.genderAria}
               style={{ padding: '12px 24px 12px 10px', height: '100%' }}
             >
-              <option value="남성">남성</option>
-              <option value="여성">여성</option>
+              <option value="남성">{t.genderMale}</option>
+              <option value="여성">{t.genderFemale}</option>
             </select>
           </div>
         </div>
@@ -221,22 +244,29 @@ export const LandingView: React.FC<LandingViewProps> = ({
               gap: 6,
             }}
           >
-            <Calendar size={15} />
-            <span>생년월일 선택</span>
+            <Calendar size={15} style={{ flexShrink: 0 }} />
+            <span>{t.birthDateLabel}</span>
           </label>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '112px 82px 82px', gap: 8, maxWidth: '100%' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(92px, 114px) minmax(78px, 90px) minmax(72px, 84px)',
+              gap: 8,
+              maxWidth: '100%',
+            }}
+          >
             {/* 년도 선택 콤보 박스 */}
             <select
               className="input-field birth-select"
               value={selectedYear}
               onChange={(e) => handleBirthChange(e.target.value, selectedMonth, selectedDay)}
-              aria-label="태어난 해 선택"
+              aria-label={t.yearAria}
             >
-              <option value="">년도</option>
+              <option value="">{t.yearPlaceholder}</option>
               {YEARS.map((y) => (
                 <option key={y} value={y}>
-                  {y}년
+                  {t.formatYearOption(y)}
                 </option>
               ))}
             </select>
@@ -246,12 +276,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
               className="input-field birth-select"
               value={selectedMonth}
               onChange={(e) => handleBirthChange(selectedYear, e.target.value, selectedDay)}
-              aria-label="태어난 월 선택"
+              aria-label={t.monthAria}
             >
-              <option value="">월</option>
+              <option value="">{t.monthPlaceholder}</option>
               {MONTHS.map((m) => (
                 <option key={m} value={m}>
-                  {m}월
+                  {t.formatMonthOption(m)}
                 </option>
               ))}
             </select>
@@ -261,12 +291,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
               className="input-field birth-select"
               value={selectedDay}
               onChange={(e) => handleBirthChange(selectedYear, selectedMonth, e.target.value)}
-              aria-label="태어난 일 선택"
+              aria-label={t.dayAria}
             >
-              <option value="">일</option>
+              <option value="">{t.dayPlaceholder}</option>
               {days.map((d) => (
                 <option key={d} value={d}>
-                  {d}일
+                  {t.formatDayOption(d)}
                 </option>
               ))}
             </select>
@@ -274,7 +304,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
 
         {/* 유효성 검사 에러 메시지 */}
-        {validationError && (
+        {validationMessage && (
           <div
             style={{
               display: 'flex',
@@ -288,8 +318,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
               color: '#fca5a5',
             }}
           >
-            <AlertCircle size={16} />
-            <span>{validationError}</span>
+            <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            <span>{validationMessage}</span>
           </div>
         )}
 
@@ -312,10 +342,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
           className="btn-gold"
           onClick={handleStartCameraClick}
           disabled={isPhotoAnalyzing}
-          style={{ marginTop: 4 }}
+          style={{ marginTop: 4, fontSize: lang === 'ko' ? 16 : 14.5, padding: '15px 14px' }}
         >
-          <Camera size={20} />
-          <span>얼굴 스캔하고 오늘 운세 보기</span>
+          <Camera size={20} style={{ flexShrink: 0 }} />
+          <span>{t.btnStartScan}</span>
         </button>
 
         <input
@@ -332,10 +362,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
             className="btn-secondary"
             onClick={handleUploadPhotoClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 10px', fontSize: 13.5 }}
+            style={{ padding: '12px 8px', fontSize: 13, lineHeight: 1.25 }}
           >
-            <ImagePlus size={16} />
-            <span>{isPhotoAnalyzing ? '분석 중...' : '사진 올리기'}</span>
+            <ImagePlus size={16} style={{ flexShrink: 0 }} />
+            <span>{isPhotoAnalyzing ? t.btnAnalyzing : t.btnUploadPhoto}</span>
           </button>
 
           <button
@@ -343,10 +373,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
             className="btn-ghost"
             onClick={handleNoScanClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 10px', fontSize: 13.5 }}
+            style={{ padding: '12px 8px', fontSize: 13, lineHeight: 1.25 }}
           >
-            <Wand2 size={15} />
-            <span>스캔없는 운세</span>
+            <Wand2 size={15} style={{ flexShrink: 0 }} />
+            <span>{t.btnNoScan}</span>
           </button>
         </div>
       </div>
@@ -369,9 +399,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
       >
         <ShieldCheck size={15} color="#34d399" style={{ flexShrink: 0 }} />
         <span>
-          카메라 영상은 외부로 전송되지 않고
+          {t.privacyLine1}
           <br />
-          기기에서만 안전하게 분석됩니다
+          {t.privacyLine2}
         </span>
       </div>
     </main>

@@ -1,9 +1,10 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
-import { Settings, Sparkles } from 'lucide-react';
+import { Globe, Settings, Sparkles } from 'lucide-react';
 import {
   AppSettings,
   FaceMetrics,
   FortuneResultData,
+  LanguageCode,
   UserProfile,
 } from './types/fortune';
 import { getMyeongriDay } from './lib/myeongri';
@@ -11,7 +12,17 @@ import {
   extractFaceMetrics,
   getImageFaceLandmarker,
 } from './lib/faceAnalyzer';
-import { generateFortune, createNoScanMetrics } from './lib/fortuneGenerator';
+import {
+  generateFortune,
+  generateLocalFortune,
+  createNoScanMetrics,
+} from './lib/fortuneGenerator';
+import {
+  LANGUAGE_OPTIONS,
+  UI_TEXT,
+  detectInitialLanguage,
+  saveLanguage,
+} from './lib/i18n';
 import { LandingView } from './components/LandingView';
 import { CameraScanner } from './components/CameraScanner';
 import { FortuneResult } from './components/FortuneResult';
@@ -82,7 +93,10 @@ function createImageThumbnail(img: HTMLImageElement): string | undefined {
 }
 
 export default function App() {
-  const myeongri = useMemo(() => getMyeongriDay(new Date()), []);
+  const [lang, setLang] = useState<LanguageCode>(() => detectInitialLanguage());
+  const t = UI_TEXT[lang];
+  const myeongri = useMemo(() => getMyeongriDay(new Date(), lang), [lang]);
+
   const [step, setStep] = useState<AppStep>('landing');
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [user, setUser] = useState<UserProfile>(() => loadUserProfile());
@@ -92,6 +106,31 @@ export default function App() {
   const [fortune, setFortune] = useState<FortuneResultData | null>(null);
   const [isPhotoAnalyzing, setIsPhotoAnalyzing] = useState(false);
   const [photoError, setPhotoError] = useState<string | null>(null);
+
+  // 문서 언어 및 타이틀 동기화
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = UI_TEXT[lang].appTitle;
+  }, [lang]);
+
+  // 언어 변경 핸들러 (결과 화면에서 변경 시 즉시 새 언어로 운세 재렌더링)
+  const handleLangChange = (nextLang: LanguageCode) => {
+    setLang(nextLang);
+    saveLanguage(nextLang);
+    setPhotoError(null);
+
+    if (step === 'result' && fortune) {
+      const nextMyeongri = getMyeongriDay(new Date(), nextLang);
+      const regenerated = generateLocalFortune(
+        fortune.user,
+        fortune.metrics,
+        nextMyeongri,
+        fortune.scanMode,
+        nextLang
+      );
+      setFortune(regenerated);
+    }
+  };
 
   // 성명 / 성별 / 생년월일 변경 시 localStorage에 저장
   const handleUserChange = (next: UserProfile) => {
@@ -120,7 +159,7 @@ export default function App() {
 
       const minDelay = new Promise((r) => setTimeout(r, 1200));
       const [result] = await Promise.all([
-        generateFortune(user, metrics, myeongri, settings, scanMode),
+        generateFortune(user, metrics, myeongri, settings, scanMode, lang),
         minDelay,
       ]);
 
@@ -128,7 +167,7 @@ export default function App() {
       setStep('result');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [myeongri, settings, user]
+    [lang, myeongri, settings, user]
   );
 
   const handleCameraComplete = useCallback(
@@ -140,6 +179,7 @@ export default function App() {
 
   const handleUploadPhoto = useCallback(
     async (file: File) => {
+      const curT = UI_TEXT[lang];
       setPhotoError(null);
       setIsPhotoAnalyzing(true);
       try {
@@ -148,7 +188,7 @@ export default function App() {
         img.src = objectUrl;
         await new Promise<void>((resolve, reject) => {
           img.onload = () => resolve();
-          img.onerror = () => reject(new Error('이미지를 불러올 수 없습니다.'));
+          img.onerror = () => reject(new Error(curT.errPhotoLoad));
         });
 
         const landmarker = await getImageFaceLandmarker();
@@ -156,7 +196,7 @@ export default function App() {
         URL.revokeObjectURL(objectUrl);
 
         if (!result.faceLandmarks || result.faceLandmarks.length === 0) {
-          setPhotoError('사진에서 얼굴을 찾지 못했어요. 정면이 잘 나온 사진으로 다시 올려주세요.');
+          setPhotoError(curT.errPhotoNoFace);
           setStep('landing');
           return;
         }
@@ -171,17 +211,13 @@ export default function App() {
         );
         await runFortuneGeneration(metrics, 'photo');
       } catch (err) {
-        setPhotoError(
-          err instanceof Error
-            ? err.message
-            : '사진 분석 중 문제가 발생했습니다. 다시 시도해 주세요.'
-        );
+        setPhotoError(err instanceof Error ? err.message : curT.errPhotoAnalyze);
         setStep('landing');
       } finally {
         setIsPhotoAnalyzing(false);
       }
     },
-    [runFortuneGeneration]
+    [lang, runFortuneGeneration]
   );
 
   // 스캔없는 운세 핸들러
@@ -206,23 +242,44 @@ export default function App() {
             setStep('landing');
           }}
         >
-          <Sparkles size={18} color="#f5d882" />
-          <span>매일 관상 운세</span>
+          <Sparkles size={17} color="#f5d882" style={{ flexShrink: 0 }} />
+          <span className="brand-pill-text">{t.appShortTitle}</span>
         </button>
 
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => setShowSettings(true)}
-          aria-label="설정"
-          title="설정"
-        >
-          <Settings size={18} />
-        </button>
+        <div className="top-bar-actions">
+          {/* 언어 선택 메뉴 (설정 아이콘 바로 왼쪽) */}
+          <div className="lang-picker-wrap">
+            <Globe size={14} className="lang-picker-icon" aria-hidden="true" />
+            <select
+              className="lang-select"
+              value={lang}
+              onChange={(e) => handleLangChange(e.target.value as LanguageCode)}
+              aria-label={t.languageAria}
+              title={t.languageAria}
+            >
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setShowSettings(true)}
+            aria-label={t.settingsAria}
+            title={t.settingsAria}
+          >
+            <Settings size={18} />
+          </button>
+        </div>
       </header>
 
       {step === 'landing' && (
         <LandingView
+          lang={lang}
           myeongri={myeongri}
           user={user}
           onChangeUser={handleUserChange}
@@ -239,6 +296,7 @@ export default function App() {
 
       {step === 'scanning' && (
         <CameraScanner
+          lang={lang}
           userName={user.name}
           onComplete={handleCameraComplete}
           onCancel={() => setStep('landing')}
@@ -254,12 +312,13 @@ export default function App() {
             <h2
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: 21,
+                fontSize: 20,
                 color: 'var(--gold-light)',
                 margin: '0 0 8px',
+                lineHeight: 1.35,
               }}
             >
-              오늘의 운세를 정밀 분석하고 있습니다...
+              {t.generatingTitle}
             </h2>
             <p
               style={{
@@ -269,12 +328,11 @@ export default function App() {
                 color: 'var(--text-secondary)',
               }}
             >
-              {user.name ? `${user.name}님의 ` : ''}
               {activeScanMode === 'no-scan'
-                ? '생년월일과 오늘 일진의 사주 명리 궁합을 통해'
-                : '오늘 스캔된 얼굴 상태와 생년월일을 조합해'}
+                ? t.generatingDescNoScan(user.name)
+                : t.generatingDescScan(user.name)}
               <br />
-              사업, 재물, 연애, 학업, 건강 운세를 풀고 있습니다.
+              {t.generatingDescLine2}
             </p>
           </div>
         </main>
@@ -282,6 +340,7 @@ export default function App() {
 
       {step === 'result' && fortune && (
         <FortuneResult
+          lang={lang}
           fortune={fortune}
           onRescan={() => (activeScanMode === 'no-scan' ? handleNoScan() : setStep('scanning'))}
           onGoHome={() => setStep('landing')}
@@ -290,6 +349,7 @@ export default function App() {
 
       {showSettings && (
         <SettingsModal
+          lang={lang}
           settings={settings}
           onSave={handleSaveSettings}
           onClose={() => setShowSettings(false)}

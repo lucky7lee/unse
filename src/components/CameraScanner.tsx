@@ -7,15 +7,17 @@ import {
   Wand2,
   CheckCircle2,
 } from 'lucide-react';
-import { FaceMetrics } from '../types/fortune';
+import { FaceMetrics, LanguageCode } from '../types/fortune';
 import {
   checkIsFaceFrontal,
   drawMysticalOverlay,
   extractFaceMetrics,
   getVideoFaceLandmarker,
 } from '../lib/faceAnalyzer';
+import { FrontalReasonCode, UI_TEXT } from '../lib/i18n';
 
 interface CameraScannerProps {
+  lang: LanguageCode;
   userName: string;
   onComplete: (metrics: FaceMetrics) => void;
   onCancel: () => void;
@@ -26,24 +28,33 @@ interface CameraScannerProps {
 const SCAN_DURATION_MS = 5000; // 정확히 5초 동안 정면 유지
 
 export const CameraScanner: React.FC<CameraScannerProps> = ({
+  lang,
   userName,
   onComplete,
   onCancel,
   onUploadPhoto,
   onTryDemo,
 }) => {
+  const t = UI_TEXT[lang];
+  const langRef = useRef<LanguageCode>(lang);
+  langRef.current = lang;
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [statusText, setStatusText] = useState('카메라와 얼굴 인식 모델 준비 중...');
+  const [loadingPhase, setLoadingPhase] = useState<'opening' | 'ready'>('opening');
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
 
   const [faceDetected, setFaceDetected] = useState(false);
   const [isFrontal, setIsFrontal] = useState(false);
-  const [guideMessage, setGuideMessage] = useState('화면 중앙 가이드 안에 얼굴을 맞춰주세요');
+  const [guideState, setGuideState] = useState<
+    | { kind: 'align' }
+    | { kind: 'reason'; reason: FrontalReasonCode }
+    | { kind: 'hold'; sec: number }
+  >({ kind: 'align' });
   const [scanProgress, setScanProgress] = useState(0);
   const [countdownSec, setCountdownSec] = useState<number | null>(null);
 
@@ -110,15 +121,13 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
     setFaceDetected(false);
     setIsFrontal(false);
     setStatus('loading');
+    setLoadingPhase('opening');
     setErrorDetail(null);
-    setStatusText('스마트폰 카메라와 얼굴 인식 엔진을 여는 중...');
 
     async function init() {
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error(
-            '이 브라우저 환경에서는 카메라를 열 수 없습니다. 사진 업로드 기능을 이용해 주세요.'
-          );
+          throw new Error(UI_TEXT[langRef.current].cameraUnsupported);
         }
 
         const [mediaStream, landmarker] = await Promise.all([
@@ -134,7 +143,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
         ]);
 
         if (!active) {
-          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream.getTracks().forEach((tTrack) => tTrack.stop());
           return;
         }
 
@@ -147,7 +156,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
 
         if (!active) return;
         setStatus('ready');
-        setStatusText('얼굴 인식 대기 중');
+        setLoadingPhase('ready');
 
         const loop = () => {
           if (!active || completedRef.current) return;
@@ -188,7 +197,6 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
                 setLiveVitality(metrics.vitalityScore);
 
                 if (frontalCheck.isFrontal) {
-                  // 정면이 정확하게 포착되었을 때 5초 타이머 동작
                   setIsFrontal(true);
                   if (frontalStartTimeRef.current === null) {
                     frontalStartTimeRef.current = now;
@@ -199,9 +207,8 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
 
                   setScanProgress(progress);
                   setCountdownSec(remaining);
-                  setGuideMessage(`정면 포착! ${remaining}초간 가만히 유지해 주세요 ✨`);
+                  setGuideState({ kind: 'hold', sec: remaining });
 
-                  // 비디오 object-fit: cover 보정
                   const videoAspect = v.videoWidth / v.videoHeight;
                   const canvasAspect = cw / ch;
                   let drawW = cw;
@@ -237,23 +244,21 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
                     return;
                   }
                 } else {
-                  // 정면을 벗어나면 타이머 리셋 및 안내
                   frontalStartTimeRef.current = null;
                   setIsFrontal(false);
                   setScanProgress(0);
                   setCountdownSec(null);
-                  setGuideMessage(frontalCheck.message);
+                  setGuideState({ kind: 'reason', reason: frontalCheck.reason });
 
                   if (ctx) ctx.clearRect(0, 0, cw, ch);
                 }
               } else {
-                // 얼굴 미인식
                 frontalStartTimeRef.current = null;
                 setScanProgress(0);
                 setCountdownSec(null);
                 setFaceDetected(false);
                 setIsFrontal(false);
-                setGuideMessage('화면 중앙 가이드 안에 얼굴을 맞춰주세요');
+                setGuideState({ kind: 'align' });
                 if (ctx) ctx.clearRect(0, 0, cw, ch);
               }
             }
@@ -269,7 +274,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
         const msg =
           err instanceof Error
             ? err.message
-            : '카메라 권한이 거부되었거나 카메라를 열 수 없습니다.';
+            : UI_TEXT[langRef.current].cameraErrorFallback;
         setErrorDetail(msg);
       }
     }
@@ -280,7 +285,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
       active = false;
       cancelAnimationFrame(rafId);
       if (stream) {
-        stream.getTracks().forEach((t) => t.stop());
+        stream.getTracks().forEach((tTrack) => tTrack.stop());
       }
     };
   }, [facingMode, finalizeScan]);
@@ -293,6 +298,13 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
     }
   };
 
+  const guideMessage =
+    guideState.kind === 'hold'
+      ? t.guideHold(guideState.sec)
+      : guideState.kind === 'reason'
+      ? t.frontalReasons[guideState.reason]
+      : t.guideAlignCenter;
+
   return (
     <section className="scanner-wrap">
       <div
@@ -300,20 +312,32 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          gap: 8,
         }}
       >
         <button
           type="button"
           className="btn-ghost"
           onClick={onCancel}
-          style={{ padding: '8px 12px' }}
+          style={{ padding: '8px 12px', flexShrink: 0 }}
         >
           <ArrowLeft size={16} />
-          <span>뒤로</span>
+          <span>{t.back}</span>
         </button>
 
-        <span style={{ fontSize: 13, color: 'var(--gold-light)', fontWeight: 600 }}>
-          {userName ? `${userName}님의 관상 스캔` : '얼굴 관상 스캔'}
+        <span
+          style={{
+            fontSize: 13,
+            color: 'var(--gold-light)',
+            fontWeight: 600,
+            textAlign: 'center',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            minWidth: 0,
+          }}
+        >
+          {t.scanHeader(userName)}
         </span>
 
         <button
@@ -322,8 +346,9 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
           onClick={() =>
             setFacingMode((prev) => (prev === 'user' ? 'environment' : 'user'))
           }
-          aria-label="카메라 전환"
-          title="카메라 전환"
+          aria-label={t.switchCameraAria}
+          title={t.switchCameraAria}
+          style={{ flexShrink: 0 }}
         >
           <SwitchCamera size={18} />
         </button>
@@ -352,19 +377,19 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             <span className={`live-dot ${isFrontal ? '' : 'warn'}`} />
             <span>
               {status === 'loading'
-                ? '준비 중...'
+                ? t.statusPreparing
                 : isFrontal
-                ? '정면 포착 · 스캔 중'
+                ? t.statusScanning
                 : faceDetected
-                ? '정면을 바라봐 주세요'
-                : '얼굴을 찾는 중...'}
+                ? t.statusLookFront
+                : t.statusSearching}
             </span>
           </div>
 
           {isFrontal && (
             <div className="status-pill" style={{ color: '#34d399', borderColor: '#34d399' }}>
               <CheckCircle2 size={13} />
-              <span>정면 일치</span>
+              <span>{t.frontalLocked}</span>
             </div>
           )}
         </div>
@@ -408,7 +433,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
                 {countdownSec}
               </span>
               <span style={{ fontSize: 11, color: 'var(--gold-light)', marginTop: 2 }}>
-                초 남음
+                {t.secondsLeft}
               </span>
             </div>
           </div>
@@ -432,10 +457,10 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
           >
             <div className="spinner-oracle" style={{ width: 56, height: 56 }} />
             <strong style={{ color: 'var(--gold-light)', fontSize: 15 }}>
-              {statusText}
+              {loadingPhase === 'opening' ? t.openingCamera : t.waitingFace}
             </strong>
             <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
-              잠시만 기다려 주세요 (2~3초 소요)
+              {t.waitMoment}
             </span>
           </div>
         )}
@@ -457,7 +482,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             }}
           >
             <AlertTriangle size={36} color="#fbbf24" />
-            <strong style={{ fontSize: 16 }}>카메라를 열 수 없습니다</strong>
+            <strong style={{ fontSize: 16 }}>{t.cameraErrorTitle}</strong>
             <p
               style={{
                 margin: 0,
@@ -480,14 +505,19 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
               type="button"
               className="btn-gold"
               onClick={() => fileInputRef.current?.click()}
-              style={{ marginTop: 6 }}
+              style={{ marginTop: 6, fontSize: 14 }}
             >
-              <ImagePlus size={18} />
-              <span>사진 찍기 / 앨범에서 선택하기</span>
+              <ImagePlus size={18} style={{ flexShrink: 0 }} />
+              <span>{t.takeOrPickPhoto}</span>
             </button>
-            <button type="button" className="btn-secondary" onClick={onTryDemo}>
-              <Wand2 size={16} />
-              <span>샘플 관상으로 체험해보기</span>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={onTryDemo}
+              style={{ fontSize: 14 }}
+            >
+              <Wand2 size={16} style={{ flexShrink: 0 }} />
+              <span>{t.tryNoScanFromError}</span>
             </button>
           </div>
         )}
@@ -500,7 +530,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
         )}
       </div>
 
-      {/* 3초 진행 바 */}
+      {/* 5초 진행 바 */}
       <div className="scan-progress-track">
         <div
           className="scan-progress-fill"
@@ -511,13 +541,13 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
       {/* 실시간 수치 칩 (미소, 눈빛) */}
       <div className="live-metrics-bar" style={{ gridTemplateColumns: '1fr 1fr' }}>
         <div className="metric-chip">
-          <span className="metric-chip-label">오늘의 미소 지수</span>
+          <span className="metric-chip-label">{t.liveSmileLabel}</span>
           <span className="metric-chip-val">
             {liveSmile !== null && faceDetected ? `${liveSmile}%` : '--'}
           </span>
         </div>
         <div className="metric-chip">
-          <span className="metric-chip-label">표정 활력도</span>
+          <span className="metric-chip-label">{t.liveVitalityLabel}</span>
           <span className="metric-chip-val">
             {liveVitality !== null && faceDetected ? `${liveVitality}%` : '--'}
           </span>

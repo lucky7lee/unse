@@ -84,8 +84,11 @@ function getBlendshape(categories: Category[] | undefined, name: string): number
   return found ? found.score : 0;
 }
 
+import { FrontalReasonCode } from './i18n';
+
 export interface FaceFrontalStatus {
   isFrontal: boolean;
+  reason: FrontalReasonCode;
   message: string;
 }
 
@@ -93,7 +96,7 @@ export function checkIsFaceFrontal(
   landmarks: NormalizedLandmark[]
 ): FaceFrontalStatus {
   if (!landmarks || landmarks.length < 468) {
-    return { isFrontal: false, message: '얼굴을 찾는 중입니다...' };
+    return { isFrontal: false, reason: 'not_found', message: '얼굴을 찾는 중입니다...' };
   }
 
   const noseTip = landmarks[1];
@@ -106,13 +109,13 @@ export function checkIsFaceFrontal(
 
   // 1. 위치 검사 (화면 중앙 부근에 위치해야 함)
   if (noseTip.x < 0.22 || noseTip.x > 0.78 || noseTip.y < 0.2 || noseTip.y > 0.8) {
-    return { isFrontal: false, message: '얼굴을 화면 중앙에 맞춰주세요' };
+    return { isFrontal: false, reason: 'off_center', message: '얼굴을 화면 중앙에 맞춰주세요' };
   }
 
   // 2. 크기 검사 (너무 멀리 있으면 안 됨)
   const faceHeightNorm = Math.hypot(chin.x - landmarks[10].x, chin.y - landmarks[10].y);
   if (faceHeightNorm < 0.25) {
-    return { isFrontal: false, message: '카메라에 조금 더 가까이 다가와 주세요' };
+    return { isFrontal: false, reason: 'too_far', message: '카메라에 조금 더 가까이 다가와 주세요' };
   }
 
   // 3. 좌우 회전 (Yaw) 검사
@@ -120,7 +123,7 @@ export function checkIsFaceFrontal(
   const distR = Math.abs(rightCheek.x - noseTip.x);
   const yawRatio = distL / Math.max(0.0001, distR);
   if (yawRatio < 0.68 || yawRatio > 1.48) {
-    return { isFrontal: false, message: '고개를 화면 정면으로 똑바로 돌려주세요' };
+    return { isFrontal: false, reason: 'yaw', message: '고개를 화면 정면으로 똑바로 돌려주세요' };
   }
 
   // 4. 기울기 (Roll) 검사
@@ -130,7 +133,7 @@ export function checkIsFaceFrontal(
   // 양안 각도는 0도(또는 180도)에 가까워야 함
   const tiltFromHorizon = Math.min(rollDeg, Math.abs(180 - rollDeg));
   if (tiltFromHorizon > 12) {
-    return { isFrontal: false, message: '고개를 반듯하게 세워주세요' };
+    return { isFrontal: false, reason: 'roll', message: '고개를 반듯하게 세워주세요' };
   }
 
   // 5. 상하 회전 (Pitch) 검사
@@ -138,10 +141,10 @@ export function checkIsFaceFrontal(
   const lowerY = Math.abs(chin.y - noseTip.y);
   const pitchRatio = upperY / Math.max(0.0001, lowerY);
   if (pitchRatio < 0.4 || pitchRatio > 1.8) {
-    return { isFrontal: false, message: '턱을 너무 들거나 숙이지 말고 정면을 봐주세요' };
+    return { isFrontal: false, reason: 'pitch', message: '턱을 너무 들거나 숙이지 말고 정면을 봐주세요' };
   }
 
-  return { isFrontal: true, message: '정면 포착 완료! 3초간 유지해 주세요' };
+  return { isFrontal: true, reason: 'ok', message: '정면 포착 완료! 5초간 유지해 주세요' };
 }
 
 export function extractFaceMetrics(
