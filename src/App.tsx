@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
-import { Globe, Settings, Sparkles } from 'lucide-react';
+import { Settings, Sparkles } from 'lucide-react';
 import {
   AppSettings,
   FaceMetrics,
@@ -247,32 +247,32 @@ export default function App() {
         </button>
 
         <div className="top-bar-actions">
-          {/* 언어 선택 메뉴 (설정 아이콘 바로 왼쪽) */}
-          <div className="lang-picker-wrap">
-            <Globe size={14} className="lang-picker-icon" aria-hidden="true" />
-            <select
-              className="lang-select"
-              value={lang}
-              onChange={(e) => handleLangChange(e.target.value as LanguageCode)}
-              aria-label={t.languageAria}
-              title={t.languageAria}
-            >
-              {LANGUAGE_OPTIONS.map((opt) => (
-                <option key={opt.code} value={opt.code}>
+          {/* 언어 선택 5개 버튼 (설정 아이콘 바로 왼쪽에 나란히 배치) */}
+          <div className="lang-btn-group" role="group" aria-label={t.languageAria}>
+            {LANGUAGE_OPTIONS.map((opt) => {
+              const isActive = lang === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  className={`lang-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => handleLangChange(opt.code)}
+                  aria-pressed={isActive}
+                >
                   {opt.label}
-                </option>
-              ))}
-            </select>
+                </button>
+              );
+            })}
           </div>
 
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn top-settings-btn"
             onClick={() => setShowSettings(true)}
             aria-label={t.settingsAria}
             title={t.settingsAria}
           >
-            <Settings size={18} />
+            <Settings size={17} />
           </button>
         </div>
       </header>

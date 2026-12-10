@@ -145,31 +145,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
   return (
     <main className="landing-wrap" style={{ gap: 20 }}>
-      {/* 상단 심볼 & 날짜 및 헤더 */}
-      <div style={{ textAlign: 'center', marginTop: 2 }}>
-        <div className="landing-crest" aria-hidden="true">
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="crestGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#fff7d6" />
-                <stop offset="50%" stopColor="#f5d882" />
-                <stop offset="100%" stopColor="#b6891f" />
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="29" stroke="url(#crestGold)" strokeWidth="1.2" strokeDasharray="3 4" opacity="0.65" />
-            <circle cx="32" cy="32" r="22" stroke="url(#crestGold)" strokeWidth="1.4" opacity="0.85" />
-            <path
-              d="M36.5 19.5C30.2 20.6 25.5 26 25.5 32.5C25.5 39.4 31.1 45 38 45C40.1 45 42.1 44.5 43.8 43.5C41.3 46.2 37.6 47.8 33.6 47.8C25.8 47.8 19.5 41.5 19.5 33.7C19.5 25.9 25.8 19.5 33.6 19.5C34.6 19.5 35.6 19.5 36.5 19.5Z"
-              fill="url(#crestGold)"
-            />
-            <path
-              d="M42.5 20L44 24.5L48.5 26L44 27.5L42.5 32L41 27.5L36.5 26L41 24.5L42.5 20Z"
-              fill="#fff7d6"
-            />
-          </svg>
-        </div>
-
-        <div className="day-badge" style={{ marginBottom: 12 }}>
+      {/* 상단 날짜 및 헤더 */}
+      <div style={{ textAlign: 'center', marginTop: 6 }}>
+        <div className="day-badge" style={{ marginBottom: 14 }}>
           <Sparkles size={13} style={{ flexShrink: 0 }} />
           <span>{t.todayBadge(myeongri.dateText)}</span>
         </div>

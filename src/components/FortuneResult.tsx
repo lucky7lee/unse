@@ -276,30 +276,20 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           </div>
         </div>
 
-        {/* 타이틀 및 부제 (중앙 집중 레이아웃) */}
-        <div style={{ textAlign: 'center', padding: '0 4px 4px' }}>
+        {/* 타이틀 (중앙 집중 레이아웃) */}
+        <div style={{ textAlign: 'center', padding: '0 4px 2px' }}>
           <h1
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: `calc(${lang === 'ko' ? 21 : 19.5}px * var(--fortune-font-scale, 1))`,
               lineHeight: 1.38,
               color: '#fff9e5',
-              margin: '0 0 6px',
+              margin: 0,
               textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
             }}
           >
             {fortune.title}
           </h1>
-          <p
-            style={{
-              fontSize: 'calc(12.5px * var(--fortune-font-scale, 1))',
-              color: 'var(--text-secondary)',
-              margin: 0,
-              lineHeight: 1.45,
-            }}
-          >
-            {fortune.subtitle}
-          </p>
         </div>
 
         {/* 총운 분석 내용 박스 */}
