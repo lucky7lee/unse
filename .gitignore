@@ -8,3 +8,17 @@ dist-ssr
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# Android signing keys & local build outputs (NEVER commit!)
+keystore/
+release/
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
