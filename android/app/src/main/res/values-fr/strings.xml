@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">Oracle Facial du Jour</string>
     <string name="title_activity_main">Oracle Facial du Jour</string>
+    <string name="update_required_title">Mise à jour disponible</string>
+    <string name="update_required_message">Une nouvelle version est disponible sur Google Play. Veuillez mettre à jour l\'application pour continuer.</string>
+    <string name="update_now_button">Mettre à jour</string>
+    <string name="update_exit_button">Quitter</string>
 </resources>

@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">매일 관상 운세</string>
     <string name="title_activity_main">매일 관상 운세</string>
+    <string name="update_required_title">새 업데이트 안내</string>
+    <string name="update_required_message">Google Play에 새로운 버전이 출시되었습니다. 업데이트를 진행한 후 앱을 이용해 주세요.</string>
+    <string name="update_now_button">업데이트하기</string>
+    <string name="update_exit_button">앱 종료</string>
 </resources>

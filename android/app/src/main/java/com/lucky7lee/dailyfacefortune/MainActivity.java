@@ -10,9 +10,16 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    // [필수 유지] Google Play 최신 버전 확인 및 즉시 업데이트 매니저
+    private PlayStoreUpdateChecker playStoreUpdateChecker;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // [필수 유지] 앱 실행 시 구글 플레이 업데이트 확인 및 진행
+        playStoreUpdateChecker = new PlayStoreUpdateChecker(this);
+        playStoreUpdateChecker.checkForUpdatesOnLaunch();
 
         // 다크 네이비 배경(#090B14)에 맞춰 상태바/내비게이션바 아이콘을 밝은 색으로 설정
         getWindow().getDecorView().setBackgroundColor(Color.parseColor("#090B14"));
@@ -31,6 +38,15 @@ public class MainActivity extends BridgeActivity {
                 v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                 return WindowInsetsCompat.CONSUMED;
             });
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // [필수 유지] 백그라운드 복귀 시 중단된 업데이트가 있거나 새 버전이 있으면 즉시 업데이트 진행
+        if (playStoreUpdateChecker != null) {
+            playStoreUpdateChecker.checkForUpdatesOnResume();
         }
     }
 }

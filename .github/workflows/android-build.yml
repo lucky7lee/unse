@@ -40,6 +40,16 @@ jobs:
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
+      - name: Verify mandatory Google Play In-App Update feature
+        run: |
+          set -e
+          grep -q "com.google.android.play:app-update" android/app/build.gradle
+          grep -q "AppUpdateType.IMMEDIATE" android/app/src/main/java/com/lucky7lee/dailyfacefortune/PlayStoreUpdateChecker.java
+          grep -q "PlayStoreUpdateChecker" android/app/src/main/java/com/lucky7lee/dailyfacefortune/MainActivity.java
+          grep -q "checkForUpdatesOnLaunch" android/app/src/main/java/com/lucky7lee/dailyfacefortune/MainActivity.java
+          grep -q "checkForUpdatesOnResume" android/app/src/main/java/com/lucky7lee/dailyfacefortune/MainActivity.java
+          echo "Verified: Mandatory Google Play In-App Immediate Update feature is intact."
+
       - name: Decode Android release keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

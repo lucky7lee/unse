@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">Oráculo Facial Diario</string>
     <string name="title_activity_main">Oráculo Facial Diario</string>
+    <string name="update_required_title">Actualización disponible</string>
+    <string name="update_required_message">Hay una nueva versión disponible en Google Play. Actualiza la aplicación para continuar.</string>
+    <string name="update_now_button">Actualizar</string>
+    <string name="update_exit_button">Salir</string>
 </resources>

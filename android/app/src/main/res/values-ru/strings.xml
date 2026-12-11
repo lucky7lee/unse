@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">Гадание по лицу</string>
     <string name="title_activity_main">Гадание по лицу</string>
+    <string name="update_required_title">Доступно обновление</string>
+    <string name="update_required_message">В Google Play вышла новая версия. Пожалуйста, обновите приложение, чтобы продолжить.</string>
+    <string name="update_now_button">Обновить</string>
+    <string name="update_exit_button">Выйти</string>
 </resources>
