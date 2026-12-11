@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   RotateCcw,
   Briefcase,
@@ -10,6 +10,8 @@ import {
   Activity,
   Home,
   Compass,
+  Crown,
+  ChevronRight,
 } from 'lucide-react';
 import { FortuneCategory, FortuneResultData, LanguageCode } from '../types/fortune';
 import {
@@ -19,6 +21,8 @@ import {
   UI_TEXT,
   localizeGender,
 } from '../lib/i18n';
+import { generateExtraFortune } from '../lib/extraFortuneGenerator';
+import { ExtraFortuneSection } from './ExtraFortuneSection';
 
 interface FortuneResultProps {
   lang: LanguageCode;
@@ -57,6 +61,28 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
   const [fontScale, setFontScale] = useState<number>(1.0);
   const pinchStartDistRef = useRef<number | null>(null);
   const pinchStartScaleRef = useRef<number>(1.0);
+
+  // 추가 상세 운세 열림 상태 (향후 AdMob 보상형 광고 완료 콜백 연결 지점)
+  const [showExtra, setShowExtra] = useState<boolean>(false);
+  const extraAnchorRef = useRef<HTMLDivElement>(null);
+
+  // 새로운 스캔/조회 시 추가 상세 운세 버튼 초기화 (단순 언어 전환 시에는 열림 상태 유지)
+  useEffect(() => {
+    setShowExtra(false);
+  }, [metrics.capturedAt, scanMode]);
+
+  const extraFortune = useMemo(
+    () => (showExtra ? generateExtraFortune(fortune, lang) : null),
+    [showExtra, fortune, lang]
+  );
+
+  const handleOpenExtraFortune = () => {
+    // TODO: 향후 AdMob 보상형 광고 연동 시, 광고 시청 완료(onUserEarnedReward) 콜백 안에서 setShowExtra(true) 호출
+    setShowExtra(true);
+    window.setTimeout(() => {
+      extraAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 2) {
@@ -518,7 +544,29 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
         </div>
       </section>
 
-      {/* 5. 하단 버튼 (처음(메인)으로 / 다시 스캔하기) */}
+      {/* 5. 추가 상세 운세 섹션 또는 눈에 띄는 열기 버튼 (향후 AdMob 보상형 광고 버튼 영역) */}
+      <div ref={extraAnchorRef} style={{ scrollMarginTop: 72 }}>
+        {!showExtra ? (
+          <button
+            type="button"
+            className="btn-extra-fortune"
+            onClick={handleOpenExtraFortune}
+          >
+            <div className="btn-extra-top">
+              <Crown size={19} color="#fef08a" style={{ flexShrink: 0 }} />
+              <span>{t.btnExtraFortune}</span>
+              <ChevronRight size={18} color="#fef08a" style={{ flexShrink: 0 }} />
+            </div>
+            <span className="btn-extra-sub">{t.btnExtraFortuneSub}</span>
+          </button>
+        ) : (
+          extraFortune && (
+            <ExtraFortuneSection lang={lang} extra={extraFortune} isNoScan={isNoScan} />
+          )
+        )}
+      </div>
+
+      {/* 6. 하단 버튼 (처음(메인)으로 / 다시 스캔하기) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
         <button
           type="button"

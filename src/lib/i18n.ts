@@ -170,6 +170,29 @@ export interface UITranslations {
   btnRescan: string;
   btnViewAgain: string;
 
+  // Extra Detailed Fortune (Rewarded Ad Button Ready)
+  btnExtraFortune: string;
+  btnExtraFortuneSub: string;
+  extraHeaderTitle: string;
+  extraHeaderSub: string;
+  extraZodiacTitle: string;
+  extraRulingPlanet: (planet: string) => string;
+  extraLunarLabel: (phase: string) => string;
+  extraFeatureTitleScan: string;
+  extraFeatureTitleNoScan: string;
+  extraTimeTitle: string;
+  extraGoldenTimePrefix: string;
+  extraGoldenBadge: string;
+  extraCompatTitle: string;
+  extraEasternAlliesLabel: string;
+  extraWesternAlliesLabel: string;
+  extraDirectionLabel: string;
+  extraBenefactorLabel: string;
+  extraBonusLuckyTitle: string;
+  extraLuckyFoodLabel: string;
+  extraLuckyItemLabel: string;
+  extraMottoLabel: string;
+
   // SettingsModal
   settingsTitle: string;
   closeAria: string;
@@ -295,6 +318,28 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     btnRescan: '다시 스캔하기',
     btnViewAgain: '다시 보기',
 
+    btnExtraFortune: '오늘의 추가 상세 운세 보기',
+    btnExtraFortuneSub: '별자리 · 부위별 정밀 관상 · 시간대별 운세 · 귀인 · 행운 음식',
+    extraHeaderTitle: '오늘의 추가 상세 운세 리포트',
+    extraHeaderSub: '서양 별자리 · 정밀 부위 분석 · 시간대별 흐름 · 귀인과 행운 처방',
+    extraZodiacTitle: '오늘의 별자리 & 천체 운세',
+    extraRulingPlanet: (p) => `수호 행성 · ${p}`,
+    extraLunarLabel: (phase) => `오늘의 달 기운 · ${phase}`,
+    extraFeatureTitleScan: '부위별 정밀 관상 분석',
+    extraFeatureTitleNoScan: '타고난 4대 기질 심층 분석',
+    extraTimeTitle: '시간대별 오늘의 행운 흐름',
+    extraGoldenTimePrefix: '오늘의 최고 골든 타임',
+    extraGoldenBadge: '최고 운세',
+    extraCompatTitle: '오늘의 귀인 · 궁합 · 행운 방위',
+    extraEasternAlliesLabel: '잘 맞는 띠 궁합',
+    extraWesternAlliesLabel: '잘 맞는 별자리 궁합',
+    extraDirectionLabel: '오늘의 행운 방위',
+    extraBenefactorLabel: '오늘 나에게 힘을 주는 귀인',
+    extraBonusLuckyTitle: '오늘의 행운 음식 · 소품 · 한 줄 지혜',
+    extraLuckyFoodLabel: '행운을 부르는 음식',
+    extraLuckyItemLabel: '행운을 부르는 소품',
+    extraMottoLabel: '오늘 마음속에 새길 한 줄 지혜',
+
     settingsTitle: '운세 생성 엔진 설정',
     closeAria: '닫기',
     localEngineTitle: '내장 관상·사주 엔진 (기본 · API 키 불필요)',
@@ -409,6 +454,28 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     btnGoHome: 'Home (Main)',
     btnRescan: 'Scan Again',
     btnViewAgain: 'Refresh',
+
+    btnExtraFortune: 'View Extra Detailed Fortune',
+    btnExtraFortuneSub: 'Zodiac · Feature Breakdown · Time Flow · Allies · Lucky Food',
+    extraHeaderTitle: 'Extra Detailed Fortune Report',
+    extraHeaderSub: 'Western Zodiac · Deep Feature Reading · Hourly Flow · Allies & Boosters',
+    extraZodiacTitle: "Today's Zodiac & Star Reading",
+    extraRulingPlanet: (p) => `Ruler · ${p}`,
+    extraLunarLabel: (phase) => `Moon Phase · ${phase}`,
+    extraFeatureTitleScan: 'Detailed Feature-by-Feature Face Reading',
+    extraFeatureTitleNoScan: 'Deep 4-Pillar Innate Energy Analysis',
+    extraTimeTitle: "Today's Time-of-Day Luck Flow",
+    extraGoldenTimePrefix: "Today's Golden Peak Window",
+    extraGoldenBadge: 'Peak',
+    extraCompatTitle: 'Lucky Allies, Matches & Direction',
+    extraEasternAlliesLabel: 'Best Eastern Matches',
+    extraWesternAlliesLabel: 'Best Zodiac Matches',
+    extraDirectionLabel: 'Lucky Direction Today',
+    extraBenefactorLabel: 'Who Brings You Luck Today',
+    extraBonusLuckyTitle: 'Lucky Food, Charm & Daily Wisdom',
+    extraLuckyFoodLabel: 'Lucky Food Today',
+    extraLuckyItemLabel: 'Lucky Item Today',
+    extraMottoLabel: "Today's Guiding Motto",
 
     settingsTitle: 'Fortune Engine Settings',
     closeAria: 'Close',
@@ -525,6 +592,28 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     btnRescan: 'Escanear de nuevo',
     btnViewAgain: 'Actualizar',
 
+    btnExtraFortune: 'Ver Fortuna Detallada Extra',
+    btnExtraFortuneSub: 'Zodiaco · Rasgos · Horarios · Aliados · Comida de Suerte',
+    extraHeaderTitle: 'Informe Detallado Extra de Hoy',
+    extraHeaderSub: 'Zodiaco · Análisis Profundo · Flujo por Horas · Aliados y Claves',
+    extraZodiacTitle: 'Horóscopo Zodiacal y Astros Hoy',
+    extraRulingPlanet: (p) => `Planeta · ${p}`,
+    extraLunarLabel: (phase) => `Fase lunar · ${phase}`,
+    extraFeatureTitleScan: 'Análisis Facial Detallado por Zonas',
+    extraFeatureTitleNoScan: 'Análisis Profundo de tus 4 Energías',
+    extraTimeTitle: 'Flujo de Suerte por Horarios',
+    extraGoldenTimePrefix: 'Tu mejor franja dorada hoy',
+    extraGoldenBadge: 'Óptimo',
+    extraCompatTitle: 'Aliados, Compatibilidad y Rumbo',
+    extraEasternAlliesLabel: 'Signos orientales afines',
+    extraWesternAlliesLabel: 'Zodiacos afines',
+    extraDirectionLabel: 'Dirección de la suerte',
+    extraBenefactorLabel: 'Persona que te trae suerte hoy',
+    extraBonusLuckyTitle: 'Comida, Amuleto y Consejo de Hoy',
+    extraLuckyFoodLabel: 'Comida de la suerte',
+    extraLuckyItemLabel: 'Objeto de la suerte',
+    extraMottoLabel: 'Frase guía para tu día',
+
     settingsTitle: 'Configuración del Motor',
     closeAria: 'Cerrar',
     localEngineTitle: 'Motor Facial y Destino Integrado (Gratis · Sin clave)',
@@ -640,6 +729,28 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     btnRescan: 'Rescanner',
     btnViewAgain: 'Actualiser',
 
+    btnExtraFortune: "Voir l'Oracle Détaillé Bonus",
+    btnExtraFortuneSub: 'Zodiaque · Traits · Horaires · Alliés · Repas Chance',
+    extraHeaderTitle: 'Rapport Détaillé Bonus du Jour',
+    extraHeaderSub: 'Zodiaque · Lecture Fine · Flux Horaire · Alliés & Conseils',
+    extraZodiacTitle: 'Zodiaque & Astres du Jour',
+    extraRulingPlanet: (p) => `Planète · ${p}`,
+    extraLunarLabel: (phase) => `Phase lunaire · ${phase}`,
+    extraFeatureTitleScan: 'Analyse Détaillée par Zone du Visage',
+    extraFeatureTitleNoScan: 'Analyse Profonde de vos 4 Énergies',
+    extraTimeTitle: 'Flux de Chance selon l’Heure',
+    extraGoldenTimePrefix: 'Votre créneau d’or aujourd’hui',
+    extraGoldenBadge: 'Top',
+    extraCompatTitle: 'Alliés, Affinités & Direction',
+    extraEasternAlliesLabel: 'Signes orientaux affines',
+    extraWesternAlliesLabel: 'Zodiaques affines',
+    extraDirectionLabel: 'Direction porte-bonheur',
+    extraBenefactorLabel: 'Qui vous porte chance aujourd’hui',
+    extraBonusLuckyTitle: 'Repas, Objet & Sagesse du Jour',
+    extraLuckyFoodLabel: 'Repas porte-bonheur',
+    extraLuckyItemLabel: 'Objet porte-bonheur',
+    extraMottoLabel: 'Phrase guide du jour',
+
     settingsTitle: 'Paramètres du Moteur',
     closeAria: 'Fermer',
     localEngineTitle: 'Moteur Facial & Destin Intégré (Gratuit · Sans clé)',
@@ -754,6 +865,28 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     btnGoHome: 'На главную',
     btnRescan: 'Сканировать снова',
     btnViewAgain: 'Обновить',
+
+    btnExtraFortune: 'Подробный прогноз дня',
+    btnExtraFortuneSub: 'Зодиак · Черты лица · Часы удачи · Союзники · Еда удачи',
+    extraHeaderTitle: 'Расширенный подробный прогноз',
+    extraHeaderSub: 'Знак зодиака · Детали черт · Ритм дня · Союзники и советы',
+    extraZodiacTitle: 'Зодиак и звёзды сегодня',
+    extraRulingPlanet: (p) => `Планета · ${p}`,
+    extraLunarLabel: (phase) => `Фаза Луны · ${phase}`,
+    extraFeatureTitleScan: 'Детальный разбор черт лица',
+    extraFeatureTitleNoScan: 'Глубокий анализ 4 энергий судьбы',
+    extraTimeTitle: 'Ритм удачи по времени суток',
+    extraGoldenTimePrefix: 'Ваш золотой час сегодня',
+    extraGoldenBadge: 'Пик',
+    extraCompatTitle: 'Союзники, совместимость и направление',
+    extraEasternAlliesLabel: 'Лучшие восточные знаки',
+    extraWesternAlliesLabel: 'Близкие знаки зодиака',
+    extraDirectionLabel: 'Счастливое направление',
+    extraBenefactorLabel: 'Кто принесёт вам удачу сегодня',
+    extraBonusLuckyTitle: 'Еда удачи, талисман и мудрость дня',
+    extraLuckyFoodLabel: 'Блюдо на удачу',
+    extraLuckyItemLabel: 'Предмет на удачу',
+    extraMottoLabel: 'Мудрая фраза на сегодня',
 
     settingsTitle: 'Настройки движка прогноза',
     closeAria: 'Закрыть',

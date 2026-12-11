@@ -124,6 +124,62 @@ export interface FortuneResultData {
   lang: LanguageCode;
 }
 
+export interface ExtraFeatureInsight {
+  id: 'upper' | 'eyes' | 'nose' | 'lower';
+  label: string;
+  tag: string;
+  score: number;
+  reading: string;
+}
+
+export interface TimeSlotFortune {
+  id: 'morning' | 'afternoon' | 'evening' | 'night';
+  label: string;
+  timeRange: string;
+  score: number;
+  isGolden: boolean;
+  summary: string;
+  detail: string;
+}
+
+export interface DeepStrategyItem {
+  id: 'money' | 'relation' | 'decision';
+  title: string;
+  highlight: string;
+  detail: string;
+}
+
+export interface ExtraFortuneData {
+  lang: LanguageCode;
+  westernZodiac: {
+    signName: string;
+    symbol: string;
+    dateRange: string;
+    elementName: string;
+    rulingPlanet: string;
+    todayPlanet: string;
+    lunarPhase: string;
+    score: number;
+    reading: string;
+  };
+  featureInsights: ExtraFeatureInsight[];
+  timeSlots: TimeSlotFortune[];
+  goldenTimeLabel: string;
+  compatibility: {
+    bestEasternAllies: string[];
+    bestWesternAllies: string[];
+    luckyDirection: string;
+    benefactorSummary: string;
+    benefactorTip: string;
+  };
+  strategies: DeepStrategyItem[];
+  bonusLucky: {
+    food: string;
+    item: string;
+    motto: string;
+  };
+}
+
 export interface AppSettings {
   engine: 'local' | 'gemini';
   geminiApiKey: string;
