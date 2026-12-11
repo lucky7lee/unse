@@ -72,63 +72,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
         <span>{t.extraHeaderSub}</span>
       </div>
 
-      {/* 1. 서양 별자리(12궁) & 천체 운세 */}
-      <section className="extra-card">
-        <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#c4b5fd' }}>
-            <MoonStar size={17} style={{ flexShrink: 0 }} />
-            <span>{t.extraZodiacTitle}</span>
-          </div>
-          <span className="cat-score-pill" style={{ color: '#c4b5fd', flexShrink: 0 }}>
-            {t.scoreUnit(westernZodiac.score)}
-          </span>
-        </div>
-
-        <div className="zodiac-hero-row">
-          <div className="zodiac-symbol-badge" aria-hidden="true">
-            {westernZodiac.symbol}
-          </div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-              <strong
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'calc(17px * var(--fortune-font-scale, 1))',
-                  color: '#fff9e5',
-                }}
-              >
-                {westernZodiac.signName}
-              </strong>
-              <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                {westernZodiac.dateRange}
-              </span>
-            </div>
-            <div className="tag-row" style={{ marginTop: 6 }}>
-              <span className="tag-pill">{westernZodiac.elementName}</span>
-              <span className="tag-pill">{t.extraRulingPlanet(westernZodiac.rulingPlanet)}</span>
-              <span className="tag-pill">{westernZodiac.todayPlanet}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="extra-lunar-pill">
-          <Moon size={13} color="#fde68a" style={{ flexShrink: 0 }} />
-          <span>{t.extraLunarLabel(westernZodiac.lunarPhase)}</span>
-        </div>
-
-        <p
-          style={{
-            margin: 0,
-            fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
-            lineHeight: 1.68,
-            color: 'var(--text-secondary)',
-          }}
-        >
-          {westernZodiac.reading}
-        </p>
-      </section>
-
-      {/* 2. 부위별 정밀 관상 / 사주 4대 기질 심층 리포트 */}
+      {/* 1. 부위별 정밀 관상 / 사주 4대 기질 심층 리포트 */}
       <section className="extra-card">
         <div className="extra-card-head">
           <div className="extra-card-title" style={{ color: '#93c5fd' }}>
@@ -447,6 +391,62 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
             “{bonusLucky.motto}”
           </p>
         </div>
+      </section>
+
+      {/* 6. 서양 별자리(12궁) & 천체 운세 */}
+      <section className="extra-card">
+        <div className="extra-card-head">
+          <div className="extra-card-title" style={{ color: '#c4b5fd' }}>
+            <MoonStar size={17} style={{ flexShrink: 0 }} />
+            <span>{t.extraZodiacTitle}</span>
+          </div>
+          <span className="cat-score-pill" style={{ color: '#c4b5fd', flexShrink: 0 }}>
+            {t.scoreUnit(westernZodiac.score)}
+          </span>
+        </div>
+
+        <div className="zodiac-hero-row">
+          <div className="zodiac-symbol-badge" aria-hidden="true">
+            {westernZodiac.symbol}
+          </div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+              <strong
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 'calc(17px * var(--fortune-font-scale, 1))',
+                  color: '#fff9e5',
+                }}
+              >
+                {westernZodiac.signName}
+              </strong>
+              <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                {westernZodiac.dateRange}
+              </span>
+            </div>
+            <div className="tag-row" style={{ marginTop: 6 }}>
+              <span className="tag-pill">{westernZodiac.elementName}</span>
+              <span className="tag-pill">{t.extraRulingPlanet(westernZodiac.rulingPlanet)}</span>
+              <span className="tag-pill">{westernZodiac.todayPlanet}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="extra-lunar-pill">
+          <Moon size={13} color="#fde68a" style={{ flexShrink: 0 }} />
+          <span>{t.extraLunarLabel(westernZodiac.lunarPhase)}</span>
+        </div>
+
+        <p
+          style={{
+            margin: 0,
+            fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
+            lineHeight: 1.68,
+            color: 'var(--text-secondary)',
+          }}
+        >
+          {westernZodiac.reading}
+        </p>
       </section>
     </div>
   );
