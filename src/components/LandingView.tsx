@@ -166,6 +166,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <br />
           {t.heroSubLine2}
         </p>
+        <div className="oriental-divider" aria-hidden="true">
+          <span className="oriental-divider-mark" />
+        </div>
       </div>
 
       {/* 정보 입력 및 스캔 시작 카드 */}
@@ -397,7 +400,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           paddingBottom: 4,
         }}
       >
-        <ShieldCheck size={15} color="#34d399" style={{ flexShrink: 0 }} />
+        <ShieldCheck size={15} color="#5bb89a" style={{ flexShrink: 0 }} />
         <span>
           {t.privacyLine1}
           <br />

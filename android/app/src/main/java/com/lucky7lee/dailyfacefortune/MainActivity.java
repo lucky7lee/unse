@@ -21,8 +21,8 @@ public class MainActivity extends BridgeActivity {
         playStoreUpdateChecker = new PlayStoreUpdateChecker(this);
         playStoreUpdateChecker.checkForUpdatesOnLaunch();
 
-        // 다크 네이비 배경(#090B14)에 맞춰 상태바/내비게이션바 아이콘을 밝은 색으로 설정
-        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#090B14"));
+        // 동양 먹빛 배경(#0C0B10)에 맞춰 상태바/내비게이션바 아이콘을 밝은 색으로 설정
+        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#0C0B10"));
         WindowInsetsControllerCompat controller =
             new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
         controller.setAppearanceLightStatusBars(false);

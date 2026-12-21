@@ -5,7 +5,7 @@
     android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#090B14"
+    android:background="#0C0B10"
     tools:context=".MainActivity">
 
     <WebView

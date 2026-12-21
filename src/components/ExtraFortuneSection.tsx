@@ -27,29 +27,29 @@ interface ExtraFortuneSectionProps {
 }
 
 const TIME_ICONS: Record<string, React.ReactNode> = {
-  morning: <Sun size={15} color="#fbbf24" />,
-  afternoon: <Sparkles size={15} color="#60a5fa" />,
-  evening: <Sunset size={15} color="#fb7185" />,
-  night: <Moon size={15} color="#a78bfa" />,
+  morning: <Sun size={15} color="#e8bd55" />,
+  afternoon: <Sparkles size={15} color="#6ea8e5" />,
+  evening: <Sunset size={15} color="#e2789b" />,
+  night: <Moon size={15} color="#a88be8" />,
 };
 
 const STRATEGY_ICONS: Record<string, React.ReactNode> = {
-  money: <Wallet size={17} color="#fbbf24" />,
-  relation: <MessageCircleHeart size={17} color="#f472b6" />,
-  decision: <Scale size={17} color="#34d399" />,
+  money: <Wallet size={17} color="#e8bd55" />,
+  relation: <MessageCircleHeart size={17} color="#e2789b" />,
+  decision: <Scale size={17} color="#5bb89a" />,
 };
 
 const STRATEGY_COLORS: Record<string, string> = {
-  money: '#fbbf24',
-  relation: '#f472b6',
-  decision: '#34d399',
+  money: '#e8bd55',
+  relation: '#e2789b',
+  decision: '#5bb89a',
 };
 
 const PART_COLORS: Record<string, string> = {
-  upper: '#a78bfa',
-  eyes: '#60a5fa',
-  nose: '#fbbf24',
-  lower: '#f472b6',
+  upper: '#a88be8',
+  eyes: '#6ea8e5',
+  nose: '#e8bd55',
+  lower: '#e2789b',
 };
 
 export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
@@ -396,11 +396,11 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
       {/* 6. 서양 별자리(12궁) & 천체 운세 */}
       <section className="extra-card">
         <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#c4b5fd' }}>
+          <div className="extra-card-title" style={{ color: '#e6c57a' }}>
             <MoonStar size={17} style={{ flexShrink: 0 }} />
             <span>{t.extraZodiacTitle}</span>
           </div>
-          <span className="cat-score-pill" style={{ color: '#c4b5fd', flexShrink: 0 }}>
+          <span className="cat-score-pill" style={{ color: '#e6c57a', flexShrink: 0 }}>
             {t.scoreUnit(westernZodiac.score)}
           </span>
         </div>

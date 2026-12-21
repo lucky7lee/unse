@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
-import { Settings, Sparkles } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import {
   AppSettings,
   FaceMetrics,
@@ -242,7 +242,7 @@ export default function App() {
             setStep('landing');
           }}
         >
-          <Sparkles size={17} color="#f5d882" style={{ flexShrink: 0 }} />
+          <span className="brand-seal-dot" aria-hidden="true" />
           <span className="brand-pill-text">{t.appShortTitle}</span>
         </button>
 

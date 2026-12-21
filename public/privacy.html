@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개인정보처리방침 | 매일 관상 운세 (Daily Face Fortune)</title>
+    <style>
+      :root {
+        --bg: #0c0b10;
+        --card: #16131d;
+        --gold: #d9b55c;
+        --gold-light: #f8e5ae;
+        --text: #f5efe4;
+        --sub: #bbb4a8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.72;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid rgba(217, 181, 92, 0.35);
+        border-radius: 18px;
+        padding: 28px 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        color: var(--gold-light);
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--sub);
+        margin-bottom: 24px;
+      }
+      h2 {
+        font-size: 17px;
+        color: var(--gold-light);
+        margin: 24px 0 8px;
+        padding-left: 10px;
+        border-left: 3px solid var(--gold);
+      }
+      p, li {
+        font-size: 14.5px;
+        color: var(--sub);
+      }
+      ul {
+        padding-left: 20px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid rgba(217, 181, 92, 0.22);
+        margin: 30px 0;
+      }
+      a { color: var(--gold-light); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>개인정보처리방침 (Privacy Policy)</h1>
+      <div class="meta">앱 이름: 매일 관상 운세 (Daily Face Fortune) · 패키지: com.lucky7lee.dailyfacefortune · 시행일: 2026-12-21</div>
+
+      <h2>1. 수집 및 처리하는 정보</h2>
+      <p>
+        「매일 관상 운세」(이하 "앱")는 이용자의 개인정보를 최우선으로 보호하며,
+        별도의 회원가입이나 서버 저장 없이 모든 핵심 분석을 이용자의 기기 내에서만 처리합니다.
+      </p>
+      <ul>
+        <li><strong>카메라 영상 및 사진 (얼굴 스캔 기능)</strong>: 이용자가 얼굴 스캔 또는 사진 업로드를 선택한 경우에만 기기 내부 AI 엔진(MediaPipe)을 통해 실시간으로 얼굴 특징 수치를 계산합니다. <strong>카메라 영상, 얼굴 사진, 생체 특징 데이터는 외부 서버로 전송되거나 저장되지 않으며</strong>, 분석 직후 메모리에서 즉시 폐기됩니다.</li>
+        <li><strong>성명, 성별, 생년월일</strong>: 오늘의 운세 계산 및 재입력 편의성을 위해 이용자 기기의 로컬 저장소(localStorage)에만 보관되며, 개발자 서버로 전송되지 않습니다. 이용자는 앱 내에서 언제든 수정하거나 앱 데이터를 삭제하여 초기화할 수 있습니다.</li>
+        <li><strong>선택 기능 (외부 AI API 키)</strong>: 이용자가 설정 화면에서 본인의 Google Gemini API 키를 직접 입력해 사용하는 경우에 한해, 얼굴 특징 수치(사진 제외)와 운세 생성 요청이 Google Gemini API로 전송될 수 있습니다. 기본 모드(내장 사주·관상 엔진)에서는 일체 외부 전송이 발생하지 않습니다.</li>
+      </ul>
+
+      <h2>2. 권한 사용 안내</h2>
+      <ul>
+        <li><strong>카메라 (CAMERA)</strong>: 실시간 얼굴 관상 스캔을 위해서만 사용됩니다. 카메라 권한을 허용하지 않아도 「스캔없는 운세」 기능을 정상적으로 이용할 수 있습니다.</li>
+        <li><strong>인터넷 (INTERNET)</strong>: AI 모델 파일 로드 및 Google Play 최신 버전 업데이트 확인을 위해 사용됩니다.</li>
+      </ul>
+
+      <h2>3. 제3자 제공 및 보유 기간</h2>
+      <p>
+        개발자는 이용자의 개인정보 및 얼굴 데이터를 별도로 수집·보관하지 않으며, 제3자에게 판매하거나 제공하지 않습니다.
+        향후 광고 서비스(예: Google AdMob) 등 외부 SDK가 추가될 경우, 본 개인정보처리방침을 사전에 업데이트하여 안내합니다.
+      </p>
+
+      <h2>4. 문의처</h2>
+      <p>
+        개인정보 보호와 관련된 문의는 아래 GitHub 프로젝트 페이지 또는 Google Play 스토어 개발자 연락처를 통해 접수하실 수 있습니다.<br />
+        프로젝트 페이지: <a href="https://github.com/lucky7lee/unse">https://github.com/lucky7lee/unse</a>
+      </p>
+
+      <hr />
+
+      <h1>Privacy Policy (English)</h1>
+      <p>
+        <strong>Daily Face Fortune</strong> (<code>com.lucky7lee.dailyfacefortune</code>) respects your privacy.
+        All facial scanning and fortune calculations are performed locally on your device.
+      </p>
+      <ul>
+        <li><strong>Camera &amp; Photos (On-Device Only)</strong>: Camera frames and uploaded photos are analyzed solely on your device using on-device facial landmark analysis. No camera video, photos, or biometric facial data are uploaded to or stored on any external server.</li>
+        <li><strong>Profile Information</strong>: Your name, gender, and date of birth are stored exclusively in local device storage (<code>localStorage</code>) for convenience and are never transmitted to developer servers. You may edit or clear them at any time.</li>
+        <li><strong>Permissions</strong>: <code>CAMERA</code> is used solely for optional live face scanning (non-scan fortune mode works without camera access). <code>INTERNET</code> is used to load model resources and check Google Play for app updates.</li>
+        <li><strong>Optional External AI Key</strong>: Only if you manually enter your own Google Gemini API key in Settings will non-image fortune summary parameters be sent to Google Gemini API.</li>
+        <li><strong>Contact</strong>: For privacy inquiries, please contact the developer via the Google Play Store listing or <a href="https://github.com/lucky7lee/unse">https://github.com/lucky7lee/unse</a>.</li>
+      </ul>
+    </main>
+  </body>
+</html>

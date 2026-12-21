@@ -32,19 +32,19 @@ interface FortuneResultProps {
 }
 
 const CATEGORY_ICONS: Record<FortuneCategory['id'], React.ReactNode> = {
-  business: <Briefcase size={18} color="#60a5fa" />,
-  wealth: <Coins size={18} color="#fbbf24" />,
-  love: <Heart size={18} color="#f472b6" />,
-  study: <GraduationCap size={18} color="#a78bfa" />,
-  health: <Activity size={18} color="#34d399" />,
+  business: <Briefcase size={18} color="#6ea8e5" />,
+  wealth: <Coins size={18} color="#e8bd55" />,
+  love: <Heart size={18} color="#e2789b" />,
+  study: <GraduationCap size={18} color="#a88be8" />,
+  health: <Activity size={18} color="#5bb89a" />,
 };
 
 const CATEGORY_COLORS: Record<FortuneCategory['id'], string> = {
-  business: '#60a5fa',
-  wealth: '#fbbf24',
-  love: '#f472b6',
-  study: '#a78bfa',
-  health: '#34d399',
+  business: '#6ea8e5',
+  wealth: '#e8bd55',
+  love: '#e2789b',
+  study: '#a88be8',
+  health: '#5bb89a',
 };
 
 export const FortuneResult: React.FC<FortuneResultProps> = ({
@@ -167,17 +167,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             </span>
           </div>
 
-          <span
-            style={{
-              fontSize: 11.5,
-              padding: '3px 10px',
-              borderRadius: 999,
-              background: 'rgba(255, 255, 255, 0.07)',
-              border: '1px solid rgba(212, 175, 55, 0.25)',
-              color: 'var(--gold-light)',
-              flexShrink: 0,
-            }}
-          >
+          <span className="oriental-date-seal">
             {myeongri.dateText} · {isNoScan ? t.modeTagSaju : t.modeTagFace}
           </span>
         </div>
@@ -319,17 +309,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
         </div>
 
         {/* 총운 분석 내용 박스 */}
-        <div
-          style={{
-            background: 'rgba(9, 11, 20, 0.55)',
-            border: '1px solid rgba(212, 175, 55, 0.2)',
-            borderRadius: 14,
-            padding: '13px 15px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 6,
-          }}
-        >
+        <div className="oriental-reading-box">
           <div
             style={{
               fontSize: 11.5,
@@ -337,7 +317,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               color: 'var(--gold-light)',
               display: 'flex',
               alignItems: 'center',
-              gap: 5,
+              gap: 6,
+              letterSpacing: '0.02em',
             }}
           >
             <span>✦</span>
@@ -348,7 +329,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               margin: 0,
               fontSize: 'calc(13.8px * var(--fortune-font-scale, 1))',
               lineHeight: 1.72,
-              color: '#f1ede2',
+              color: '#f3ede0',
             }}
           >
             {fortune.overallReading}
@@ -364,7 +345,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           ) : (
             <Smile size={16} color="#fde68a" style={{ flexShrink: 0 }} />
           )}
-          <strong style={{ fontSize: 14.5, color: 'var(--gold-light)' }}>
+          <strong
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 15,
+              letterSpacing: '0.02em',
+              color: 'var(--gold-light)',
+            }}
+          >
             {isNoScan ? t.faceCardTitleNoScan : t.faceCardTitleScan}
           </strong>
         </div>
@@ -481,7 +469,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       <section className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <Sparkles size={16} color="#fae49e" style={{ flexShrink: 0 }} />
-          <strong style={{ fontSize: 14.5, color: 'var(--gold-light)' }}>
+          <strong
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 15,
+              letterSpacing: '0.02em',
+              color: 'var(--gold-light)',
+            }}
+          >
             {t.luckyTipsTitle}
           </strong>
         </div>
