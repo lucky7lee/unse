@@ -387,12 +387,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
       {/* 하단 보안 안내 */}
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 7,
           fontSize: 11.6,
-          lineHeight: 1.5,
+          lineHeight: 1.55,
           color: '#cbd5e1',
           textAlign: 'center',
           marginTop: 'auto',
@@ -400,12 +396,19 @@ export const LandingView: React.FC<LandingViewProps> = ({
           paddingBottom: 4,
         }}
       >
-        <ShieldCheck size={15} color="#5bb89a" style={{ flexShrink: 0 }} />
-        <span>
-          {t.privacyLine1}
-          <br />
-          {t.privacyLine2}
-        </span>
+        <div>
+          <ShieldCheck
+            size={14}
+            color="#5bb89a"
+            style={{
+              display: 'inline-block',
+              verticalAlign: '-2.5px',
+              marginRight: 5,
+            }}
+          />
+          <span>{t.privacyLine1}</span>
+        </div>
+        <div>{t.privacyLine2}</div>
       </div>
     </main>
   );
