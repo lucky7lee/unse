@@ -364,6 +364,12 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
         />
         <canvas ref={canvasRef} className="camera-canvas" />
 
+        {/* 동양 문살 모서리 뷰파인더 장식 */}
+        <span className="camera-corner tl" aria-hidden="true" />
+        <span className="camera-corner tr" aria-hidden="true" />
+        <span className="camera-corner bl" aria-hidden="true" />
+        <span className="camera-corner br" aria-hidden="true" />
+
         {/* 정면 아닐 때 타원 가이드 */}
         {status === 'ready' && !isFrontal && (
           <div className="camera-guide-oval">
@@ -387,54 +393,19 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
           </div>
 
           {isFrontal && (
-            <div className="status-pill" style={{ color: '#34d399', borderColor: '#34d399' }}>
+            <div className="status-pill" style={{ color: '#5bb89a', borderColor: 'rgba(91, 184, 154, 0.65)' }}>
               <CheckCircle2 size={13} />
               <span>{t.frontalLocked}</span>
             </div>
           )}
         </div>
 
-        {/* 5초 카운트다운 중앙 오버레이 */}
+        {/* 5초 카운트다운 뱃지 (얼굴 중앙을 가리지 않고 하단 안내 바로 위에 깔끔하게 배치) */}
         {isFrontal && countdownSec !== null && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              pointerEvents: 'none',
-              zIndex: 15,
-            }}
-          >
-            <div
-              style={{
-                width: 96,
-                height: 96,
-                borderRadius: '50%',
-                background: 'rgba(11, 13, 23, 0.75)',
-                border: '3px solid #fde68a',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 0 24px rgba(253, 230, 138, 0.45)',
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 38,
-                  fontWeight: 800,
-                  color: '#fef08a',
-                  lineHeight: 1,
-                }}
-              >
-                {countdownSec}
-              </span>
-              <span style={{ fontSize: 11, color: 'var(--gold-light)', marginTop: 2 }}>
-                {t.secondsLeft}
-              </span>
+          <div className="scan-countdown-float" aria-live="polite">
+            <div className="scan-countdown-pill">
+              <span className="scan-countdown-num">{countdownSec}</span>
+              <span className="scan-countdown-unit">{t.secondsLeft}</span>
             </div>
           </div>
         )}
@@ -445,7 +416,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'rgba(9, 11, 20, 0.88)',
+              background: 'rgba(12, 11, 16, 0.9)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -456,7 +427,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             }}
           >
             <div className="spinner-oracle" style={{ width: 56, height: 56 }} />
-            <strong style={{ color: 'var(--gold-light)', fontSize: 15 }}>
+            <strong style={{ color: 'var(--gold-light)', fontSize: 15, fontFamily: 'var(--font-serif)' }}>
               {loadingPhase === 'opening' ? t.openingCamera : t.waitingFace}
             </strong>
             <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
@@ -471,7 +442,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'rgba(9, 11, 20, 0.94)',
+              background: 'rgba(12, 11, 16, 0.95)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -481,7 +452,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
               textAlign: 'center',
             }}
           >
-            <AlertTriangle size={36} color="#fbbf24" />
+            <AlertTriangle size={36} color="#e8bd55" />
             <strong style={{ fontSize: 16 }}>{t.cameraErrorTitle}</strong>
             <p
               style={{

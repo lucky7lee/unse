@@ -47,6 +47,14 @@ const CATEGORY_COLORS: Record<FortuneCategory['id'], string> = {
   health: '#5bb89a',
 };
 
+const BALANCE_LABEL_I18N: Record<LanguageCode, string> = {
+  ko: '얼굴 균형',
+  en: 'Facial Balance',
+  es: 'Armonía facial',
+  fr: 'Équilibre facial',
+  ru: 'Баланс лица',
+};
+
 export const FortuneResult: React.FC<FortuneResultProps> = ({
   lang,
   fortune,
@@ -182,40 +190,41 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             padding: '4px 0 8px',
           }}
         >
-          {/* 얼굴 스냅샷 또는 사주 엠블럼 */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
-            {!isNoScan && metrics.snapshotDataUrl ? (
-              <img
-                src={metrics.snapshotDataUrl}
-                alt={t.badgeFaceLabel}
-                style={{
-                  width: 74,
-                  height: 74,
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '2.5px solid var(--gold-main)',
-                  boxShadow: '0 0 18px rgba(212, 175, 55, 0.35)',
-                }}
-              />
-            ) : (
-              <div
-                style={{
-                  width: 74,
-                  height: 74,
-                  borderRadius: '50%',
-                  background:
-                    'radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(15, 18, 32, 0.95))',
-                  border: '2.5px solid var(--gold-main)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 18px rgba(212, 175, 55, 0.35)',
-                }}
-              >
-                <Compass size={30} color="#fde68a" />
-              </div>
-            )}
+          {/* 얼굴 스냅샷 또는 사주 엠블럼 (금박 이중 링 메달리온) */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+            <div className="face-medallion-ring">
+              {!isNoScan && metrics.snapshotDataUrl ? (
+                <img
+                  src={metrics.snapshotDataUrl}
+                  alt={t.badgeFaceLabel}
+                  style={{
+                    width: 74,
+                    height: 74,
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    border: '2px solid var(--gold-main)',
+                    display: 'block',
+                  }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 74,
+                    height: 74,
+                    borderRadius: '50%',
+                    background:
+                      'radial-gradient(circle, rgba(217, 181, 92, 0.22), rgba(16, 13, 21, 0.96))',
+                    border: '2px solid var(--gold-main)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Compass size={30} color="#f8e5ae" />
+                </div>
+              )}
+            </div>
             <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>
               {isNoScan ? t.badgeSajuLabel : t.badgeFaceLabel}
             </span>
@@ -373,6 +382,57 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           )}
         </div>
 
+        {/* 얼굴 스캔 시 3대 관상 지수 시각 바 (미소 · 활력 · 균형) */}
+        {!isNoScan && (
+          <div className="physiognomy-meter-grid">
+            <div className="physiognomy-meter-item">
+              <div className="physiognomy-meter-head">
+                <span>{t.liveSmileLabel}</span>
+                <strong style={{ color: '#e8bd55' }}>{metrics.smileScore}%</strong>
+              </div>
+              <div className="physiognomy-meter-track">
+                <div
+                  className="physiognomy-meter-fill"
+                  style={{
+                    width: `${Math.min(100, Math.max(8, metrics.smileScore))}%`,
+                    background: 'linear-gradient(90deg, #b88a2a, #f8e5ae)',
+                  }}
+                />
+              </div>
+            </div>
+            <div className="physiognomy-meter-item">
+              <div className="physiognomy-meter-head">
+                <span>{t.liveVitalityLabel}</span>
+                <strong style={{ color: '#5bb89a' }}>{metrics.vitalityScore}%</strong>
+              </div>
+              <div className="physiognomy-meter-track">
+                <div
+                  className="physiognomy-meter-fill"
+                  style={{
+                    width: `${Math.min(100, Math.max(8, metrics.vitalityScore))}%`,
+                    background: 'linear-gradient(90deg, #3c8f74, #7bd4b6)',
+                  }}
+                />
+              </div>
+            </div>
+            <div className="physiognomy-meter-item">
+              <div className="physiognomy-meter-head">
+                <span>{BALANCE_LABEL_I18N[lang]}</span>
+                <strong style={{ color: '#6ea8e5' }}>{metrics.symmetryScore}%</strong>
+              </div>
+              <div className="physiognomy-meter-track">
+                <div
+                  className="physiognomy-meter-fill"
+                  style={{
+                    width: `${Math.min(100, Math.max(8, metrics.symmetryScore))}%`,
+                    background: 'linear-gradient(90deg, #4b82bd, #93c5fd)',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
         <p
           style={{
             margin: 0,
@@ -422,7 +482,11 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           const color = CATEGORY_COLORS[cat.id] || '#fbbf24';
 
           return (
-            <article className="cat-card result-card-enter" key={cat.id}>
+            <article
+              className="cat-card result-card-enter"
+              key={cat.id}
+              style={{ borderLeft: `3px solid ${color}` }}
+            >
               <div className="cat-head">
                 <div className="cat-title" style={{ color }}>
                   {icon}
@@ -511,7 +575,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             <span>{t.luckyNumberLabel}</span>
             <strong>{fortune.lucky.number}</strong>
           </div>
-          <div className="lucky-box" style={{ gridColumn: '1 / -1' }}>
+          <div className="lucky-box lucky-box-action" style={{ gridColumn: '1 / -1' }}>
             <span>{t.luckyActionLabel}</span>
             <strong
               style={{
@@ -523,11 +587,11 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               {fortune.lucky.action}
             </strong>
           </div>
-          <div className="lucky-box" style={{ gridColumn: '1 / -1' }}>
+          <div className="lucky-box lucky-box-caution" style={{ gridColumn: '1 / -1' }}>
             <span>{t.luckyCautionLabel}</span>
             <strong
               style={{
-                color: '#fcd34d',
+                color: '#f2ca7e',
                 fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
                 lineHeight: 1.5,
                 display: 'block',

@@ -49,8 +49,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-            <Sparkles size={18} color="#fae49e" style={{ flexShrink: 0 }} />
-            <strong style={{ fontSize: 16 }}>{t.settingsTitle}</strong>
+            <Sparkles size={18} color="#f8e5ae" style={{ flexShrink: 0 }} />
+            <strong style={{ fontSize: 16, fontFamily: 'var(--font-serif)', color: 'var(--gold-light)' }}>{t.settingsTitle}</strong>
           </div>
           <button
             type="button"
@@ -76,7 +76,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   ? '1px solid var(--gold-main)'
                   : '1px solid var(--border-subtle)',
               background:
-                engine === 'local' ? 'rgba(212, 175, 55, 0.1)' : 'rgba(255,255,255,0.03)',
+                engine === 'local' ? 'rgba(217, 181, 92, 0.12)' : 'rgba(255,248,232,0.03)',
               cursor: 'pointer',
             }}
           >
@@ -119,7 +119,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   ? '1px solid var(--gold-main)'
                   : '1px solid var(--border-subtle)',
               background:
-                engine === 'gemini' ? 'rgba(212, 175, 55, 0.1)' : 'rgba(255,255,255,0.03)',
+                engine === 'gemini' ? 'rgba(217, 181, 92, 0.12)' : 'rgba(255,248,232,0.03)',
               cursor: 'pointer',
             }}
           >

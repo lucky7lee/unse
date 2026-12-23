@@ -370,10 +370,12 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: 6,
               fontSize: 11.5,
               fontWeight: 700,
               color: 'var(--gold-light)',
+              letterSpacing: '0.03em',
             }}
           >
             <Quote size={13} />
@@ -381,11 +383,12 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
           </div>
           <p
             style={{
-              margin: 0,
+              margin: '2px 0 0',
               fontFamily: 'var(--font-serif)',
-              fontSize: 'calc(15px * var(--fortune-font-scale, 1))',
-              lineHeight: 1.6,
-              color: '#fff9e5',
+              fontSize: 'calc(15.2px * var(--fortune-font-scale, 1))',
+              lineHeight: 1.68,
+              color: '#fff9e8',
+              textAlign: 'center',
             }}
           >
             “{bonusLucky.motto}”

@@ -373,7 +373,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
           <button
             type="button"
-            className="btn-ghost"
+            className="btn-secondary"
             onClick={handleNoScanClick}
             disabled={isPhotoAnalyzing}
             style={{ padding: '12px 8px', fontSize: 13, lineHeight: 1.25 }}

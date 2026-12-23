@@ -427,7 +427,7 @@ export function drawMysticalOverlay(
   const mapX = (nx: number) => (isMirrored ? (1 - nx) * width : nx * width);
   const mapY = (ny: number) => ny * height;
 
-  // 1. 얼굴 윤곽선
+  // 1. 얼굴 윤곽선 (고풍 금박 실루엣)
   ctx.beginPath();
   FACE_OVAL_INDICES.forEach((idx, i) => {
     const lm = landmarks[idx];
@@ -439,66 +439,133 @@ export function drawMysticalOverlay(
   ctx.closePath();
 
   if (isFrontal) {
-    ctx.strokeStyle = 'rgba(250, 228, 158, 0.85)';
-    ctx.lineWidth = 2.4;
-    ctx.shadowColor = 'rgba(212, 175, 55, 0.7)';
-    ctx.shadowBlur = 12;
+    ctx.strokeStyle = 'rgba(248, 229, 174, 0.86)';
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = 'rgba(217, 181, 92, 0.65)';
+    ctx.shadowBlur = 10;
   } else {
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(248, 229, 174, 0.34)';
+    ctx.lineWidth = 1.5;
     ctx.shadowBlur = 0;
   }
   ctx.stroke();
 
-  // 2. 가로 가이드선 (이마, 눈썹, 코끝)
+  // 2. 관상 삼정(상·중·하) 가로선 및 좌우 균형 세로 중심축
   ctx.shadowBlur = 0;
   const leftC = mapX(landmarks[234].x);
   const rightC = mapX(landmarks[454].x);
-  const minX = Math.min(leftC, rightC) - 8;
-  const maxX = Math.max(leftC, rightC) + 8;
+  const minX = Math.min(leftC, rightC) - 10;
+  const maxX = Math.max(leftC, rightC) + 10;
+  const topY = mapY(landmarks[10].y);
   const glabellaY = mapY(landmarks[9].y);
   const noseBaseY = mapY(landmarks[2].y);
+  const botY = mapY(landmarks[152].y);
+  const centerX = (mapX(landmarks[9].x) + mapX(landmarks[1].x) + mapX(landmarks[152].x)) / 3;
 
-  ctx.setLineDash([4, 4]);
+  ctx.setLineDash([4, 5]);
   ctx.strokeStyle = isFrontal
-    ? 'rgba(247, 225, 153, 0.5)'
-    : 'rgba(255, 255, 255, 0.2)';
-  ctx.lineWidth = 1.2;
+    ? 'rgba(248, 229, 174, 0.48)'
+    : 'rgba(248, 229, 174, 0.2)';
+  ctx.lineWidth = 1.1;
 
+  // 가로 삼정선 (미간선, 코끝선)
   [glabellaY, noseBaseY].forEach((y) => {
     ctx.beginPath();
     ctx.moveTo(minX, y);
     ctx.lineTo(maxX, y);
     ctx.stroke();
   });
+
+  // 세로 중심축 (이마~코~턱)
+  ctx.beginPath();
+  ctx.moveTo(centerX, topY - 6);
+  ctx.lineTo(centerX, botY + 6);
+  ctx.stroke();
   ctx.setLineDash([]);
 
-  // 3. 스캔 빔 애니메이션 (정면일 때만)
+  // 3. 관상 핵심 포인트 노드 (이마·미간·눈썹·눈매·코끝·입꼬리·턱끝)
   if (isFrontal) {
-    const topY = mapY(landmarks[10].y) - 10;
-    const botY = mapY(landmarks[152].y) + 10;
-    const sweepPhase = (Date.now() % 1600) / 1600;
-    const sweepY = topY + (botY - topY) * Math.sin(sweepPhase * Math.PI);
+    const drawCurve = (indices: number[]) => {
+      ctx.beginPath();
+      indices.forEach((idx, i) => {
+        const lm = landmarks[idx];
+        const x = mapX(lm.x);
+        const y = mapY(lm.y);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    };
+
+    // 섬세한 눈썹·콧대 금선
+    ctx.strokeStyle = 'rgba(248, 229, 174, 0.52)';
+    ctx.lineWidth = 1.3;
+    drawCurve([70, 63, 105, 66, 107]); // 왼쪽 눈썹
+    drawCurve([336, 296, 334, 293, 300]); // 오른쪽 눈썹
+    drawCurve([168, 6, 197, 195, 5, 4, 1]); // 콧대~코끝
+
+    // 관상 주요 부위 금빛 포인트 (과하지 않게 11개 핵심 지점만)
+    const keyPoints = [
+      10,  // 천정(이마 상단)
+      9,   // 인당(미간)
+      105, // 좌 눈썹 중심
+      334, // 우 눈썹 중심
+      33,  // 좌 눈꼬리
+      263, // 우 눈꼬리
+      1,   // 준두(코끝)
+      61,  // 좌 입꼬리
+      291, // 우 입꼬리
+      152, // 지각(턱끝)
+    ];
+
+    keyPoints.forEach((idx) => {
+      const lm = landmarks[idx];
+      const x = mapX(lm.x);
+      const y = mapY(lm.y);
+
+      ctx.beginPath();
+      ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(217, 181, 92, 0.25)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = idx === 9 || idx === 1 ? '#f8e5ae' : 'rgba(248, 229, 174, 0.9)';
+      ctx.fill();
+    });
+
+    // 부드러운 금빛 스캔 파동선
+    const sweepPhase = (Date.now() % 1800) / 1800;
+    const sweepY = topY - 8 + (botY - topY + 16) * Math.sin(sweepPhase * Math.PI);
 
     const grad = ctx.createLinearGradient(minX, sweepY - 12, minX, sweepY + 12);
-    grad.addColorStop(0, 'rgba(212, 175, 55, 0)');
-    grad.addColorStop(0.5, 'rgba(255, 235, 160, 0.85)');
-    grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+    grad.addColorStop(0, 'rgba(217, 181, 92, 0)');
+    grad.addColorStop(0.5, 'rgba(248, 229, 174, 0.72)');
+    grad.addColorStop(1, 'rgba(217, 181, 92, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(minX, sweepY - 12, maxX - minX, 24);
   }
 
-  // 4. 스캔 진행도 원형 링
+  // 4. 스캔 진행도 원형 금박 링 (얼굴 외곽을 감싸는 고풍스러운 원형)
   if (scanProgress > 0) {
     const cx = mapX(landmarks[1].x);
-    const cy = (mapY(landmarks[10].y) + mapY(landmarks[152].y)) / 2;
-    const r = Math.max(maxX - minX, mapY(landmarks[152].y) - mapY(landmarks[10].y)) * 0.58;
+    const cy = (topY + botY) / 2;
+    const r = Math.max(maxX - minX, botY - topY) * 0.6;
+
+    // 바깥 미세 점선 링
+    ctx.beginPath();
+    ctx.setLineDash([3, 6]);
+    ctx.arc(cx, cy, r + 7, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(217, 181, 92, 0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
 
     // 배경 트랙
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(248, 229, 174, 0.16)';
+    ctx.lineWidth = 3.5;
     ctx.stroke();
 
     // 채움 아크
@@ -510,10 +577,10 @@ export function drawMysticalOverlay(
       -Math.PI / 2,
       -Math.PI / 2 + Math.PI * 2 * clamp(scanProgress, 0, 1)
     );
-    ctx.strokeStyle = '#fde68a';
-    ctx.lineWidth = 4.5;
+    ctx.strokeStyle = '#f8e5ae';
+    ctx.lineWidth = 4;
     ctx.lineCap = 'round';
-    ctx.shadowColor = 'rgba(253, 230, 138, 0.8)';
+    ctx.shadowColor = 'rgba(217, 181, 92, 0.8)';
     ctx.shadowBlur = 10;
     ctx.stroke();
   }
