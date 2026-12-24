@@ -47,12 +47,12 @@ const CATEGORY_COLORS: Record<FortuneCategory['id'], string> = {
   health: '#5bb89a',
 };
 
-const BALANCE_LABEL_I18N: Record<LanguageCode, string> = {
-  ko: '얼굴 균형',
-  en: 'Facial Balance',
-  es: 'Armonía facial',
-  fr: 'Équilibre facial',
-  ru: 'Баланс лица',
+const METER_LABELS_I18N: Record<LanguageCode, { smile: string; vitality: string; balance: string }> = {
+  ko: { smile: '미소', vitality: '활력', balance: '균형' },
+  en: { smile: 'Smile', vitality: 'Vitality', balance: 'Balance' },
+  es: { smile: 'Sonrisa', vitality: 'Vitalidad', balance: 'Armonía' },
+  fr: { smile: 'Sourire', vitality: 'Vitalité', balance: 'Équilibre' },
+  ru: { smile: 'Улыбка', vitality: 'Тонус', balance: 'Баланс' },
 };
 
 export const FortuneResult: React.FC<FortuneResultProps> = ({
@@ -166,7 +166,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               color: 'var(--gold-light)',
             }}
           >
-            <Sparkles size={14} color="#fde68a" style={{ flexShrink: 0 }} />
+            <Sparkles size={14} color="#f8e5ae" style={{ flexShrink: 0 }} />
             <strong style={{ fontSize: 14.5, color: '#ffffff' }}>
               {t.formatUserName(user.name)}
             </strong>
@@ -246,17 +246,17 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               <svg width="82" height="82" viewBox="0 0 82 82" className="score-gauge-svg">
                 <defs>
                   <linearGradient id="scoreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#fff4c4" />
-                    <stop offset="50%" stopColor="#f5d882" />
-                    <stop offset="100%" stopColor="#d4af37" />
+                    <stop offset="0%" stopColor="#fff7d6" />
+                    <stop offset="50%" stopColor="#f3d47d" />
+                    <stop offset="100%" stopColor="#c79a36" />
                   </linearGradient>
                 </defs>
                 <circle
                   cx="41"
                   cy="41"
                   r="35"
-                  fill="rgba(15, 18, 32, 0.92)"
-                  stroke="rgba(212, 175, 55, 0.18)"
+                  fill="rgba(16, 13, 21, 0.94)"
+                  stroke="rgba(217, 181, 92, 0.2)"
                   strokeWidth="5"
                 />
                 <circle
@@ -279,7 +279,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   style={{
                     fontSize: 27,
                     fontWeight: 800,
-                    color: '#fef08a',
+                    color: '#fff3c4',
                     lineHeight: 1,
                   }}
                 >
@@ -387,7 +387,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           <div className="physiognomy-meter-grid">
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
-                <span>{t.liveSmileLabel}</span>
+                <span>{METER_LABELS_I18N[lang].smile}</span>
                 <strong style={{ color: '#e8bd55' }}>{metrics.smileScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
@@ -402,7 +402,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             </div>
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
-                <span>{t.liveVitalityLabel}</span>
+                <span>{METER_LABELS_I18N[lang].vitality}</span>
                 <strong style={{ color: '#5bb89a' }}>{metrics.vitalityScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
@@ -417,7 +417,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             </div>
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
-                <span>{BALANCE_LABEL_I18N[lang]}</span>
+                <span>{METER_LABELS_I18N[lang].balance}</span>
                 <strong style={{ color: '#6ea8e5' }}>{metrics.symmetryScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
@@ -626,12 +626,12 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       </div>
 
       {/* 6. 하단 버튼 (처음(메인)으로 / 다시 스캔하기) */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 10, marginTop: 4 }}>
         <button
           type="button"
           className="btn-gold"
           onClick={onGoHome}
-          style={{ padding: '14px 10px', fontSize: 14, lineHeight: 1.25 }}
+          style={{ padding: '14px 10px', fontSize: lang === 'ko' ? 14 : 13, lineHeight: 1.25 }}
         >
           <Home size={16} style={{ flexShrink: 0 }} />
           <span>{t.btnGoHome}</span>
@@ -641,7 +641,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
           type="button"
           className="btn-secondary"
           onClick={onRescan}
-          style={{ padding: '14px 10px', fontSize: 14, lineHeight: 1.25 }}
+          style={{ padding: '14px 10px', fontSize: lang === 'ko' ? 14 : 13, lineHeight: 1.25 }}
         >
           <RotateCcw size={16} style={{ flexShrink: 0 }} />
           <span>{isNoScan ? t.btnViewAgain : t.btnRescan}</span>

@@ -175,7 +175,9 @@ function buildLocalizedNarratives(params: {
 
   const voice = MASTER_VOICE_I18N[lang];
   const harmonyNotes = voice.sajuHarmonyNotes[birthInfo.relationWithToday.harmonyType];
-  const harmonySentence = harmonyNotes[Math.floor(rand() * harmonyNotes.length)];
+  const harmonyIdx = Math.floor(rand() * harmonyNotes.length);
+  const harmonySentence = harmonyNotes[harmonyIdx];
+  const harmonySentenceAlt = harmonyNotes[(harmonyIdx + 1) % harmonyNotes.length];
   const zoneNotes = voice.faceZoneNotes[metrics.samjeong.dominant];
   const zoneSentence = zoneNotes[Math.floor(rand() * zoneNotes.length)];
 
@@ -191,7 +193,7 @@ function buildLocalizedNarratives(params: {
       ];
       return {
         subtitle,
-        faceReading: `Today ${name}'s birth chart aligns with "${sipshin}" energy. ${sipshinDesc} ${harmonySentence}`,
+        faceReading: `Today ${name}'s birth chart aligns with "${sipshin}" energy. ${sipshinDesc} ${harmonySentenceAlt}`,
         faceHighlights: [
           `Day Harmony · ${birthInfo.dayGanji} & ${myeongri.dayGanji}: ${harmony}`,
           `Elements · ${birthElem} meets ${elem} (Helpful Element: ${supportElem})`,
@@ -273,7 +275,7 @@ function buildLocalizedNarratives(params: {
       ];
       return {
         subtitle,
-        faceReading: `Hoy la carta natal de ${name} resuena con la energía de "${sipshin}". ${sipshinDesc} ${harmonySentence}`,
+        faceReading: `Hoy la carta natal de ${name} resuena con la energía de "${sipshin}". ${sipshinDesc} ${harmonySentenceAlt}`,
         faceHighlights: [
           `Armonía · ${birthInfo.dayGanji} y ${myeongri.dayGanji}: ${harmony}`,
           `Elementos · ${birthElem} con ${elem} (Apoyo: ${supportElem})`,
@@ -357,7 +359,7 @@ function buildLocalizedNarratives(params: {
       ];
       return {
         subtitle,
-        faceReading: `Aujourd’hui, le thème ${deName} s’accorde avec l’énergie « ${sipshin} ». ${sipshinDesc} ${harmonySentence}`,
+        faceReading: `Aujourd’hui, le thème ${deName} s’accorde avec l’énergie « ${sipshin} ». ${sipshinDesc} ${harmonySentenceAlt}`,
         faceHighlights: [
           `Harmonie · ${birthInfo.dayGanji} & ${myeongri.dayGanji} : ${harmony}`,
           `Éléments · ${birthElem} et ${elem} (Soutien : ${supportElem})`,
@@ -439,7 +441,7 @@ function buildLocalizedNarratives(params: {
     ];
     return {
       subtitle,
-      faceReading: `Сегодня карта рождения (${name}) созвучна энергии «${sipshin}». ${sipshinDesc} ${harmonySentence}`,
+      faceReading: `Сегодня карта рождения (${name}) созвучна энергии «${sipshin}». ${sipshinDesc} ${harmonySentenceAlt}`,
       faceHighlights: [
         `Гармония · ${birthInfo.dayGanji} и ${myeongri.dayGanji}: ${harmony}`,
         `Стихии · ${birthElem} и ${elem} (Поддержка: ${supportElem})`,
@@ -655,12 +657,14 @@ export function generateLocalFortune(
     const birthElemLabel = ELEMENT_NAME_I18N.ko[birthInfo.dayElement];
     const supportElemLabel = ELEMENT_NAME_I18N.ko[birthInfo.supportElement];
     const harmonyNotes = voice.sajuHarmonyNotes[birthInfo.relationWithToday.harmonyType];
-    const harmonySentence = harmonyNotes[Math.floor(randNarrative() * harmonyNotes.length)];
+    const harmonyIdx = Math.floor(randNarrative() * harmonyNotes.length);
+    const harmonySentence = harmonyNotes[harmonyIdx];
+    const harmonySentenceAlt = harmonyNotes[(harmonyIdx + 1) % harmonyNotes.length];
     const zoneNotes = voice.faceZoneNotes[metrics.samjeong.dominant];
     const zoneSentence = zoneNotes[Math.floor(randNarrative() * zoneNotes.length)];
 
     if (scanMode === 'no-scan') {
-      faceReading = `오늘 ${name}님(${gender}, ${birthInfo.zodiac})에게는 '${birthInfo.relationWithToday.sipshin}'이 부드럽게 들어와 있습니다. ${birthInfo.relationWithToday.sipshinDesc} ${harmonySentence}`;
+      faceReading = `오늘 ${name}님(${gender}, ${birthInfo.zodiac})에게는 '${birthInfo.relationWithToday.sipshin}'이 부드럽게 들어와 있습니다. ${birthInfo.relationWithToday.sipshinDesc} ${harmonySentenceAlt}`;
       faceHighlights = [
         `오늘의 조화 · ${birthInfo.dayGanji}과 ${myeongri.dayGanji}: ${birthInfo.relationWithToday.harmonyLabel}`,
         `오행 궁합 · 타고난 ${birthElemLabel}과 오늘의 ${elemLabel} (도움 기운: ${supportElemLabel})`,

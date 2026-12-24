@@ -201,7 +201,11 @@ function formatFriendlyDayPillar(
   const animal = ZODIAC_I18N[lang][branch.animalIdx];
   if (lang === 'en') return `${elem} ${animal}`;
   if (lang === 'es') return `${animal} de ${elem}`;
-  if (lang === 'fr') return `${animal} de ${elem}`;
+  if (lang === 'fr') {
+    return /^[aeiouyhàâäéèêëîïôöùûüœæ]/i.test(elem)
+      ? `${animal} d’${elem}`
+      : `${animal} de ${elem}`;
+  }
   return `${elem} · ${animal}`;
 }
 

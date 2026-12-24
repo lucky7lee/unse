@@ -146,7 +146,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   return (
     <main className="landing-wrap" style={{ gap: 20 }}>
       {/* 상단 날짜 및 헤더 */}
-      <div style={{ textAlign: 'center', marginTop: 6 }}>
+      <div className="landing-hero">
         <div className="day-badge" style={{ marginBottom: 14 }}>
           <Sparkles size={13} style={{ flexShrink: 0 }} />
           <span>{t.todayBadge(myeongri.dateText)}</span>
@@ -155,7 +155,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <h1
           className="hero-title"
           style={{
-            fontSize: lang === 'ko' ? 30 : 26,
+            fontSize: lang === 'ko' ? 30 : 25.5,
             margin: '0 0 8px',
           }}
         >
@@ -254,7 +254,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'minmax(92px, 114px) minmax(78px, 90px) minmax(72px, 84px)',
+              gridTemplateColumns: 'minmax(86px, 110px) minmax(72px, 88px) minmax(66px, 82px)',
               gap: 8,
               maxWidth: '100%',
             }}
@@ -262,6 +262,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             {/* 년도 선택 콤보 박스 */}
             <select
               className="input-field birth-select"
+              style={{ minWidth: 0 }}
               value={selectedYear}
               onChange={(e) => handleBirthChange(e.target.value, selectedMonth, selectedDay)}
               aria-label={t.yearAria}
@@ -277,6 +278,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             {/* 월 선택 콤보 박스 */}
             <select
               className="input-field birth-select"
+              style={{ minWidth: 0 }}
               value={selectedMonth}
               onChange={(e) => handleBirthChange(selectedYear, e.target.value, selectedDay)}
               aria-label={t.monthAria}
@@ -292,6 +294,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             {/* 일 선택 콤보 박스 */}
             <select
               className="input-field birth-select"
+              style={{ minWidth: 0 }}
               value={selectedDay}
               onChange={(e) => handleBirthChange(selectedYear, selectedMonth, e.target.value)}
               aria-label={t.dayAria}
@@ -345,9 +348,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
           className="btn-gold"
           onClick={handleStartCameraClick}
           disabled={isPhotoAnalyzing}
-          style={{ marginTop: 4, fontSize: lang === 'ko' ? 16 : 14.5, padding: '15px 14px' }}
+          style={{ marginTop: 4, fontSize: lang === 'ko' ? 15.5 : 14, padding: '15px 14px' }}
         >
-          <Camera size={20} style={{ flexShrink: 0 }} />
+          <Camera size={19} style={{ flexShrink: 0 }} />
           <span>{t.btnStartScan}</span>
         </button>
 
@@ -359,15 +362,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
           style={{ display: 'none' }}
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 8 }}>
           <button
             type="button"
             className="btn-secondary"
             onClick={handleUploadPhotoClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 8px', fontSize: 13, lineHeight: 1.25 }}
+            style={{ padding: '12px 8px', fontSize: lang === 'ko' ? 13 : 12.2, lineHeight: 1.28 }}
           >
-            <ImagePlus size={16} style={{ flexShrink: 0 }} />
+            <ImagePlus size={15} style={{ flexShrink: 0 }} />
             <span>{isPhotoAnalyzing ? t.btnAnalyzing : t.btnUploadPhoto}</span>
           </button>
 
@@ -376,7 +379,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             className="btn-secondary"
             onClick={handleNoScanClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 8px', fontSize: 13, lineHeight: 1.25 }}
+            style={{ padding: '12px 8px', fontSize: lang === 'ko' ? 13 : 12.2, lineHeight: 1.28 }}
           >
             <Wand2 size={15} style={{ flexShrink: 0 }} />
             <span>{t.btnNoScan}</span>

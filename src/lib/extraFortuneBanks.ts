@@ -638,7 +638,7 @@ export const EXTRA_BANKS_I18N: Record<LanguageCode, ExtraBanksPack> = {
           'Relaxing your brow and breathing deeply invites both wisdom and good luck.',
         ],
         c: [
-          'Button the first step calmly and the rest of the day aligns smoothly.',
+          'Take the first step calmly and the rest of the day aligns smoothly.',
           'A thoughtful morning move returns as today’s most satisfying reward.',
           'Trust your clear judgment and move forward without second-guessing.',
           'Sharing ideas openly brings warmer feedback than you might expect.',
