@@ -32,19 +32,19 @@ interface FortuneResultProps {
 }
 
 const CATEGORY_ICONS: Record<FortuneCategory['id'], React.ReactNode> = {
-  business: <Briefcase size={18} color="#6ea8e5" />,
-  wealth: <Coins size={18} color="#e8bd55" />,
-  love: <Heart size={18} color="#e2789b" />,
-  study: <GraduationCap size={18} color="#a88be8" />,
-  health: <Activity size={18} color="#5bb89a" />,
+  business: <Briefcase size={18} color="#2f5f8f" />,
+  wealth: <Coins size={18} color="#b77e22" />,
+  love: <Heart size={18} color="#b84b65" />,
+  study: <GraduationCap size={18} color="#6b529e" />,
+  health: <Activity size={18} color="#2b6e5e" />,
 };
 
 const CATEGORY_COLORS: Record<FortuneCategory['id'], string> = {
-  business: '#6ea8e5',
-  wealth: '#e8bd55',
-  love: '#e2789b',
-  study: '#a88be8',
-  health: '#5bb89a',
+  business: '#2f5f8f',
+  wealth: '#b77e22',
+  love: '#b84b65',
+  study: '#6b529e',
+  health: '#2b6e5e',
 };
 
 const METER_LABELS_I18N: Record<LanguageCode, { smile: string; vitality: string; balance: string }> = {
@@ -151,7 +151,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid #e7dcc7',
             paddingBottom: 10,
             gap: 8,
           }}
@@ -163,14 +163,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               flexWrap: 'wrap',
               gap: 6,
               fontSize: 13,
-              color: 'var(--gold-light)',
+              color: 'var(--ink-primary)',
             }}
           >
-            <Sparkles size={14} color="#f8e5ae" style={{ flexShrink: 0 }} />
-            <strong style={{ fontSize: 14.5, color: '#ffffff' }}>
+            <Sparkles size={14} color="#b5332a" style={{ flexShrink: 0 }} />
+            <strong style={{ fontSize: 14.5, color: 'var(--ink-primary)' }}>
               {t.formatUserName(user.name)}
             </strong>
-            <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            <span style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
               ({localizeGender(user.gender, lang)} · {zodiac})
             </span>
           </div>
@@ -213,7 +213,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                     height: 74,
                     borderRadius: '50%',
                     background:
-                      'radial-gradient(circle, rgba(217, 181, 92, 0.22), rgba(16, 13, 21, 0.96))',
+                      'radial-gradient(circle, #fbf3e2, #efe2c8)',
                     border: '2px solid var(--gold-main)',
                     display: 'flex',
                     flexDirection: 'column',
@@ -221,11 +221,11 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <Compass size={30} color="#f8e5ae" />
+                  <Compass size={30} color="#b5332a" />
                 </div>
               )}
             </div>
-            <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-secondary)' }}>
               {isNoScan ? t.badgeSajuLabel : t.badgeFaceLabel}
             </span>
           </div>
@@ -236,28 +236,28 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               width: 1,
               height: 52,
               background:
-                'linear-gradient(180deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.05))',
+                'linear-gradient(180deg, rgba(183, 137, 50, 0.08), rgba(183, 137, 50, 0.45), rgba(183, 137, 50, 0.08))',
             }}
           />
 
           {/* 종합 점수 SVG 원형 프로그레스 게이지 */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
             <div className="score-gauge-wrap">
               <svg width="82" height="82" viewBox="0 0 82 82" className="score-gauge-svg">
                 <defs>
                   <linearGradient id="scoreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#fff7d6" />
-                    <stop offset="50%" stopColor="#f3d47d" />
-                    <stop offset="100%" stopColor="#c79a36" />
+                    <stop offset="0%" stopColor="#c94338" />
+                    <stop offset="55%" stopColor="#b5332a" />
+                    <stop offset="100%" stopColor="#c49435" />
                   </linearGradient>
                 </defs>
                 <circle
                   cx="41"
                   cy="41"
                   r="35"
-                  fill="rgba(16, 13, 21, 0.94)"
-                  stroke="rgba(217, 181, 92, 0.2)"
-                  strokeWidth="5"
+                  fill="#fffdf8"
+                  stroke="#e7dac2"
+                  strokeWidth="5.5"
                 />
                 <circle
                   cx="41"
@@ -265,7 +265,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   r="35"
                   fill="none"
                   stroke="url(#scoreRingGrad)"
-                  strokeWidth="5"
+                  strokeWidth="5.5"
                   strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 35}
                   strokeDashoffset={
@@ -279,7 +279,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   style={{
                     fontSize: 27,
                     fontWeight: 800,
-                    color: '#fff3c4',
+                    color: '#b5332a',
                     lineHeight: 1,
                   }}
                 >
@@ -288,7 +288,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 <span
                   style={{
                     fontSize: 9.5,
-                    color: 'var(--gold-light)',
+                    color: 'var(--ink-secondary)',
                     marginTop: 2,
                     fontWeight: 600,
                   }}
@@ -297,7 +297,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 </span>
               </div>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--gold-light)' }}>{t.outOf100}</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-secondary)' }}>{t.outOf100}</span>
           </div>
         </div>
 
@@ -308,9 +308,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               fontFamily: 'var(--font-serif)',
               fontSize: `calc(${lang === 'ko' ? 21 : 19.5}px * var(--fortune-font-scale, 1))`,
               lineHeight: 1.38,
-              color: '#fff9e5',
+              color: 'var(--ink-primary)',
               margin: 0,
-              textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
             }}
           >
             {fortune.title}
@@ -321,9 +320,9 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
         <div className="oriental-reading-box">
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 11.8,
               fontWeight: 700,
-              color: 'var(--gold-light)',
+              color: 'var(--vermilion)',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
@@ -338,7 +337,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               margin: 0,
               fontSize: 'calc(13.8px * var(--fortune-font-scale, 1))',
               lineHeight: 1.72,
-              color: '#f3ede0',
+              color: 'var(--ink-primary)',
             }}
           >
             {fortune.overallReading}
@@ -350,16 +349,16 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       <section className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {isNoScan ? (
-            <Compass size={16} color="#fde68a" style={{ flexShrink: 0 }} />
+            <Compass size={16} color="#b5332a" style={{ flexShrink: 0 }} />
           ) : (
-            <Smile size={16} color="#fde68a" style={{ flexShrink: 0 }} />
+            <Smile size={16} color="#b5332a" style={{ flexShrink: 0 }} />
           )}
           <strong
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 15,
+              fontSize: 15.5,
               letterSpacing: '0.02em',
-              color: 'var(--gold-light)',
+              color: 'var(--ink-primary)',
             }}
           >
             {isNoScan ? t.faceCardTitleNoScan : t.faceCardTitleScan}
@@ -388,14 +387,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
                 <span>{METER_LABELS_I18N[lang].smile}</span>
-                <strong style={{ color: '#e8bd55' }}>{metrics.smileScore}%</strong>
+                <strong style={{ color: '#b77e22' }}>{metrics.smileScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
                 <div
                   className="physiognomy-meter-fill"
                   style={{
                     width: `${Math.min(100, Math.max(8, metrics.smileScore))}%`,
-                    background: 'linear-gradient(90deg, #b88a2a, #f8e5ae)',
+                    background: 'linear-gradient(90deg, #c99430, #dfa941)',
                   }}
                 />
               </div>
@@ -403,14 +402,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
                 <span>{METER_LABELS_I18N[lang].vitality}</span>
-                <strong style={{ color: '#5bb89a' }}>{metrics.vitalityScore}%</strong>
+                <strong style={{ color: '#2b6e5e' }}>{metrics.vitalityScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
                 <div
                   className="physiognomy-meter-fill"
                   style={{
                     width: `${Math.min(100, Math.max(8, metrics.vitalityScore))}%`,
-                    background: 'linear-gradient(90deg, #3c8f74, #7bd4b6)',
+                    background: 'linear-gradient(90deg, #2b6e5e, #489784)',
                   }}
                 />
               </div>
@@ -418,14 +417,14 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             <div className="physiognomy-meter-item">
               <div className="physiognomy-meter-head">
                 <span>{METER_LABELS_I18N[lang].balance}</span>
-                <strong style={{ color: '#6ea8e5' }}>{metrics.symmetryScore}%</strong>
+                <strong style={{ color: '#2f5f8f' }}>{metrics.symmetryScore}%</strong>
               </div>
               <div className="physiognomy-meter-track">
                 <div
                   className="physiognomy-meter-fill"
                   style={{
                     width: `${Math.min(100, Math.max(8, metrics.symmetryScore))}%`,
-                    background: 'linear-gradient(90deg, #4b82bd, #93c5fd)',
+                    background: 'linear-gradient(90deg, #2f5f8f, #5284b5)',
                   }}
                 />
               </div>
@@ -449,8 +448,9 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 5,
-              background: 'rgba(9, 11, 20, 0.4)',
+              gap: 6,
+              background: 'var(--bg-parchment)',
+              border: '1px solid #e4d7be',
               borderRadius: 12,
               padding: '10px 12px',
               marginTop: 2,
@@ -462,12 +462,12 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                 style={{
                   display: 'flex',
                   gap: 6,
-                  fontSize: 'calc(12.5px * var(--fortune-font-scale, 1))',
-                  lineHeight: 1.5,
-                  color: 'var(--gold-light)',
+                  fontSize: 'calc(12.6px * var(--fortune-font-scale, 1))',
+                  lineHeight: 1.52,
+                  color: '#4f3f26',
                 }}
               >
-                <span>✦</span>
+                <span style={{ color: '#b5332a' }}>✦</span>
                 <span>{hl}</span>
               </div>
             ))}
@@ -507,8 +507,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               </div>
               <strong
                 style={{
-                  fontSize: 'calc(14px * var(--fortune-font-scale, 1))',
-                  color: '#fff8e7',
+                  fontSize: 'calc(14.2px * var(--fortune-font-scale, 1))',
+                  color: 'var(--ink-primary)',
                   lineHeight: 1.45,
                 }}
               >
@@ -532,13 +532,13 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
       {/* 4. 오늘의 행운 팁 */}
       <section className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Sparkles size={16} color="#fae49e" style={{ flexShrink: 0 }} />
+          <Sparkles size={16} color="#b5332a" style={{ flexShrink: 0 }} />
           <strong
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 15,
+              fontSize: 15.5,
               letterSpacing: '0.02em',
-              color: 'var(--gold-light)',
+              color: 'var(--ink-primary)',
             }}
           >
             {t.luckyTipsTitle}
@@ -562,8 +562,8 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   height: 14,
                   borderRadius: '50%',
                   background: fortune.lucky.colorHex,
-                  boxShadow: `0 0 10px ${fortune.lucky.colorHex}99`,
-                  border: '1.5px solid rgba(255,255,255,0.45)',
+                  boxShadow: `0 0 0 2px rgba(31, 27, 23, 0.14)`,
+                  border: '1.5px solid #ffffff',
                   display: 'inline-block',
                   flexShrink: 0,
                 }}
@@ -591,7 +591,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
             <span>{t.luckyCautionLabel}</span>
             <strong
               style={{
-                color: '#f2ca7e',
+                color: '#9e261d',
                 fontSize: 'calc(13.5px * var(--fortune-font-scale, 1))',
                 lineHeight: 1.5,
                 display: 'block',

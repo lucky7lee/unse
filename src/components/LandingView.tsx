@@ -11,7 +11,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { LanguageCode, MyeongriDay, UserProfile } from '../types/fortune';
-import { UI_TEXT } from '../lib/i18n';
+import { ELEMENT_NAME_I18N, UI_TEXT } from '../lib/i18n';
 
 interface LandingViewProps {
   lang: LanguageCode;
@@ -143,36 +143,45 @@ export const LandingView: React.FC<LandingViewProps> = ({
       ? t.valBirthRequired
       : null;
 
+  const todayElementLabel = ELEMENT_NAME_I18N[lang][myeongri.element];
+
   return (
-    <main className="landing-wrap" style={{ gap: 20 }}>
-      {/* 상단 날짜 및 헤더 */}
-      <div className="landing-hero">
-        <div className="day-badge" style={{ marginBottom: 14 }}>
-          <Sparkles size={13} style={{ flexShrink: 0 }} />
-          <span>{t.todayBadge(myeongri.dateText)}</span>
+    <main className="landing-wrap">
+      {/* 1. 동양 서책 표지형 좌측 정렬 헤더 + 우측 오늘의 오행 인장 */}
+      <div className="landing-editorial-header">
+        <div className="landing-editorial-copy">
+          <div className="day-badge">
+            <Sparkles size={12} style={{ flexShrink: 0 }} />
+            <span>{t.todayBadge(myeongri.dateText)}</span>
+          </div>
+
+          <h1
+            className="hero-title"
+            style={{
+              fontSize: lang === 'ko' ? 28 : 24,
+            }}
+          >
+            {t.appTitle}
+          </h1>
+          <p className="hero-sub">
+            {t.heroSubLine1}
+            <br />
+            {t.heroSubLine2}
+          </p>
         </div>
 
-        <h1
-          className="hero-title"
-          style={{
-            fontSize: lang === 'ko' ? 30 : 25.5,
-            margin: '0 0 8px',
-          }}
-        >
-          {t.appTitle}
-        </h1>
-        <p className="hero-sub" style={{ fontSize: 13.5 }}>
-          {t.heroSubLine1}
-          <br />
-          {t.heroSubLine2}
-        </p>
-        <div className="oriental-divider" aria-hidden="true">
-          <span className="oriental-divider-mark" />
+        <div className="editorial-pillar-seal" aria-hidden="true">
+          <span
+            className="editorial-pillar-dot"
+            style={{ backgroundColor: myeongri.elementColor }}
+          />
+          <span className="editorial-pillar-label">{todayElementLabel}</span>
+          <span className="editorial-pillar-sub">{myeongri.dayGanji.split(' ')[0]}</span>
         </div>
       </div>
 
-      {/* 정보 입력 및 스캔 시작 카드 */}
-      <div className="gold-card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {/* 2. 나의 정보 입력 한지 카드 (버튼 영역과 구조적으로 분리) */}
+      <div className="landing-form-sheet">
         {/* 성명 & 성별 행 (가로 나란히 배치) */}
         <div
           style={{
@@ -186,14 +195,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <label
               style={{
                 fontSize: 13,
-                fontWeight: 600,
-                color: 'var(--gold-light)',
+                fontWeight: 700,
+                color: 'var(--ink-primary)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
               }}
             >
-              <User size={15} style={{ flexShrink: 0 }} />
+              <User size={15} color="#b5332a" style={{ flexShrink: 0 }} />
               <span>{t.nameLabel}</span>
             </label>
             <input
@@ -212,14 +221,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <label
               style={{
                 fontSize: 13,
-                fontWeight: 600,
-                color: 'var(--gold-light)',
+                fontWeight: 700,
+                color: 'var(--ink-primary)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
               }}
             >
-              <Users size={15} style={{ flexShrink: 0 }} />
+              <Users size={15} color="#b5332a" style={{ flexShrink: 0 }} />
               <span>{t.genderLabel}</span>
             </label>
             <select
@@ -240,14 +249,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <label
             style={{
               fontSize: 13,
-              fontWeight: 600,
-              color: 'var(--gold-light)',
+              fontWeight: 700,
+              color: 'var(--ink-primary)',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
             }}
           >
-            <Calendar size={15} style={{ flexShrink: 0 }} />
+            <Calendar size={15} color="#b5332a" style={{ flexShrink: 0 }} />
             <span>{t.birthDateLabel}</span>
           </label>
 
@@ -316,12 +325,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
-              borderRadius: 12,
+              background: 'rgba(181, 51, 42, 0.08)',
+              border: '1px solid rgba(181, 51, 42, 0.3)',
+              borderRadius: 11,
               padding: '10px 12px',
               fontSize: 13,
-              color: '#fca5a5',
+              fontWeight: 500,
+              color: '#9e261d',
             }}
           >
             <AlertCircle size={16} style={{ flexShrink: 0 }} />
@@ -334,21 +344,24 @@ export const LandingView: React.FC<LandingViewProps> = ({
             style={{
               margin: '0',
               fontSize: 12.5,
-              color: '#fca5a5',
+              color: '#9e261d',
               textAlign: 'center',
+              fontWeight: 500,
             }}
           >
             {photoError}
           </p>
         )}
+      </div>
 
-        {/* 메인 얼굴 스캔 버튼 */}
+      {/* 3. 독립 실행 버튼 덱 (주홍 낙관 스캔 버튼 + 2열 보조 버튼) */}
+      <div className="landing-action-deck">
         <button
           type="button"
           className="btn-gold"
           onClick={handleStartCameraClick}
           disabled={isPhotoAnalyzing}
-          style={{ marginTop: 4, fontSize: lang === 'ko' ? 15.5 : 14, padding: '15px 14px' }}
+          style={{ fontSize: lang === 'ko' ? 15.5 : 14, padding: '16px 14px' }}
         >
           <Camera size={19} style={{ flexShrink: 0 }} />
           <span>{t.btnStartScan}</span>
@@ -362,15 +375,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
           style={{ display: 'none' }}
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 8 }}>
+        <div className="landing-sub-actions">
           <button
             type="button"
             className="btn-secondary"
             onClick={handleUploadPhotoClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 8px', fontSize: lang === 'ko' ? 13 : 12.2, lineHeight: 1.28 }}
+            style={{ padding: '13px 8px', fontSize: lang === 'ko' ? 13.2 : 12.2, lineHeight: 1.28 }}
           >
-            <ImagePlus size={15} style={{ flexShrink: 0 }} />
+            <ImagePlus size={15} color="#2b6e5e" style={{ flexShrink: 0 }} />
             <span>{isPhotoAnalyzing ? t.btnAnalyzing : t.btnUploadPhoto}</span>
           </button>
 
@@ -379,30 +392,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
             className="btn-secondary"
             onClick={handleNoScanClick}
             disabled={isPhotoAnalyzing}
-            style={{ padding: '12px 8px', fontSize: lang === 'ko' ? 13 : 12.2, lineHeight: 1.28 }}
+            style={{ padding: '13px 8px', fontSize: lang === 'ko' ? 13.2 : 12.2, lineHeight: 1.28 }}
           >
-            <Wand2 size={15} style={{ flexShrink: 0 }} />
+            <Wand2 size={15} color="#b78932" style={{ flexShrink: 0 }} />
             <span>{t.btnNoScan}</span>
           </button>
         </div>
       </div>
 
-      {/* 하단 보안 안내 */}
+      {/* 4. 하단 보안 안내 (첫 줄 '카' 글자 앞 청자 방패 아이콘 유지) */}
       <div
         style={{
           fontSize: 11.6,
           lineHeight: 1.55,
-          color: '#cbd5e1',
+          color: '#6b6052',
           textAlign: 'center',
           marginTop: 'auto',
-          paddingTop: 10,
+          paddingTop: 8,
           paddingBottom: 4,
         }}
       >
         <div>
           <ShieldCheck
             size={14}
-            color="#5bb89a"
+            color="#2b6e5e"
             style={{
               display: 'inline-block',
               verticalAlign: '-2.5px',

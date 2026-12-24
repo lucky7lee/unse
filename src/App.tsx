@@ -242,7 +242,9 @@ export default function App() {
             setStep('landing');
           }}
         >
-          <span className="brand-seal-dot" aria-hidden="true" />
+          <span className="brand-seal-stamp" aria-hidden="true">
+            <span className="brand-seal-inner" />
+          </span>
           <span className="brand-pill-text">{t.appShortTitle}</span>
         </button>
 
@@ -313,7 +315,7 @@ export default function App() {
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontSize: 20,
-                color: 'var(--gold-light)',
+                color: 'var(--ink-primary)',
                 margin: '0 0 8px',
                 lineHeight: 1.35,
               }}

@@ -21,12 +21,12 @@ public class MainActivity extends BridgeActivity {
         playStoreUpdateChecker = new PlayStoreUpdateChecker(this);
         playStoreUpdateChecker.checkForUpdatesOnLaunch();
 
-        // 동양 먹빛 배경(#0C0B10)에 맞춰 상태바/내비게이션바 아이콘을 밝은 색으로 설정
-        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#0C0B10"));
+        // 한지 아이보리 배경(#F5EFE3)에 맞춰 상태바/내비게이션바 아이콘을 어두운 먹색으로 설정
+        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#F5EFE3"));
         WindowInsetsControllerCompat controller =
             new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(false);
-        controller.setAppearanceLightNavigationBars(false);
+        controller.setAppearanceLightStatusBars(true);
+        controller.setAppearanceLightNavigationBars(true);
 
         // Android 15(API 35) Edge-to-Edge 환경에서도 상단바/하단바가 앱 UI를 가리지 않도록 안전 여백 적용
         View rootView = findViewById(android.R.id.content);

@@ -49,8 +49,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-            <Sparkles size={18} color="#f8e5ae" style={{ flexShrink: 0 }} />
-            <strong style={{ fontSize: 16, fontFamily: 'var(--font-serif)', color: 'var(--gold-light)' }}>{t.settingsTitle}</strong>
+            <Sparkles size={18} color="#b5332a" style={{ flexShrink: 0 }} />
+            <strong style={{ fontSize: 16, fontFamily: 'var(--font-serif)', color: 'var(--ink-primary)' }}>{t.settingsTitle}</strong>
           </div>
           <button
             type="button"
@@ -73,10 +73,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               borderRadius: 14,
               border:
                 engine === 'local'
-                  ? '1px solid var(--gold-main)'
-                  : '1px solid var(--border-subtle)',
+                  ? '1.5px solid var(--vermilion)'
+                  : '1px solid var(--border-paper)',
               background:
-                engine === 'local' ? 'rgba(217, 181, 92, 0.12)' : 'rgba(255,248,232,0.03)',
+                engine === 'local' ? 'rgba(181, 51, 42, 0.06)' : '#faf6ed',
               cursor: 'pointer',
             }}
           >
@@ -98,7 +98,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   lineHeight: 1.35,
                 }}
               >
-                <Cpu size={14} color="#fae49e" style={{ flexShrink: 0 }} />
+                <Cpu size={14} color="#b5332a" style={{ flexShrink: 0 }} />
                 <span>{t.localEngineTitle}</span>
               </div>
               <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -116,10 +116,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               borderRadius: 14,
               border:
                 engine === 'gemini'
-                  ? '1px solid var(--gold-main)'
-                  : '1px solid var(--border-subtle)',
+                  ? '1.5px solid var(--vermilion)'
+                  : '1px solid var(--border-paper)',
               background:
-                engine === 'gemini' ? 'rgba(217, 181, 92, 0.12)' : 'rgba(255,248,232,0.03)',
+                engine === 'gemini' ? 'rgba(181, 51, 42, 0.06)' : '#faf6ed',
               cursor: 'pointer',
             }}
           >
@@ -141,7 +141,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   lineHeight: 1.35,
                 }}
               >
-                <KeyRound size={14} color="#fae49e" style={{ flexShrink: 0 }} />
+                <KeyRound size={14} color="#b5332a" style={{ flexShrink: 0 }} />
                 <span>{t.geminiEngineTitle}</span>
               </div>
               <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>

@@ -7,119 +7,123 @@ const resDir = path.join(rootDir, 'android', 'app', 'src', 'main', 'res');
 const releaseDir = path.join(rootDir, 'release');
 fs.mkdirSync(releaseDir, { recursive: true });
 
-// Full-bleed square icon SVG (Oriental Sumi-Ink & Antique Gold + Vermilion Cardinal Dots)
+// Full-bleed square icon SVG: Warm Hanji Ivory Paper + Sumi Ink Face Contour + Vermilion Seal
 const fullBleedIconSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="35%" r="74%">
-      <stop offset="0%" stop-color="#221c2c"/>
-      <stop offset="55%" stop-color="#14111a"/>
-      <stop offset="100%" stop-color="#0c0b10"/>
+    <radialGradient id="bg" cx="50%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="62%" stop-color="#f5efe3"/>
+      <stop offset="100%" stop-color="#e7dac2"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbf0c9"/>
-      <stop offset="50%" stop-color="#d9b55c"/>
-      <stop offset="100%" stop-color="#9c7726"/>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2620"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cb3f35"/>
+      <stop offset="100%" stop-color="#96241c"/>
     </linearGradient>
     <pattern id="lattice" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M24 0L48 24L24 48L0 24Z" fill="none" stroke="#d9b55c" stroke-opacity="0.065" stroke-width="1"/>
+      <path d="M24 0L48 24L24 48L0 24Z" fill="none" stroke="#9b7b43" stroke-opacity="0.11" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
   <rect width="512" height="512" fill="url(#lattice)"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.28"/>
-  <circle cx="256" cy="256" r="182" fill="none" stroke="url(#gold)" stroke-width="6" stroke-dasharray="12 10" opacity="0.7"/>
-  <circle cx="256" cy="256" r="146" fill="none" stroke="url(#gold)" stroke-width="4.5" opacity="0.95"/>
-  <path d="M256 128 C312 128 346 176 346 244 C346 318 302 372 256 382 C210 372 166 318 166 244 C166 176 200 128 256 128 Z" fill="none" stroke="url(#gold)" stroke-width="7"/>
-  <path d="M204 226 Q220 212 236 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-  <path d="M276 226 Q292 212 308 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-  <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="#f8e5ae" stroke-width="5" stroke-linecap="round"/>
-  <path d="M226 324 Q256 348 286 324" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-  <rect x="249" y="89" width="14" height="14" transform="rotate(45 256 96)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="2"/>
-  <circle cx="256" cy="416" r="7.5" fill="#f8e5ae"/>
-  <circle cx="96" cy="256" r="7.5" fill="#f8e5ae"/>
-  <circle cx="416" cy="256" r="7.5" fill="#f8e5ae"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#b78932" stroke-width="2.5" opacity="0.45"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.65"/>
+  <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
+  <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
+  <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
+  <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
+  <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
+  <circle cx="96" cy="256" r="8" fill="#b78932"/>
+  <circle cx="416" cy="256" r="8" fill="#b78932"/>
 </svg>`);
 
 // Adaptive icon foreground (centered within the 66% safe zone on transparent canvas)
 const adaptiveForegroundSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbf0c9"/>
-      <stop offset="50%" stop-color="#d9b55c"/>
-      <stop offset="100%" stop-color="#9c7726"/>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2620"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cb3f35"/>
+      <stop offset="100%" stop-color="#96241c"/>
     </linearGradient>
   </defs>
   <g transform="translate(256 256) scale(0.68) translate(-256 -256)">
-    <circle cx="256" cy="256" r="182" fill="none" stroke="url(#gold)" stroke-width="7" stroke-dasharray="12 10" opacity="0.74"/>
-    <circle cx="256" cy="256" r="146" fill="none" stroke="url(#gold)" stroke-width="5" opacity="0.96"/>
-    <path d="M256 128 C312 128 346 176 346 244 C346 318 302 372 256 382 C210 372 166 318 166 244 C166 176 200 128 256 128 Z" fill="none" stroke="url(#gold)" stroke-width="8"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="#f8e5ae" stroke-width="7" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="#f8e5ae" stroke-width="7" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="#f8e5ae" stroke-width="7" stroke-linecap="round"/>
-    <rect x="248" y="88" width="16" height="16" transform="rotate(45 256 96)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="2.2"/>
-    <circle cx="256" cy="416" r="8.5" fill="#f8e5ae"/>
-    <circle cx="96" cy="256" r="8.5" fill="#f8e5ae"/>
-    <circle cx="416" cy="256" r="8.5" fill="#f8e5ae"/>
+    <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="7" stroke-dasharray="10 10" opacity="0.72"/>
+    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="6"/>
+    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="8"/>
+    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7.5" stroke-linecap="round"/>
+    <rect x="244" y="83" width="24" height="24" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
+    <circle cx="256" cy="416" r="8.5" fill="#2b6e5e"/>
+    <circle cx="96" cy="256" r="8.5" fill="#b78932"/>
+    <circle cx="416" cy="256" r="8.5" fill="#b78932"/>
   </g>
 </svg>`);
 
-// Google Play Console Required Feature Graphic (1024x500 PNG) - Elegant Oriental Banner
+// Google Play Console Feature Graphic (1024x500 PNG) - Warm Hanji Scroll + Sumi Ink + Vermilion Seal
 const featureGraphicSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
   <defs>
-    <radialGradient id="fgbg" cx="50%" cy="45%" r="72%">
-      <stop offset="0%" stop-color="#261f33"/>
-      <stop offset="55%" stop-color="#14111a"/>
-      <stop offset="100%" stop-color="#0c0b10"/>
+    <radialGradient id="fgbg" cx="50%" cy="46%" r="74%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="58%" stop-color="#f5efe3"/>
+      <stop offset="100%" stop-color="#e5d7be"/>
     </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#d9b55c" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#d9b55c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbf0c9"/>
-      <stop offset="50%" stop-color="#d9b55c"/>
-      <stop offset="100%" stop-color="#9c7726"/>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2620"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cb3f35"/>
+      <stop offset="100%" stop-color="#96241c"/>
     </linearGradient>
     <pattern id="fglattice" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M28 0L56 28L28 56L0 28Z" fill="none" stroke="#d9b55c" stroke-opacity="0.06" stroke-width="1"/>
-      <circle cx="28" cy="28" r="4" fill="none" stroke="#d9b55c" stroke-opacity="0.05" stroke-width="0.8"/>
+      <path d="M28 0L56 28L28 56L0 28Z" fill="none" stroke="#9b7b43" stroke-opacity="0.1" stroke-width="1"/>
+      <circle cx="28" cy="28" r="4" fill="none" stroke="#9b7b43" stroke-opacity="0.08" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="1024" height="500" fill="url(#fgbg)"/>
   <rect width="1024" height="500" fill="url(#fglattice)"/>
-  <circle cx="512" cy="250" r="260" fill="url(#glow)"/>
 
-  <!-- Traditional Oriental Double Frame -->
-  <rect x="24" y="24" width="976" height="452" rx="20" fill="none" stroke="url(#gold)" stroke-opacity="0.38" stroke-width="1.5"/>
-  <rect x="34" y="34" width="956" height="432" rx="14" fill="none" stroke="url(#gold)" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Traditional Korean Hanji Double Frame -->
+  <rect x="24" y="24" width="976" height="452" rx="18" fill="none" stroke="#b78932" stroke-opacity="0.52" stroke-width="1.8"/>
+  <rect x="34" y="34" width="956" height="432" rx="12" fill="none" stroke="#b78932" stroke-opacity="0.25" stroke-width="1"/>
 
-  <!-- Corner Brackets -->
-  <path d="M52 72 L52 52 L72 52" fill="none" stroke="#f8e5ae" stroke-width="2.5" opacity="0.72"/>
-  <path d="M952 52 L972 52 L972 72" fill="none" stroke="#f8e5ae" stroke-width="2.5" opacity="0.72"/>
-  <path d="M52 428 L52 448 L72 448" fill="none" stroke="#f8e5ae" stroke-width="2.5" opacity="0.72"/>
-  <path d="M952 448 L972 448 L972 428" fill="none" stroke="#f8e5ae" stroke-width="2.5" opacity="0.72"/>
+  <!-- Corner Brackets (Sumi Ink) -->
+  <path d="M52 72 L52 52 L72 52" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
+  <path d="M952 52 L972 52 L972 72" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
+  <path d="M52 428 L52 448 L72 448" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
+  <path d="M952 448 L972 448 L972 428" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
 
-  <!-- Horizontal Gold Hairlines flanking emblem -->
-  <line x1="120" y1="250" x2="310" y2="250" stroke="url(#gold)" stroke-width="1.5" opacity="0.42"/>
-  <line x1="714" y1="250" x2="904" y2="250" stroke="url(#gold)" stroke-width="1.5" opacity="0.42"/>
-  <rect x="172" y="244" width="12" height="12" transform="rotate(45 178 250)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="1.5"/>
-  <rect x="840" y="244" width="12" height="12" transform="rotate(45 846 250)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="1.5"/>
+  <!-- Decorative Flanking Lines + Vermilion & Jade Accents -->
+  <line x1="120" y1="250" x2="310" y2="250" stroke="#b78932" stroke-width="1.8" opacity="0.52"/>
+  <line x1="714" y1="250" x2="904" y2="250" stroke="#b78932" stroke-width="1.8" opacity="0.52"/>
+  <rect x="168" y="242" width="16" height="16" rx="3" transform="rotate(45 176 250)" fill="url(#seal)"/>
+  <rect x="840" y="242" width="16" height="16" rx="3" transform="rotate(45 848 250)" fill="#2b6e5e"/>
 
-  <!-- Center Golden Face-Fortune Emblem -->
+  <!-- Center Hanji Physiognomy Seal Medallion -->
   <g transform="translate(512 250) scale(0.76) translate(-256 -256)">
-    <circle cx="256" cy="256" r="218" fill="none" stroke="url(#gold)" stroke-width="1.8" opacity="0.28"/>
-    <circle cx="256" cy="256" r="184" fill="none" stroke="url(#gold)" stroke-width="6" stroke-dasharray="12 10" opacity="0.75"/>
-    <circle cx="256" cy="256" r="146" fill="none" stroke="url(#gold)" stroke-width="4.5" opacity="0.95"/>
-    <path d="M256 128 C312 128 346 176 346 244 C346 318 302 372 256 382 C210 372 166 318 166 244 C166 176 200 128 256 128 Z" fill="none" stroke="url(#gold)" stroke-width="7"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="#f8e5ae" stroke-width="5" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <rect x="249" y="89" width="14" height="14" transform="rotate(45 256 96)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="2"/>
-    <circle cx="256" cy="416" r="7.5" fill="#f8e5ae"/>
-    <circle cx="96" cy="256" r="7.5" fill="#f8e5ae"/>
-    <circle cx="416" cy="256" r="7.5" fill="#f8e5ae"/>
+    <circle cx="256" cy="256" r="218" fill="none" stroke="#b78932" stroke-width="2" opacity="0.4"/>
+    <circle cx="256" cy="256" r="184" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.68"/>
+    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
+    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
+    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
+    <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
+    <circle cx="96" cy="256" r="8" fill="#b78932"/>
+    <circle cx="416" cy="256" r="8" fill="#b78932"/>
   </g>
 </svg>`);
 
@@ -137,29 +141,32 @@ function makeSplashSvg(width, height) {
   const cy = height / 2;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
-    <radialGradient id="sbg" cx="50%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#221c2c"/>
-      <stop offset="100%" stop-color="#0c0b10"/>
+    <radialGradient id="sbg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#eee4d2"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbf0c9"/>
-      <stop offset="50%" stop-color="#d9b55c"/>
-      <stop offset="100%" stop-color="#9c7726"/>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2620"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cb3f35"/>
+      <stop offset="100%" stop-color="#96241c"/>
     </linearGradient>
   </defs>
   <rect width="${width}" height="${height}" fill="url(#sbg)"/>
   <g transform="translate(${cx} ${cy}) scale(${scale}) translate(-256 -256)">
-    <circle cx="256" cy="256" r="182" fill="none" stroke="url(#gold)" stroke-width="6" stroke-dasharray="12 10" opacity="0.68"/>
-    <circle cx="256" cy="256" r="146" fill="none" stroke="url(#gold)" stroke-width="4.5" opacity="0.94"/>
-    <path d="M256 128 C312 128 346 176 346 244 C346 318 302 372 256 382 C210 372 166 318 166 244 C166 176 200 128 256 128 Z" fill="none" stroke="url(#gold)" stroke-width="7"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="#f8e5ae" stroke-width="5" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="#f8e5ae" stroke-width="6" stroke-linecap="round"/>
-    <rect x="249" y="89" width="14" height="14" transform="rotate(45 256 96)" fill="#c94a3d" stroke="#f8e5ae" stroke-width="2"/>
-    <circle cx="256" cy="416" r="7.5" fill="#f8e5ae"/>
-    <circle cx="96" cy="256" r="7.5" fill="#f8e5ae"/>
-    <circle cx="416" cy="256" r="7.5" fill="#f8e5ae"/>
+    <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.65"/>
+    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
+    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
+    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
+    <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
+    <circle cx="96" cy="256" r="8" fill="#b78932"/>
+    <circle cx="416" cy="256" r="8" fill="#b78932"/>
   </g>
 </svg>`);
 }
@@ -187,19 +194,16 @@ const splashSpecs = [
 ];
 
 async function run() {
-  // 1. Play Store 512x512 icon
   await sharp(fullBleedIconSvg)
     .resize(512, 512)
     .png()
     .toFile(path.join(releaseDir, 'play-store-icon-512.png'));
 
-  // 2. Play Store 1024x500 Feature Graphic
   await sharp(featureGraphicSvg)
     .resize(1024, 500)
     .png()
     .toFile(path.join(releaseDir, 'play-store-feature-graphic-1024x500.png'));
 
-  // 3. Android mipmap launcher icons
   for (const spec of mipmapSpecs) {
     const dir = path.join(resDir, spec.folder);
     fs.mkdirSync(dir, { recursive: true });
@@ -225,7 +229,6 @@ async function run() {
       .toFile(path.join(dir, 'ic_launcher_foreground.png'));
   }
 
-  // 4. Splash screens
   for (const sp of splashSpecs) {
     const dir = path.join(resDir, sp.folder);
     fs.mkdirSync(dir, { recursive: true });
@@ -234,7 +237,7 @@ async function run() {
       .toFile(path.join(dir, 'splash.png'));
   }
 
-  console.log('Generated Play Store 512px icon, 1024x500 feature graphic, Android mipmap icons, and splash screens.');
+  console.log('Generated Hanji Ivory Play Store 512px icon, 1024x500 feature graphic, Android mipmap icons, and splash screens.');
 }
 
 run().catch((err) => {

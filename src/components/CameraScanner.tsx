@@ -327,9 +327,10 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
 
         <span
           style={{
-            fontSize: 13,
-            color: 'var(--gold-light)',
-            fontWeight: 600,
+            fontSize: 13.5,
+            fontFamily: 'var(--font-serif)',
+            color: 'var(--ink-primary)',
+            fontWeight: 700,
             textAlign: 'center',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -427,10 +428,10 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             }}
           >
             <div className="spinner-oracle" style={{ width: 56, height: 56 }} />
-            <strong style={{ color: 'var(--gold-light)', fontSize: 15, fontFamily: 'var(--font-serif)' }}>
+            <strong style={{ color: '#fff8ea', fontSize: 15, fontFamily: 'var(--font-serif)' }}>
               {loadingPhase === 'opening' ? t.openingCamera : t.waitingFace}
             </strong>
-            <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+            <span style={{ fontSize: 12.5, color: '#d6ccbc' }}>
               {t.waitMoment}
             </span>
           </div>
@@ -452,14 +453,14 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
               textAlign: 'center',
             }}
           >
-            <AlertTriangle size={36} color="#e8bd55" />
-            <strong style={{ fontSize: 16 }}>{t.cameraErrorTitle}</strong>
+            <AlertTriangle size={36} color="#f5d88a" />
+            <strong style={{ fontSize: 16, color: '#fff8ea' }}>{t.cameraErrorTitle}</strong>
             <p
               style={{
                 margin: 0,
                 fontSize: 13,
                 lineHeight: 1.55,
-                color: 'var(--text-secondary)',
+                color: '#d6ccbc',
               }}
             >
               {errorDetail}

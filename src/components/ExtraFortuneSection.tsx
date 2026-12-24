@@ -27,29 +27,29 @@ interface ExtraFortuneSectionProps {
 }
 
 const TIME_ICONS: Record<string, React.ReactNode> = {
-  morning: <Sun size={15} color="#e8bd55" />,
-  afternoon: <Sparkles size={15} color="#6ea8e5" />,
-  evening: <Sunset size={15} color="#e2789b" />,
-  night: <Moon size={15} color="#a88be8" />,
+  morning: <Sun size={15} color="#b77e22" />,
+  afternoon: <Sparkles size={15} color="#2f5f8f" />,
+  evening: <Sunset size={15} color="#b84b65" />,
+  night: <Moon size={15} color="#6b529e" />,
 };
 
 const STRATEGY_ICONS: Record<string, React.ReactNode> = {
-  money: <Wallet size={17} color="#e8bd55" />,
-  relation: <MessageCircleHeart size={17} color="#e2789b" />,
-  decision: <Scale size={17} color="#5bb89a" />,
+  money: <Wallet size={17} color="#b77e22" />,
+  relation: <MessageCircleHeart size={17} color="#b84b65" />,
+  decision: <Scale size={17} color="#2b6e5e" />,
 };
 
 const STRATEGY_COLORS: Record<string, string> = {
-  money: '#e8bd55',
-  relation: '#e2789b',
-  decision: '#5bb89a',
+  money: '#b77e22',
+  relation: '#b84b65',
+  decision: '#2b6e5e',
 };
 
 const PART_COLORS: Record<string, string> = {
-  upper: '#a88be8',
-  eyes: '#6ea8e5',
-  nose: '#e8bd55',
-  lower: '#e2789b',
+  upper: '#6b529e',
+  eyes: '#2f5f8f',
+  nose: '#b77e22',
+  lower: '#b84b65',
 };
 
 export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
@@ -75,7 +75,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
       {/* 1. 부위별 정밀 관상 / 사주 4대 기질 심층 리포트 */}
       <section className="extra-card">
         <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#93c5fd' }}>
+          <div className="extra-card-title" style={{ color: '#2f5f8f' }}>
             <Eye size={17} style={{ flexShrink: 0 }} />
             <span>{isNoScan ? t.extraFeatureTitleNoScan : t.extraFeatureTitleScan}</span>
           </div>
@@ -98,7 +98,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
                   <strong
                     style={{
                       fontSize: 'calc(13.8px * var(--fortune-font-scale, 1))',
-                      color: '#fff8e7',
+                      color: 'var(--ink-primary)',
                     }}
                   >
                     {part.label}
@@ -121,8 +121,8 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
                 <span
                   style={{
                     fontSize: 11.5,
-                    color: 'var(--gold-light)',
-                    opacity: 0.92,
+                    fontWeight: 600,
+                    color: '#7a591a',
                   }}
                 >
                   ✦ {part.tag}
@@ -147,14 +147,14 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
       {/* 3. 시간대별 오늘의 행운 타임라인 (골든 타임 강조) */}
       <section className="extra-card">
         <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#fcd34d' }}>
+          <div className="extra-card-title" style={{ color: '#b77e22' }}>
             <Clock size={17} style={{ flexShrink: 0 }} />
             <span>{t.extraTimeTitle}</span>
           </div>
         </div>
 
         <div className="golden-time-banner">
-          <Sparkles size={14} color="#fef08a" style={{ flexShrink: 0 }} />
+          <Sparkles size={14} color="#b5332a" style={{ flexShrink: 0 }} />
           <span>
             {t.extraGoldenTimePrefix}: <strong>{goldenTimeLabel}</strong>
           </span>
@@ -180,7 +180,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
                   <strong
                     style={{
                       fontSize: 'calc(13.8px * var(--fortune-font-scale, 1))',
-                      color: '#fff8e7',
+                      color: 'var(--ink-primary)',
                     }}
                   >
                     {slot.label}
@@ -196,7 +196,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
                   style={{
                     fontSize: 12,
                     fontWeight: 700,
-                    color: slot.isGolden ? '#fef08a' : 'var(--gold-light)',
+                    color: slot.isGolden ? '#b5332a' : '#8a621c',
                   }}
                 >
                   {t.scoreUnit(slot.score)}
@@ -206,7 +206,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
               <strong
                 style={{
                   fontSize: 'calc(13.2px * var(--fortune-font-scale, 1))',
-                  color: 'var(--gold-light)',
+                  color: '#6b4b12',
                   lineHeight: 1.45,
                 }}
               >
@@ -230,7 +230,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
       {/* 4. 오늘의 귀인 · 띠/별자리 궁합 · 행운의 방위 */}
       <section className="extra-card">
         <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#f9a8d4' }}>
+          <div className="extra-card-title" style={{ color: '#b84b65' }}>
             <Users size={17} style={{ flexShrink: 0 }} />
             <span>{t.extraCompatTitle}</span>
           </div>
@@ -251,7 +251,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
           </div>
           <div className="lucky-box" style={{ gridColumn: '1 / -1' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Compass size={12} color="#fae49e" />
+              <Compass size={12} color="#b5332a" />
               {t.extraDirectionLabel}
             </span>
             <strong
@@ -268,7 +268,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
             <span>{t.extraBenefactorLabel}</span>
             <strong
               style={{
-                color: '#fae49e',
+                color: '#8f241d',
                 fontSize: 'calc(13.8px * var(--fortune-font-scale, 1))',
                 lineHeight: 1.45,
                 display: 'block',
@@ -304,7 +304,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
               <strong
                 style={{
                   fontSize: 'calc(14px * var(--fortune-font-scale, 1))',
-                  color: '#fff8e7',
+                  color: 'var(--ink-primary)',
                   lineHeight: 1.45,
                 }}
               >
@@ -327,7 +327,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
 
       {/* 6. 행운 음식 · 행운 소품 · 오늘의 한 줄 지혜 */}
       <section className="extra-card extra-motto-card">
-        <div className="extra-card-title" style={{ color: '#fae49e' }}>
+        <div className="extra-card-title" style={{ color: '#8a621c' }}>
           <Gem size={17} style={{ flexShrink: 0 }} />
           <span>{t.extraBonusLuckyTitle}</span>
         </div>
@@ -335,7 +335,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
         <div className="lucky-grid">
           <div className="lucky-box">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Utensils size={11} color="#34d399" />
+              <Utensils size={11} color="#2b6e5e" />
               {t.extraLuckyFoodLabel}
             </span>
             <strong
@@ -350,7 +350,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
           </div>
           <div className="lucky-box">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Gem size={11} color="#c4b5fd" />
+              <Gem size={11} color="#6b529e" />
               {t.extraLuckyItemLabel}
             </span>
             <strong
@@ -374,7 +374,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
               gap: 6,
               fontSize: 11.5,
               fontWeight: 700,
-              color: 'var(--gold-light)',
+              color: 'var(--vermilion)',
               letterSpacing: '0.03em',
             }}
           >
@@ -387,7 +387,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
               fontFamily: 'var(--font-serif)',
               fontSize: 'calc(15.2px * var(--fortune-font-scale, 1))',
               lineHeight: 1.68,
-              color: '#fff9e8',
+              color: 'var(--ink-primary)',
               textAlign: 'center',
             }}
           >
@@ -399,11 +399,11 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
       {/* 6. 서양 별자리(12궁) & 천체 운세 */}
       <section className="extra-card">
         <div className="extra-card-head">
-          <div className="extra-card-title" style={{ color: '#e6c57a' }}>
+          <div className="extra-card-title" style={{ color: '#6b529e' }}>
             <MoonStar size={17} style={{ flexShrink: 0 }} />
             <span>{t.extraZodiacTitle}</span>
           </div>
-          <span className="cat-score-pill" style={{ color: '#e6c57a', flexShrink: 0 }}>
+          <span className="cat-score-pill" style={{ color: '#6b529e', flexShrink: 0 }}>
             {t.scoreUnit(westernZodiac.score)}
           </span>
         </div>
@@ -418,7 +418,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: 'calc(17px * var(--fortune-font-scale, 1))',
-                  color: '#fff9e5',
+                  color: 'var(--ink-primary)',
                 }}
               >
                 {westernZodiac.signName}
@@ -436,7 +436,7 @@ export const ExtraFortuneSection: React.FC<ExtraFortuneSectionProps> = ({
         </div>
 
         <div className="extra-lunar-pill">
-          <Moon size={13} color="#fde68a" style={{ flexShrink: 0 }} />
+          <Moon size={13} color="#b5332a" style={{ flexShrink: 0 }} />
           <span>{t.extraLunarLabel(westernZodiac.lunarPhase)}</span>
         </div>
 
