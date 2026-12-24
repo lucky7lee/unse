@@ -11,7 +11,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { LanguageCode, MyeongriDay, UserProfile } from '../types/fortune';
-import { ELEMENT_NAME_I18N, UI_TEXT } from '../lib/i18n';
+import { UI_TEXT } from '../lib/i18n';
 
 interface LandingViewProps {
   lang: LanguageCode;
@@ -143,11 +143,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
       ? t.valBirthRequired
       : null;
 
-  const todayElementLabel = ELEMENT_NAME_I18N[lang][myeongri.element];
-
   return (
     <main className="landing-wrap">
-      {/* 1. 동양 서책 표지형 좌측 정렬 헤더 + 우측 오늘의 오행 인장 */}
+      {/* 1. 동양 관상서 표지형 헤더 + 우측 고품격 관상 엠블럼 일러스트 */}
       <div className="landing-editorial-header">
         <div className="landing-editorial-copy">
           <div className="day-badge">
@@ -158,7 +156,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <h1
             className="hero-title"
             style={{
-              fontSize: lang === 'ko' ? 28 : 24,
+              fontSize: lang === 'ko' ? 27.5 : 23,
             }}
           >
             {t.appTitle}
@@ -170,13 +168,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </p>
         </div>
 
-        <div className="editorial-pillar-seal" aria-hidden="true">
-          <span
-            className="editorial-pillar-dot"
-            style={{ backgroundColor: myeongri.elementColor }}
+        <div className="editorial-hero-art-wrap" aria-hidden="true">
+          <img
+            src="./hero-physiognomy.png"
+            alt=""
+            className="editorial-hero-art"
+            width={120}
+            height={120}
           />
-          <span className="editorial-pillar-label">{todayElementLabel}</span>
-          <span className="editorial-pillar-sub">{myeongri.dayGanji.split(' ')[0]}</span>
         </div>
       </div>
 

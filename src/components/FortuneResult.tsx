@@ -207,22 +207,20 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
                   }}
                 />
               ) : (
-                <div
+                <img
+                  src="./hero-physiognomy.png"
+                  alt={t.badgeSajuLabel}
                   style={{
                     width: 74,
                     height: 74,
                     borderRadius: '50%',
-                    background:
-                      'radial-gradient(circle, #fbf3e2, #efe2c8)',
-                    border: '2px solid var(--gold-main)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    objectFit: 'contain',
+                    background: 'radial-gradient(circle, #fffdf8, #f3e9d6)',
+                    border: '1.5px solid #d5bf99',
+                    padding: 2,
+                    display: 'block',
                   }}
-                >
-                  <Compass size={30} color="#b5332a" />
-                </div>
+                />
               )}
             </div>
             <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-secondary)' }}>

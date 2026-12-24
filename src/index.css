@@ -442,10 +442,10 @@ body {
 
 .landing-editorial-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 4px 2px 10px;
+  gap: 10px;
+  padding: 2px 2px 12px;
   border-bottom: 1.5px solid #dfd3bd;
   position: relative;
 }
@@ -455,9 +455,9 @@ body {
   position: absolute;
   left: 0;
   bottom: -1.5px;
-  width: 68px;
+  width: 72px;
   height: 2px;
-  background: var(--vermilion);
+  background: linear-gradient(90deg, var(--vermilion), var(--gold-main));
 }
 
 .landing-editorial-copy {
@@ -469,85 +469,109 @@ body {
 .day-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--vermilion-soft);
   border: 1px solid rgba(181, 51, 42, 0.24);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 11.2px;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--vermilion);
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 27.5px;
   font-weight: 700;
-  line-height: 1.26;
+  line-height: 1.24;
   letter-spacing: 0.02em;
   color: var(--ink-primary);
   margin: 0 0 6px;
 }
 
 .hero-sub {
-  font-size: 13.2px;
-  line-height: 1.58;
+  font-size: 12.8px;
+  line-height: 1.56;
   color: var(--ink-secondary);
   margin: 0;
 }
 
-/* Right-side Oriental Element Pillar Stamp */
-.editorial-pillar-seal {
+/* Right-side Bespoke Oriental Physiognomy Medallion Illustration */
+.editorial-hero-art-wrap {
+  position: relative;
+  width: 122px;
+  height: 122px;
   flex-shrink: 0;
-  min-width: 62px;
-  max-width: 82px;
-  padding: 8px 8px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #fffdf8 0%, #f4ead7 100%);
-  border: 1.5px solid #d5c19c;
-  box-shadow: 0 4px 12px rgba(74, 56, 30, 0.08);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  gap: 4px;
-  margin-top: 2px;
 }
 
-.editorial-pillar-dot {
-  width: 10px;
-  height: 10px;
+.editorial-hero-art-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(183, 137, 50, 0.16);
+  background: radial-gradient(circle, rgba(196, 150, 58, 0.18) 0%, rgba(196, 150, 58, 0) 72%);
+  pointer-events: none;
 }
 
-.editorial-pillar-label {
-  font-family: var(--font-serif);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.25;
+.editorial-hero-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(74, 56, 30, 0.14));
+  user-select: none;
+  pointer-events: none;
 }
 
-.editorial-pillar-sub {
-  font-size: 9.5px;
-  color: var(--ink-muted);
-  line-height: 1.2;
+@media (max-width: 400px) {
+  .editorial-hero-art-wrap {
+    width: 108px;
+    height: 108px;
+  }
+
+  .hero-sub {
+    font-size: 12.2px;
+  }
+}
+
+@media (max-width: 350px) {
+  .editorial-hero-art-wrap {
+    width: 92px;
+    height: 92px;
+  }
 }
 
 .landing-form-sheet {
-  background: var(--bg-card);
-  border: 1px solid #dfd3bd;
+  position: relative;
+  background: linear-gradient(180deg, #fffefb 0%, #fcf7ec 100%);
+  border: 1px solid #d9c9ac;
   border-radius: 18px;
   padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 6px 22px rgba(74, 56, 30, 0.07);
+  box-shadow:
+    0 8px 24px rgba(74, 56, 30, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+.landing-form-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, rgba(183, 137, 50, 0.72), rgba(181, 51, 42, 0.65), transparent);
+  pointer-events: none;
 }
 
 .landing-action-deck {

@@ -5,127 +5,149 @@ import sharp from 'sharp';
 const rootDir = process.cwd();
 const resDir = path.join(rootDir, 'android', 'app', 'src', 'main', 'res');
 const releaseDir = path.join(rootDir, 'release');
+const publicDir = path.join(rootDir, 'public');
+const sourceDir = path.join(rootDir, 'assets-source');
+
 fs.mkdirSync(releaseDir, { recursive: true });
+fs.mkdirSync(publicDir, { recursive: true });
 
-// Full-bleed square icon SVG: Warm Hanji Ivory Paper + Sumi Ink Face Contour + Vermilion Seal
-const fullBleedIconSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="38%" r="74%">
-      <stop offset="0%" stop-color="#fffdf8"/>
-      <stop offset="62%" stop-color="#f5efe3"/>
-      <stop offset="100%" stop-color="#e7dac2"/>
-    </radialGradient>
-    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d2620"/>
-      <stop offset="100%" stop-color="#171310"/>
-    </linearGradient>
-    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#cb3f35"/>
-      <stop offset="100%" stop-color="#96241c"/>
-    </linearGradient>
-    <pattern id="lattice" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M24 0L48 24L24 48L0 24Z" fill="none" stroke="#9b7b43" stroke-opacity="0.11" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <rect width="512" height="512" fill="url(#lattice)"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#b78932" stroke-width="2.5" opacity="0.45"/>
-  <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.65"/>
-  <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
-  <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
-  <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-  <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-  <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
-  <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
-  <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
-  <circle cx="96" cy="256" r="8" fill="#b78932"/>
-  <circle cx="416" cy="256" r="8" fill="#b78932"/>
-</svg>`);
+const emblemSourcePath = path.join(sourceDir, 'physiognomy-emblem-source.jpg');
+const bannerSourcePath = path.join(sourceDir, 'feature-graphic-source.jpg');
 
-// Adaptive icon foreground (centered within the 66% safe zone on transparent canvas)
-const adaptiveForegroundSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d2620"/>
-      <stop offset="100%" stop-color="#171310"/>
-    </linearGradient>
-    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#cb3f35"/>
-      <stop offset="100%" stop-color="#96241c"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(256 256) scale(0.68) translate(-256 -256)">
-    <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="7" stroke-dasharray="10 10" opacity="0.72"/>
-    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="6"/>
-    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="8"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7.5" stroke-linecap="round"/>
-    <rect x="244" y="83" width="24" height="24" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
-    <circle cx="256" cy="416" r="8.5" fill="#2b6e5e"/>
-    <circle cx="96" cy="256" r="8.5" fill="#b78932"/>
-    <circle cx="416" cy="256" r="8.5" fill="#b78932"/>
-  </g>
-</svg>`);
+/**
+ * Flood-fills the exterior hanji paper background from all 4 edges into clean smooth transparency,
+ * while keeping the cream paper INSIDE the closed antique-gold mirror frame 100% opaque.
+ */
+async function extractTransparentEmblem(inputPath) {
+  const { data, info } = await sharp(inputPath)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
-// Google Play Console Feature Graphic (1024x500 PNG) - Warm Hanji Scroll + Sumi Ink + Vermilion Seal
-const featureGraphicSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
-  <defs>
-    <radialGradient id="fgbg" cx="50%" cy="46%" r="74%">
-      <stop offset="0%" stop-color="#fffdf8"/>
-      <stop offset="58%" stop-color="#f5efe3"/>
-      <stop offset="100%" stop-color="#e5d7be"/>
-    </radialGradient>
-    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d2620"/>
-      <stop offset="100%" stop-color="#171310"/>
-    </linearGradient>
-    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#cb3f35"/>
-      <stop offset="100%" stop-color="#96241c"/>
-    </linearGradient>
-    <pattern id="fglattice" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M28 0L56 28L28 56L0 28Z" fill="none" stroke="#9b7b43" stroke-opacity="0.1" stroke-width="1"/>
-      <circle cx="28" cy="28" r="4" fill="none" stroke="#9b7b43" stroke-opacity="0.08" stroke-width="0.8"/>
-    </pattern>
-  </defs>
-  <rect width="1024" height="500" fill="url(#fgbg)"/>
-  <rect width="1024" height="500" fill="url(#fglattice)"/>
+  const w = info.width;
+  const h = info.height;
+  const buf = Buffer.from(data);
 
-  <!-- Traditional Korean Hanji Double Frame -->
-  <rect x="24" y="24" width="976" height="452" rx="18" fill="none" stroke="#b78932" stroke-opacity="0.52" stroke-width="1.8"/>
-  <rect x="34" y="34" width="956" height="432" rx="12" fill="none" stroke="#b78932" stroke-opacity="0.25" stroke-width="1"/>
+  // Sample average paper RGB from the 4 corners
+  const corners = [
+    [8, 8],
+    [w - 9, 8],
+    [8, h - 9],
+    [w - 9, h - 9],
+  ];
+  let bgR = 0, bgG = 0, bgB = 0;
+  for (const [cx, cy] of corners) {
+    const idx = (cy * w + cx) * 4;
+    bgR += buf[idx];
+    bgG += buf[idx + 1];
+    bgB += buf[idx + 2];
+  }
+  bgR /= 4;
+  bgG /= 4;
+  bgB /= 4;
 
-  <!-- Corner Brackets (Sumi Ink) -->
-  <path d="M52 72 L52 52 L72 52" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
-  <path d="M952 52 L972 52 L972 72" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
-  <path d="M52 428 L52 448 L72 448" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
-  <path d="M952 448 L972 448 L972 428" fill="none" stroke="#1f1b17" stroke-width="2.5" opacity="0.65"/>
+  const colorDist = (idx) => {
+    const dr = buf[idx] - bgR;
+    const dg = buf[idx + 1] - bgG;
+    const db = buf[idx + 2] - bgB;
+    return Math.sqrt(dr * dr + dg * dg + db * db);
+  };
 
-  <!-- Decorative Flanking Lines + Vermilion & Jade Accents -->
-  <line x1="120" y1="250" x2="310" y2="250" stroke="#b78932" stroke-width="1.8" opacity="0.52"/>
-  <line x1="714" y1="250" x2="904" y2="250" stroke="#b78932" stroke-width="1.8" opacity="0.52"/>
-  <rect x="168" y="242" width="16" height="16" rx="3" transform="rotate(45 176 250)" fill="url(#seal)"/>
-  <rect x="840" y="242" width="16" height="16" rx="3" transform="rotate(45 848 250)" fill="#2b6e5e"/>
+  // BFS exterior flood fill
+  const visited = new Uint8Array(w * h);
+  const exterior = new Uint8Array(w * h);
+  const queue = new Int32Array(w * h);
+  let head = 0;
+  let tail = 0;
 
-  <!-- Center Hanji Physiognomy Seal Medallion -->
-  <g transform="translate(512 250) scale(0.76) translate(-256 -256)">
-    <circle cx="256" cy="256" r="218" fill="none" stroke="#b78932" stroke-width="2" opacity="0.4"/>
-    <circle cx="256" cy="256" r="184" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.68"/>
-    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
-    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
-    <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
-    <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
-    <circle cx="96" cy="256" r="8" fill="#b78932"/>
-    <circle cx="416" cy="256" r="8" fill="#b78932"/>
-  </g>
-</svg>`);
+  const HARD_THRESH = 22;
+  const SOFT_THRESH = 42;
+
+  const pushIfBg = (x, y) => {
+    const p = y * w + x;
+    if (visited[p]) return;
+    if (colorDist(p * 4) <= HARD_THRESH) {
+      visited[p] = 1;
+      exterior[p] = 1;
+      queue[tail++] = p;
+    }
+  };
+
+  for (let x = 0; x < w; x++) {
+    pushIfBg(x, 0);
+    pushIfBg(x, h - 1);
+  }
+  for (let y = 0; y < h; y++) {
+    pushIfBg(0, y);
+    pushIfBg(w - 1, y);
+  }
+
+  while (head < tail) {
+    const p = queue[head++];
+    const x = p % w;
+    const y = (p - x) / w;
+    if (x > 0) pushIfBg(x - 1, y);
+    if (x < w - 1) pushIfBg(x + 1, y);
+    if (y > 0) pushIfBg(x, y - 1);
+    if (y < h - 1) pushIfBg(x, y + 1);
+  }
+
+  // Zero out exterior pixels, and softly feather 1px boundary pixels adjacent to exterior
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      const idx = p * 4;
+      if (exterior[p]) {
+        buf[idx + 3] = 0;
+      } else {
+        const adjExt =
+          (x > 0 && exterior[p - 1]) ||
+          (x < w - 1 && exterior[p + 1]) ||
+          (y > 0 && exterior[p - w]) ||
+          (y < h - 1 && exterior[p + w]);
+        if (adjExt) {
+          const d = colorDist(idx);
+          if (d < SOFT_THRESH) {
+            const alpha = Math.max(0, Math.min(255, Math.round(((d - HARD_THRESH * 0.5) / (SOFT_THRESH - HARD_THRESH * 0.5)) * 255)));
+            buf[idx + 3] = alpha;
+          }
+        }
+      }
+    }
+  }
+
+  // Compute tight bounding box of the real emblem (ignore faint paper-grain noise near outer 12% margin)
+  const marginIgnore = Math.round(w * 0.14);
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+  for (let y = marginIgnore; y < h - marginIgnore; y++) {
+    for (let x = marginIgnore; x < w - marginIgnore; x++) {
+      const idx = (y * w + x) * 4;
+      if (buf[idx + 3] > 180 && colorDist(idx) > 36) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  const bw = maxX - minX + 1;
+  const bh = maxY - minY + 1;
+  const side = Math.max(bw, bh);
+  const pad = Math.round(side * 0.03);
+  const cropSide = Math.min(w, side + pad * 2);
+  const cx = Math.round((minX + maxX) / 2);
+  const cy = Math.round((minY + maxY) / 2);
+  const left = Math.max(0, Math.min(w - cropSide, cx - Math.round(cropSide / 2)));
+  const top = Math.max(0, Math.min(h - cropSide, cy - Math.round(cropSide / 2)));
+
+  const transparentPng = await sharp(buf, { raw: { width: w, height: h, channels: 4 } })
+    .extract({ left, top, width: cropSide, height: cropSide })
+    .png()
+    .toBuffer();
+
+  return { transparentPng, center: { cx, cy }, emblemSide: side, srcSize: w };
+}
 
 function makeCircleMask(size) {
   return Buffer.from(
@@ -133,41 +155,25 @@ function makeCircleMask(size) {
   );
 }
 
-function makeSplashSvg(width, height) {
-  const minDim = Math.min(width, height);
-  const emblemSize = Math.round(minDim * 0.36);
-  const scale = emblemSize / 512;
-  const cx = width / 2;
-  const cy = height / 2;
+// Crisp Korean traditional hanok corner double-frame overlay for exact 1024x500 Play Store Feature Graphic
+const bannerFrameOverlaySvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect x="16" y="16" width="992" height="468" rx="6" fill="none" stroke="#c39a48" stroke-width="2" opacity="0.85"/>
+  <rect x="24" y="24" width="976" height="452" rx="4" fill="none" stroke="#c39a48" stroke-width="1" opacity="0.52"/>
+  <path d="M16 42 L42 42 L42 16" fill="none" stroke="#b78932" stroke-width="2"/>
+  <path d="M982 16 L982 42 L1008 42" fill="none" stroke="#b78932" stroke-width="2"/>
+  <path d="M16 458 L42 458 L42 484" fill="none" stroke="#b78932" stroke-width="2"/>
+  <path d="M982 484 L982 458 L1008 458" fill="none" stroke="#b78932" stroke-width="2"/>
+</svg>`);
+
+function makeSplashBgSvg(width, height) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
-    <radialGradient id="sbg" cx="50%" cy="42%" r="68%">
+    <radialGradient id="sbg" cx="50%" cy="44%" r="68%">
       <stop offset="0%" stop-color="#fffdf8"/>
-      <stop offset="100%" stop-color="#eee4d2"/>
+      <stop offset="100%" stop-color="#ede3d0"/>
     </radialGradient>
-    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d2620"/>
-      <stop offset="100%" stop-color="#171310"/>
-    </linearGradient>
-    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#cb3f35"/>
-      <stop offset="100%" stop-color="#96241c"/>
-    </linearGradient>
   </defs>
   <rect width="${width}" height="${height}" fill="url(#sbg)"/>
-  <g transform="translate(${cx} ${cy}) scale(${scale}) translate(-256 -256)">
-    <circle cx="256" cy="256" r="180" fill="none" stroke="#b78932" stroke-width="6" stroke-dasharray="10 10" opacity="0.65"/>
-    <circle cx="256" cy="256" r="146" fill="#fffdf8" stroke="url(#ink)" stroke-width="5.5"/>
-    <path d="M256 130 C310 130 344 176 344 244 C344 316 300 370 256 380 C212 370 168 316 168 244 C168 176 202 130 256 130 Z" fill="none" stroke="url(#ink)" stroke-width="7.5"/>
-    <path d="M204 226 Q220 212 236 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M276 226 Q292 212 308 226" fill="none" stroke="url(#ink)" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M256 232 L256 286 Q256 296 266 296" fill="none" stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M226 324 Q256 348 286 324" fill="none" stroke="url(#seal)" stroke-width="7" stroke-linecap="round"/>
-    <rect x="245" y="84" width="22" height="22" rx="4" transform="rotate(45 256 95)" fill="url(#seal)"/>
-    <circle cx="256" cy="416" r="8" fill="#2b6e5e"/>
-    <circle cx="96" cy="256" r="8" fill="#b78932"/>
-    <circle cx="416" cy="256" r="8" fill="#b78932"/>
-  </g>
 </svg>`);
 }
 
@@ -194,26 +200,49 @@ const splashSpecs = [
 ];
 
 async function run() {
-  await sharp(fullBleedIconSvg)
-    .resize(512, 512)
+  // 1. Extract clean transparent-exterior emblem for Hero UI, Adaptive Icon foreground, and Splash
+  const { transparentPng, center, emblemSide, srcSize } = await extractTransparentEmblem(emblemSourcePath);
+
+  await sharp(transparentPng)
+    .resize(360, 360)
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(publicDir, 'hero-physiognomy.png'));
+
+  // 2. Full-bleed square crop for Play Store 512x512 icon & legacy mipmap icons (emblem fills ~82% cleanly)
+  const iconCropSide = Math.min(srcSize, Math.round(emblemSide / 0.82));
+  const iconLeft = Math.max(0, Math.min(srcSize - iconCropSide, center.cx - Math.round(iconCropSide / 2)));
+  const iconTop = Math.max(0, Math.min(srcSize - iconCropSide, center.cy - Math.round(iconCropSide / 2)));
+
+  const fullBleedSquareBuf = await sharp(emblemSourcePath)
+    .extract({ left: iconLeft, top: iconTop, width: iconCropSide, height: iconCropSide })
     .png()
+    .toBuffer();
+
+  // Play Store 512x512 icon
+  await sharp(fullBleedSquareBuf)
+    .resize(512, 512)
+    .png({ compressionLevel: 9 })
     .toFile(path.join(releaseDir, 'play-store-icon-512.png'));
 
-  await sharp(featureGraphicSvg)
-    .resize(1024, 500)
-    .png()
+  // 3. Play Store 1024x500 Feature Graphic (trim source outer border cleanly, fit 1024x500, add crisp frame)
+  await sharp(bannerSourcePath)
+    .extract({ left: 66, top: 62, width: 1212, height: 632 })
+    .resize(1024, 500, { fit: 'cover', position: 'center' })
+    .composite([{ input: bannerFrameOverlaySvg, top: 0, left: 0 }])
+    .png({ compressionLevel: 9 })
     .toFile(path.join(releaseDir, 'play-store-feature-graphic-1024x500.png'));
 
+  // 4. Android mipmap launcher icons
   for (const spec of mipmapSpecs) {
     const dir = path.join(resDir, spec.folder);
     fs.mkdirSync(dir, { recursive: true });
 
-    await sharp(fullBleedIconSvg)
+    await sharp(fullBleedSquareBuf)
       .resize(spec.iconSize, spec.iconSize)
       .png()
       .toFile(path.join(dir, 'ic_launcher.png'));
 
-    const roundBase = await sharp(fullBleedIconSvg)
+    const roundBase = await sharp(fullBleedSquareBuf)
       .resize(spec.iconSize, spec.iconSize)
       .png()
       .toBuffer();
@@ -223,21 +252,40 @@ async function run() {
       .png()
       .toFile(path.join(dir, 'ic_launcher_round.png'));
 
-    await sharp(adaptiveForegroundSvg)
-      .resize(spec.fgSize, spec.fgSize)
+    // Adaptive icon foreground: emblem centered within safe 66% zone on transparent canvas
+    const fgInner = Math.round(spec.fgSize * 0.66);
+    const fgPad = Math.round((spec.fgSize - fgInner) / 2);
+    const resizedFg = await sharp(transparentPng).resize(fgInner, fgInner).png().toBuffer();
+
+    await sharp({
+      create: {
+        width: spec.fgSize,
+        height: spec.fgSize,
+        channels: 4,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      },
+    })
+      .composite([{ input: resizedFg, left: fgPad, top: fgPad }])
       .png()
       .toFile(path.join(dir, 'ic_launcher_foreground.png'));
   }
 
+  // 5. Splash screens
   for (const sp of splashSpecs) {
     const dir = path.join(resDir, sp.folder);
     fs.mkdirSync(dir, { recursive: true });
-    await sharp(makeSplashSvg(sp.width, sp.height))
+    const emblemDim = Math.round(Math.min(sp.width, sp.height) * 0.42);
+    const left = Math.round((sp.width - emblemDim) / 2);
+    const top = Math.round((sp.height - emblemDim) / 2);
+    const emblemResized = await sharp(transparentPng).resize(emblemDim, emblemDim).png().toBuffer();
+
+    await sharp(makeSplashBgSvg(sp.width, sp.height))
+      .composite([{ input: emblemResized, left, top }])
       .png()
       .toFile(path.join(dir, 'splash.png'));
   }
 
-  console.log('Generated Hanji Ivory Play Store 512px icon, 1024x500 feature graphic, Android mipmap icons, and splash screens.');
+  console.log('Generated hero-physiognomy.png, Play Store 512px icon, 1024x500 feature graphic, Android icons, and splash screens.');
 }
 
 run().catch((err) => {
