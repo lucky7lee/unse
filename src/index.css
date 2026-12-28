@@ -586,6 +586,91 @@ body {
   gap: 9px;
 }
 
+/* Today's Physiognomy Tip Card (Main Screen Editorial Accent) */
+.physiognomy-tip-card {
+  position: relative;
+  margin-top: 2px;
+  padding: 14px 15px 15px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffefb 0%, #f7efe0 100%);
+  border: 1px solid #dfd2ba;
+  border-left: 3.5px solid var(--jade);
+  box-shadow:
+    0 6px 18px rgba(74, 56, 30, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.physiognomy-tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.physiognomy-tip-title-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.physiognomy-tip-title {
+  font-family: var(--font-serif);
+  font-size: 13.2px;
+  font-weight: 700;
+  color: var(--jade-dark);
+  letter-spacing: 0.01em;
+}
+
+.physiognomy-tip-zone {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--jade-soft);
+  border: 1px solid rgba(43, 110, 94, 0.22);
+  color: var(--jade-dark);
+  white-space: nowrap;
+}
+
+.physiognomy-tip-refresh {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #dccfb7;
+  background: #fffdf8;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.physiognomy-tip-refresh:hover {
+  border-color: var(--jade);
+  color: var(--jade);
+  background: #f2faf7;
+}
+
+.physiognomy-tip-refresh:active {
+  transform: rotate(90deg) scale(0.92);
+}
+
+.physiognomy-tip-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.64;
+  color: var(--ink-primary);
+  animation: fadeSlideUp 0.24s ease;
+}
+
 /* Camera Scanner (Dark Camera Stage inside Crisp Hanji Frame) */
 .scanner-wrap {
   flex: 1;

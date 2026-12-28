@@ -9,9 +9,16 @@ import {
   Users,
   Wand2,
   AlertCircle,
+  BookOpen,
+  RefreshCw,
 } from 'lucide-react';
 import { LanguageCode, MyeongriDay, UserProfile } from '../types/fortune';
 import { UI_TEXT } from '../lib/i18n';
+import {
+  DailyPhysiognomyTip,
+  PHYSIOGNOMY_TIP_UI,
+  getRandomPhysiognomyTip,
+} from '../lib/physiognomyTips';
 
 interface LandingViewProps {
   lang: LanguageCode;
@@ -41,9 +48,23 @@ export const LandingView: React.FC<LandingViewProps> = ({
   photoError,
 }) => {
   const t = UI_TEXT[lang];
+  const tipUi = PHYSIOGNOMY_TIP_UI[lang];
   const fileInputRef = useRef<HTMLInputElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const [validationErrorKey, setValidationErrorKey] = useState<'name' | 'birth' | null>(null);
+
+  // 오늘의 관상 상식 한 줄 (365+ 풀에서 랜덤 표시, 언어 전환 및 새로고침 시 교체)
+  const [dailyTip, setDailyTip] = useState<DailyPhysiognomyTip>(() =>
+    getRandomPhysiognomyTip(lang)
+  );
+
+  useEffect(() => {
+    setDailyTip(getRandomPhysiognomyTip(lang));
+  }, [lang]);
+
+  const handleNextTip = () => {
+    setDailyTip((prev) => getRandomPhysiognomyTip(lang, prev.id));
+  };
 
   // user.birthDate ("YYYY-MM-DD")를 년, 월, 일로 분해
   const [selectedYear, setSelectedYear] = useState('');
@@ -399,7 +420,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
       </div>
 
-      {/* 4. 하단 보안 안내 (첫 줄 '카' 글자 앞 청자 방패 아이콘 유지) */}
+      {/* 4. 오늘의 관상 상식 한 줄 카드 (버튼 아래 여유 공간에 배치) */}
+      <aside className="physiognomy-tip-card" aria-label={tipUi.cardTitle}>
+        <div className="physiognomy-tip-head">
+          <div className="physiognomy-tip-title-row">
+            <BookOpen size={14} color="#2b6e5e" style={{ flexShrink: 0 }} />
+            <strong className="physiognomy-tip-title">{tipUi.cardTitle}</strong>
+            <span className="physiognomy-tip-zone">{dailyTip.zoneLabel}</span>
+          </div>
+          <button
+            type="button"
+            className="physiognomy-tip-refresh"
+            onClick={handleNextTip}
+            aria-label={tipUi.nextTipAria}
+            title={tipUi.nextTipAria}
+          >
+            <RefreshCw size={13} />
+          </button>
+        </div>
+        <p key={dailyTip.id} className="physiognomy-tip-text">
+          “{dailyTip.text}”
+        </p>
+      </aside>
+
+      {/* 5. 하단 보안 안내 (첫 줄 '카' 글자 앞 청자 방패 아이콘 유지) */}
       <div
         style={{
           fontSize: 11.6,
