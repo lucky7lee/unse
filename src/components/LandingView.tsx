@@ -213,6 +213,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           {/* 성명 입력 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
             <label
+              htmlFor="gwansang-name-input"
               style={{
                 fontSize: 13,
                 fontWeight: 700,
@@ -226,6 +227,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <span>{t.nameLabel}</span>
             </label>
             <input
+              id="gwansang-name-input"
               ref={nameInputRef}
               type="text"
               className="input-field"
@@ -233,12 +235,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
               value={user.name}
               onChange={handleNameChange}
               maxLength={24}
+              autoComplete="name"
+              enterKeyHint="done"
             />
           </div>
 
           {/* 성별 선택 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
             <label
+              htmlFor="gwansang-gender-select"
               style={{
                 fontSize: 13,
                 fontWeight: 700,
@@ -252,6 +257,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <span>{t.genderLabel}</span>
             </label>
             <select
+              id="gwansang-gender-select"
               className="input-field birth-select"
               value={user.gender || '남성'}
               onChange={handleGenderChange}

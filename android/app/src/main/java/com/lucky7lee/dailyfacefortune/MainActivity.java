@@ -28,12 +28,14 @@ public class MainActivity extends BridgeActivity {
         controller.setAppearanceLightStatusBars(true);
         controller.setAppearanceLightNavigationBars(true);
 
-        // Android 15(API 35) Edge-to-Edge 환경에서도 상단바/하단바가 앱 UI를 가리지 않도록 안전 여백 적용
+        // Android 15/16 Edge-to-Edge 환경에서 상태바/내비게이션바/키보드가 앱 UI를 가리지 않도록 안전 여백 적용
         View rootView = findViewById(android.R.id.content);
         if (rootView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                    WindowInsetsCompat.Type.systemBars()
+                        | WindowInsetsCompat.Type.displayCutout()
+                        | WindowInsetsCompat.Type.ime()
                 );
                 v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                 return WindowInsetsCompat.CONSUMED;

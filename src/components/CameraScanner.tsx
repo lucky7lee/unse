@@ -113,6 +113,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
     let stream: MediaStream | null = null;
     let rafId = 0;
     let lastVideoTime = -1;
+    let lastDetectTs = 0;
 
     completedRef.current = false;
     frontalStartTimeRef.current = null;
@@ -178,7 +179,9 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
 
               const ctx = canvas.getContext('2d');
               const now = performance.now();
-              const result = landmarker.detectForVideo(v, now);
+              const detectTs = Math.max(now, lastDetectTs + 1);
+              lastDetectTs = detectTs;
+              const result = landmarker.detectForVideo(v, detectTs);
 
               if (result.faceLandmarks && result.faceLandmarks.length > 0 && ctx) {
                 const landmarks = result.faceLandmarks[0];
@@ -469,7 +472,6 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
               ref={fileInputRef}
               type="file"
               accept="image/*"
-              capture="user"
               onChange={handleFileChange}
               style={{ display: 'none' }}
             />

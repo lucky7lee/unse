@@ -475,11 +475,13 @@ body {
   background: var(--vermilion-soft);
   border: 1px solid rgba(181, 51, 42, 0.24);
   font-family: var(--font-sans);
-  font-size: 11.2px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   color: var(--vermilion);
   margin-bottom: 9px;
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 .hero-title {
@@ -490,6 +492,7 @@ body {
   letter-spacing: 0.02em;
   color: var(--ink-primary);
   margin: 0 0 6px;
+  text-wrap: balance;
 }
 
 .hero-sub {
@@ -532,12 +535,18 @@ body {
 
 @media (max-width: 400px) {
   .editorial-hero-art-wrap {
-    width: 108px;
-    height: 108px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .day-badge {
+    font-size: 10px;
+    padding: 3.5px 8px;
+    gap: 4px;
   }
 
   .hero-sub {
-    font-size: 12.2px;
+    font-size: 12px;
   }
 }
 

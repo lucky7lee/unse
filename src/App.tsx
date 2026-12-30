@@ -182,8 +182,8 @@ export default function App() {
       const curT = UI_TEXT[lang];
       setPhotoError(null);
       setIsPhotoAnalyzing(true);
+      const objectUrl = URL.createObjectURL(file);
       try {
-        const objectUrl = URL.createObjectURL(file);
         const img = new Image();
         img.src = objectUrl;
         await new Promise<void>((resolve, reject) => {
@@ -191,9 +191,12 @@ export default function App() {
           img.onerror = () => reject(new Error(curT.errPhotoLoad));
         });
 
+        if (!img.naturalWidth || !img.naturalHeight) {
+          throw new Error(curT.errPhotoLoad);
+        }
+
         const landmarker = await getImageFaceLandmarker();
         const result = landmarker.detect(img);
-        URL.revokeObjectURL(objectUrl);
 
         if (!result.faceLandmarks || result.faceLandmarks.length === 0) {
           setPhotoError(curT.errPhotoNoFace);
@@ -214,6 +217,7 @@ export default function App() {
         setPhotoError(err instanceof Error ? err.message : curT.errPhotoAnalyze);
         setStep('landing');
       } finally {
+        URL.revokeObjectURL(objectUrl);
         setIsPhotoAnalyzing(false);
       }
     },

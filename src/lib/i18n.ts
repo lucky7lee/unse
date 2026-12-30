@@ -201,6 +201,7 @@ export interface UITranslations {
   geminiEngineTitle: string;
   geminiEngineDesc: string;
   geminiKeyLabel: string;
+  geminiKeyHint: string;
   geminiModelLabel: string;
   saveSettingsBtn: string;
 }
@@ -217,7 +218,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
   ko: {
     appTitle: '매일 관상 운세',
     appShortTitle: '매일 관상 운세',
-    appDescription: '오늘의 얼굴 상태와 생년월일로 보는 사업, 재물, 연애, 학업 운세',
+    appDescription: '오늘의 얼굴 상태와 생년월일로 보는 사업, 재물, 연애, 학업, 건강 운세',
     settingsAria: '설정',
     languageAria: '언어 선택',
 
@@ -347,6 +348,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     geminiEngineTitle: 'Google Gemini AI 실시간 생성 (선택)',
     geminiEngineDesc: '직접 발급받은 Gemini API 키를 입력하면 매번 새로운 문장의 AI 운세를 생성합니다.',
     geminiKeyLabel: 'Gemini API Key (브라우저 로컬에만 저장됨)',
+    geminiKeyHint: 'API 키를 비워두면 내장 사주·관상 엔진으로 자동 분석됩니다.',
     geminiModelLabel: '모델 이름',
     saveSettingsBtn: '설정 저장하기',
   },
@@ -484,6 +486,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     geminiEngineTitle: 'Google Gemini AI Real-time Generation (Optional)',
     geminiEngineDesc: 'Enter your own Gemini API key to generate bespoke AI-written readings every time.',
     geminiKeyLabel: 'Gemini API Key (Stored locally in your browser)',
+    geminiKeyHint: 'If left blank, the built-in fortune engine is used automatically.',
     geminiModelLabel: 'Model Name',
     saveSettingsBtn: 'Save Settings',
   },
@@ -621,6 +624,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     geminiEngineTitle: 'Generación en vivo con Google Gemini AI (Opcional)',
     geminiEngineDesc: 'Introduce tu propia clave API de Gemini para lecturas únicas redactadas por IA.',
     geminiKeyLabel: 'Clave API de Gemini (Guardada solo en tu navegador)',
+    geminiKeyHint: 'Si se deja en blanco, se usará automáticamente el motor integrado.',
     geminiModelLabel: 'Nombre del modelo',
     saveSettingsBtn: 'Guardar configuración',
   },
@@ -758,13 +762,14 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     geminiEngineTitle: 'Génération en direct Google Gemini AI (Optionnel)',
     geminiEngineDesc: 'Saisissez votre clé API Gemini pour des lectures uniques rédigées par IA.',
     geminiKeyLabel: 'Clé API Gemini (Stockée localement dans votre navigateur)',
+    geminiKeyHint: 'Si ce champ reste vide, le moteur intégré est utilisé automatiquement.',
     geminiModelLabel: 'Nom du modèle',
     saveSettingsBtn: 'Enregistrer',
   },
 
   ru: {
     appTitle: 'Гадание по лицу',
-    appShortTitle: 'Гадание по лицу',
+    appShortTitle: 'Оракул лица',
     appDescription: 'Ежедневный прогноз карьеры, финансов, любви и учёбы по вашему лицу и дате рождения',
     settingsAria: 'Настройки',
     languageAria: 'Выбрать язык',
@@ -894,7 +899,8 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     localEngineDesc: 'Мгновенно создаёт прогноз по чертам лица и восточным циклам без API.',
     geminiEngineTitle: 'Google Gemini AI в реальном времени (Опционально)',
     geminiEngineDesc: 'Введите свой API-ключ Gemini для генерации уникальных прогнозов ИИ.',
-    geminiKeyLabel: 'Gemini API Key (Хранится только в вашем браузере)',
+    geminiKeyLabel: 'Ключ Gemini API (хранится только на устройстве)',
+    geminiKeyHint: 'Если поле пустое, автоматически используется встроенный расчёт.',
     geminiModelLabel: 'Название модели',
     saveSettingsBtn: 'Сохранить настройки',
   },

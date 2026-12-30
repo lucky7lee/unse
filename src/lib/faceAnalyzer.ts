@@ -22,6 +22,7 @@ const MODEL_URL =
 let videoLandmarker: FaceLandmarker | null = null;
 let imageLandmarker: FaceLandmarker | null = null;
 let loadingPromise: Promise<FaceLandmarker> | null = null;
+let imageLoadingPromise: Promise<FaceLandmarker> | null = null;
 
 async function createLandmarker(runningMode: 'VIDEO' | 'IMAGE'): Promise<FaceLandmarker> {
   const vision = await FilesetResolver.forVisionTasks(WASM_URL);
@@ -52,18 +53,33 @@ async function createLandmarker(runningMode: 'VIDEO' | 'IMAGE'): Promise<FaceLan
 export async function getVideoFaceLandmarker(): Promise<FaceLandmarker> {
   if (videoLandmarker) return videoLandmarker;
   if (!loadingPromise) {
-    loadingPromise = createLandmarker('VIDEO').then((instance) => {
-      videoLandmarker = instance;
-      return instance;
-    });
+    loadingPromise = createLandmarker('VIDEO')
+      .then((instance) => {
+        videoLandmarker = instance;
+        return instance;
+      })
+      .catch((err) => {
+        loadingPromise = null;
+        throw err;
+      });
   }
   return loadingPromise;
 }
 
 export async function getImageFaceLandmarker(): Promise<FaceLandmarker> {
   if (imageLandmarker) return imageLandmarker;
-  imageLandmarker = await createLandmarker('IMAGE');
-  return imageLandmarker;
+  if (!imageLoadingPromise) {
+    imageLoadingPromise = createLandmarker('IMAGE')
+      .then((instance) => {
+        imageLandmarker = instance;
+        return instance;
+      })
+      .catch((err) => {
+        imageLoadingPromise = null;
+        throw err;
+      });
+  }
+  return imageLoadingPromise;
 }
 
 function clamp(val: number, min: number, max: number): number {

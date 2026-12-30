@@ -518,13 +518,23 @@ export function getUserBirthInfo(
   todayDate: Date = new Date(),
   lang: LanguageCode = 'ko'
 ): UserBirthInfo {
-  if (!birthDateStr) {
+  const parts = birthDateStr.split('-').map(Number);
+  if (
+    !birthDateStr ||
+    parts.length !== 3 ||
+    parts.some((n) => !Number.isFinite(n)) ||
+    parts[0] < 1900 ||
+    parts[1] < 1 ||
+    parts[1] > 12 ||
+    parts[2] < 1 ||
+    parts[2] > 31
+  ) {
     const fallbackSipshin = SIPSHIN_I18N[lang].siksin;
     return {
       zodiac: ZODIAC_I18N[lang][7],
       age: 30,
       ageGroup: '30대',
-      formatted: birthDateStr || '1995-01-01',
+      formatted: '1995-01-01',
       birthYear: 1995,
       birthMonth: 1,
       birthDay: 1,
@@ -545,7 +555,6 @@ export function getUserBirthInfo(
     };
   }
 
-  const parts = birthDateStr.split('-').map(Number);
   const [y, m, d] = parts;
 
   // 입춘(2/4) 기준 정통 띠 산출

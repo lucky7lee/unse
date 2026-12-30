@@ -718,7 +718,7 @@ export function generateLocalFortune(
     if (scanMode === 'no-scan') {
       overallReading = `${myeongri.dateText}은 '${myeongri.dayGanji}'로 ${elemLabel}이 활발하게 흐르는 날입니다. ${harmonySentence} ${name}님에게는 '${birthInfo.relationWithToday.sipshin}'이 함께하고 있으니 ${closing}`;
     } else if (archetype === 'joyful') {
-      overallReading = `${myeongri.dateText}, '${myeongri.dayGanji}'에 ${name}님 얼굴로 피어난 환한 미소(미소 지수 ${metrics.smileScore}%)는 복을 부르는 최고의 표정입니다. ${harmonySentence} '${birthInfo.relationWithToday.sipshin}'까지 더해져 좋은 사람과 기분 좋은 재물 소식이 가까이 와 있으니 ${closing}`;
+      overallReading = `${myeongri.dateText}, '${myeongri.dayGanji}'에 ${name}님 얼굴에 피어난 환한 미소(미소 지수 ${metrics.smileScore}%)는 복을 부르는 최고의 표정입니다. ${harmonySentence} '${birthInfo.relationWithToday.sipshin}'까지 더해져 좋은 사람과 기분 좋은 재물 소식이 가까이 와 있으니 ${closing}`;
     } else if (archetype === 'focused') {
       overallReading = `${myeongri.dateText}, '${myeongri.dayGanji}'에 ${name}님의 또렷한 눈빛과 깊은 집중력이 오늘의 흐름과 아주 잘 맞아떨어집니다. ${harmonySentence} '${birthInfo.relationWithToday.sipshin}'을 살려 미뤄둔 일을 깔끔하게 매듭짓되, 대화할 때는 부드러운 미소를 곁들여 보세요!`;
     } else if (archetype === 'vital') {
@@ -875,17 +875,25 @@ Respond ONLY in valid JSON matching this exact structure (write all text values 
   }
 }`;
 
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: jsonInstruction }] }],
-          generationConfig: {
-            temperature: 0.88,
-            responseMimeType: 'application/json',
-          },
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 18000);
+      let res: Response;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: jsonInstruction }] }],
+            generationConfig: {
+              temperature: 0.88,
+              responseMimeType: 'application/json',
+            },
+          }),
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       if (res.ok) {
         const data = await res.json();
@@ -895,29 +903,38 @@ Respond ONLY in valid JSON matching this exact structure (write all text values 
           const parsed = JSON.parse(cleaned);
           if (parsed?.overallReading && Array.isArray(parsed?.categories)) {
             const fallback = generateLocalFortune(user, metrics, myeongri, scanMode, lang);
+            const rawHex = String(parsed.lucky?.colorHex || '');
+            const validHex = /^#[0-9a-fA-F]{6}$/.test(rawHex) ? rawHex : fallback.lucky.colorHex;
+            const mergedCategories = fallback.categories.map((fb, idx) => {
+              const found =
+                parsed.categories.find((c: FortuneCategory) => c?.id === fb.id) ||
+                parsed.categories[idx];
+              if (!found) return fb;
+              return {
+                id: fb.id,
+                title: String(found.title || fb.title),
+                score: clamp(Number(found.score) || fb.score, 55, 99),
+                summary: String(found.summary || fb.summary),
+                detail: String(found.detail || fb.detail),
+              };
+            });
             return {
               user,
               zodiac: birthInfo.zodiac,
               age: birthInfo.age,
               title: String(parsed.title || fallback.title),
               subtitle: String(parsed.subtitle || fallback.subtitle),
-              overallScore: clamp(Number(parsed.overallScore) || 85, 60, 99),
+              overallScore: clamp(Number(parsed.overallScore) || fallback.overallScore, 60, 99),
               overallReading: String(parsed.overallReading),
               faceReading: String(parsed.faceReading || fallback.faceReading),
               faceHighlights: Array.isArray(parsed.faceHighlights)
                 ? parsed.faceHighlights.slice(0, 3).map(String)
                 : fallback.faceHighlights,
-              categories: parsed.categories.slice(0, 5).map((c: FortuneCategory, idx: number) => ({
-                id: c.id || fallback.categories[idx]?.id || 'business',
-                title: String(c.title || fallback.categories[idx]?.title || ''),
-                score: clamp(Number(c.score) || 80, 55, 99),
-                summary: String(c.summary || ''),
-                detail: String(c.detail || ''),
-              })),
+              categories: mergedCategories,
               lucky: {
                 color: String(parsed.lucky?.color || fallback.lucky.color),
-                colorHex: String(parsed.lucky?.colorHex || '#10b981'),
-                number: String(parsed.lucky?.number || '3, 17'),
+                colorHex: validHex,
+                number: String(parsed.lucky?.number || fallback.lucky.number),
                 action: String(parsed.lucky?.action || fallback.lucky.action),
                 caution: String(parsed.lucky?.caution || fallback.lucky.caution),
               },

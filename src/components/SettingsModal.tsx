@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Sparkles, KeyRound, Cpu } from 'lucide-react';
 import { AppSettings, LanguageCode } from '../types/fortune';
 import { UI_TEXT } from '../lib/i18n';
@@ -23,6 +23,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     settings.geminiModel || 'gemini-2.5-flash'
   );
 
+  useEffect(() => {
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     onSave({
@@ -37,6 +45,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     <div className="modal-backdrop" onClick={onClose}>
       <form
         className="modal-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSave}
       >
@@ -50,7 +61,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <Sparkles size={18} color="#b5332a" style={{ flexShrink: 0 }} />
-            <strong style={{ fontSize: 16, fontFamily: 'var(--font-serif)', color: 'var(--ink-primary)' }}>{t.settingsTitle}</strong>
+            <strong id="settings-modal-title" style={{ fontSize: 16, fontFamily: 'var(--font-serif)', color: 'var(--ink-primary)' }}>{t.settingsTitle}</strong>
           </div>
           <button
             type="button"
@@ -170,7 +181,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 placeholder="AIzaSy..."
                 value={geminiApiKey}
                 onChange={(e) => setGeminiApiKey(e.target.value)}
+                autoComplete="off"
               />
+              {geminiApiKey.trim().length <= 10 && (
+                <p style={{ margin: '6px 0 0', fontSize: 11.5, color: '#8a621c', lineHeight: 1.4 }}>
+                  {t.geminiKeyHint}
+                </p>
+              )}
             </div>
 
             <div>
