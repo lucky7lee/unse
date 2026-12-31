@@ -308,6 +308,7 @@ export const FortuneResult: React.FC<FortuneResultProps> = ({
               lineHeight: 1.38,
               color: 'var(--ink-primary)',
               margin: 0,
+              textWrap: 'balance',
             }}
           >
             {fortune.title}

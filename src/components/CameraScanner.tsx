@@ -64,6 +64,8 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
   const latestMetricsRef = useRef<FaceMetrics | null>(null);
   const completedRef = useRef(false);
   const frontalStartTimeRef = useRef<number | null>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   const captureSnapshot = useCallback(
     (isMirrored: boolean): string | undefined => {
@@ -100,12 +102,12 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
       if (completedRef.current) return;
       completedRef.current = true;
       const snapshot = captureSnapshot(facingMode === 'user');
-      onComplete({
+      onCompleteRef.current({
         ...metrics,
         snapshotDataUrl: snapshot,
       });
     },
-    [captureSnapshot, facingMode, onComplete]
+    [captureSnapshot, facingMode]
   );
 
   useEffect(() => {
@@ -290,6 +292,9 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
       if (stream) {
         stream.getTracks().forEach((tTrack) => tTrack.stop());
       }
+      if (videoRef.current) {
+        videoRef.current.srcObject = null;
+      }
     };
   }, [facingMode, finalizeScan]);
 
@@ -381,28 +386,30 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
           </div>
         )}
 
-        {/* 상단 상태 뱃지 */}
-        <div className="camera-hud-top">
-          <div className="status-pill">
-            <span className={`live-dot ${isFrontal ? '' : 'warn'}`} />
-            <span>
-              {status === 'loading'
-                ? t.statusPreparing
-                : isFrontal
-                ? t.statusScanning
-                : faceDetected
-                ? t.statusLookFront
-                : t.statusSearching}
-            </span>
-          </div>
-
-          {isFrontal && (
-            <div className="status-pill" style={{ color: '#5bb89a', borderColor: 'rgba(91, 184, 154, 0.65)' }}>
-              <CheckCircle2 size={13} />
-              <span>{t.frontalLocked}</span>
+        {/* 상단 상태 뱃지 (오류 오버레이 표시 중에는 숨김) */}
+        {status !== 'error' && (
+          <div className="camera-hud-top">
+            <div className="status-pill">
+              <span className={`live-dot ${isFrontal ? '' : 'warn'}`} />
+              <span>
+                {status === 'loading'
+                  ? t.statusPreparing
+                  : isFrontal
+                  ? t.statusScanning
+                  : faceDetected
+                  ? t.statusLookFront
+                  : t.statusSearching}
+              </span>
             </div>
-          )}
-        </div>
+
+            {isFrontal && (
+              <div className="status-pill" style={{ color: '#5bb89a', borderColor: 'rgba(91, 184, 154, 0.65)' }}>
+                <CheckCircle2 size={13} />
+                <span>{t.frontalLocked}</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* 5초 카운트다운 뱃지 (얼굴 중앙을 가리지 않고 하단 안내 바로 위에 깔끔하게 배치) */}
         {isFrontal && countdownSec !== null && (
@@ -461,9 +468,12 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
             <p
               style={{
                 margin: 0,
+                maxWidth: 260,
                 fontSize: 13,
                 lineHeight: 1.55,
                 color: '#d6ccbc',
+                wordBreak: 'keep-all',
+                textWrap: 'balance',
               }}
             >
               {errorDetail}

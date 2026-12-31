@@ -125,7 +125,7 @@ const NON_KO_BANKS: Record<Exclude<LanguageCode, 'ko'>, ZonePairBank[]> = {
         'Keeping the area between your eyebrows smooth and unfurrowed means',
         'A clear, open brow center (the Palace of Life) shows that',
         'Softening any tension between your eyebrows reminds you that',
-        'When your brow center carries a calm, warm glow,',
+        'When your brow center carries a serene, warm glow,',
         'Relaxing your frown line each morning helps ensure that',
       ],
       insights: [
@@ -180,7 +180,7 @@ const NON_KO_BANKS: Record<Exclude<LanguageCode, 'ko'>, ZonePairBank[]> = {
       conditions: [
         'Clear, lively eyes are the crown jewel of face reading, showing that',
         'When your eyes crinkle softly with a genuine smile,',
-        'A calm, steady gaze during conversation means',
+        'A poised, attentive gaze during conversation means',
         'Resting your eyes briefly to restore their natural sparkle ensures that',
         'Bright, well-rested eyes signal that',
         'Looking gently into someone’s eyes as you listen shows that',
@@ -276,7 +276,7 @@ const NON_KO_BANKS: Record<Exclude<LanguageCode, 'ko'>, ZonePairBank[]> = {
         'A clear, well-defined philtrum between nose and lips shows that',
         'Keeping the philtrum area relaxed with slow, deep breaths means',
         'In physiognomy, the philtrum bridges wealth and joy, showing that',
-        'A clean, centered philtrum reflects steady rhythm where',
+        'A clean, centered philtrum reflects grounded rhythm where',
         'Smooth vitality around the philtrum suggests that',
         'A balanced, open philtrum gently reminds you that',
       ],

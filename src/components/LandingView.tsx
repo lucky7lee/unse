@@ -32,8 +32,6 @@ interface LandingViewProps {
   photoError: string | null;
 }
 
-const CURRENT_YEAR = new Date().getFullYear();
-const YEARS = Array.from({ length: CURRENT_YEAR - 1920 + 1 }, (_, i) => CURRENT_YEAR - i);
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -49,6 +47,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const tipUi = PHYSIOGNOMY_TIP_UI[lang];
+  const currentYear = Number(myeongri.isoDate.slice(0, 4)) || new Date().getFullYear();
+  const years = React.useMemo(
+    () => Array.from({ length: currentYear - 1920 + 1 }, (_, i) => currentYear - i),
+    [currentYear]
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const [validationErrorKey, setValidationErrorKey] = useState<'name' | 'birth' | null>(null);
@@ -303,7 +306,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               aria-label={t.yearAria}
             >
               <option value="">{t.yearPlaceholder}</option>
-              {YEARS.map((y) => (
+              {years.map((y) => (
                 <option key={y} value={y}>
                   {t.formatYearOption(y)}
                 </option>

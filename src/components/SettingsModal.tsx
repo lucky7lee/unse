@@ -102,14 +102,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div
                 style={{
                   display: 'flex',
-                  alignItems: 'center',
+                  alignItems: 'flex-start',
                   gap: 6,
                   fontWeight: 600,
-                  fontSize: 14,
-                  lineHeight: 1.35,
+                  fontSize: 13.5,
+                  lineHeight: 1.38,
                 }}
               >
-                <Cpu size={14} color="#b5332a" style={{ flexShrink: 0 }} />
+                <Cpu size={14} color="#b5332a" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{t.localEngineTitle}</span>
               </div>
               <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -145,14 +145,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div
                 style={{
                   display: 'flex',
-                  alignItems: 'center',
+                  alignItems: 'flex-start',
                   gap: 6,
                   fontWeight: 600,
-                  fontSize: 14,
-                  lineHeight: 1.35,
+                  fontSize: 13.5,
+                  lineHeight: 1.38,
                 }}
               >
-                <KeyRound size={14} color="#b5332a" style={{ flexShrink: 0 }} />
+                <KeyRound size={14} color="#b5332a" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{t.geminiEngineTitle}</span>
               </div>
               <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>

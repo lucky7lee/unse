@@ -92,10 +92,36 @@ function createImageThumbnail(img: HTMLImageElement): string | undefined {
   return canvas.toDataURL('image/jpeg', 0.85);
 }
 
+function getTodayKey(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
 export default function App() {
   const [lang, setLang] = useState<LanguageCode>(() => detectInitialLanguage());
+  const [todayKey, setTodayKey] = useState<string>(() => getTodayKey());
   const t = UI_TEXT[lang];
-  const myeongri = useMemo(() => getMyeongriDay(new Date(), lang), [lang]);
+  const myeongri = useMemo(() => {
+    void todayKey;
+    return getMyeongriDay(new Date(), lang);
+  }, [lang, todayKey]);
+
+  // 앱을 자정(날짜 변경) 넘겨 열어두었을 때도 오늘 날짜·운세를 자동 갱신
+  useEffect(() => {
+    const syncDate = () => {
+      const next = getTodayKey();
+      setTodayKey((prev) => (prev === next ? prev : next));
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') syncDate();
+    };
+    window.addEventListener('focus', syncDate);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('focus', syncDate);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   const [step, setStep] = useState<AppStep>('landing');
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
